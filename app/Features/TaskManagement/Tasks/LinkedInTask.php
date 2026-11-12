@@ -19,18 +19,13 @@ class LinkedInTask extends AbstractTask
     /**
      * @inheritDoc
      */
-    protected bool $premium = false;
+    protected bool $premium = true;
 
     private EnvironmentConfig $env;
 
-    /**
-     * Version 1.0.1: the premium flag changed. Set the version here, not as a
-     * property default. A property default also applies to stored tasks.
-     */
     public function __construct(EnvironmentConfig $env)
     {
         $this->env = $env;
-        $this->version = '1.0.1';
     }
 
     /**

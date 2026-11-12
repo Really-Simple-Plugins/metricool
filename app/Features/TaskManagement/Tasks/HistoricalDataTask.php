@@ -19,19 +19,13 @@ class HistoricalDataTask extends AbstractTask
     /**
      * @inheritDoc
      */
-    protected bool $premium = false;
+    protected bool $premium = true;
 
     private EnvironmentConfig $env;
 
-    /**
-     * Version 1.0.1: the wording and the premium flag changed. Set the
-     * version here, not as a property default. A property default also
-     * applies to stored tasks.
-     */
     public function __construct(EnvironmentConfig $env)
     {
         $this->env = $env;
-        $this->version = '1.0.1';
     }
 
     /**
@@ -39,7 +33,7 @@ class HistoricalDataTask extends AbstractTask
      */
     public function getText(): string
     {
-        return __('Your Metricool plan limits the historical data. Continue for free, or choose a paid plan for unlimited historical data.', 'metricool');
+        return __('Gain access to analytics with unlimited historical data.', 'metricool');
     }
 
     /**
@@ -48,7 +42,7 @@ class HistoricalDataTask extends AbstractTask
     public function getAction(): array
     {
         return [
-            'text' => __('View plans', 'metricool'),
+            'text' => __('Upgrade', 'metricool'),
             'link' => MetricoolUrl::adminUrl($this->env->getUrl('metricool.upgrade_premium_url')),
             'target' => '_blank',
         ];
