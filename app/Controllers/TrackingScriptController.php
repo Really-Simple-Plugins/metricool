@@ -8,15 +8,12 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-use Metricool\Traits\HasViews;
 use Metricool\Services\TrackingScriptService;
 use Metricool\Interfaces\ControllerInterface;
 use Metricool\Support\Helpers\Storages\EnvironmentConfig;
 
 class TrackingScriptController implements ControllerInterface
 {
-    use HasViews;
-
     private EnvironmentConfig $env;
     private TrackingScriptService $service;
 
@@ -28,19 +25,35 @@ class TrackingScriptController implements ControllerInterface
 
     public function register(): void
     {
-        add_action('wp_footer', [$this, 'renderTrackingWidget']);
+        add_action('wp_enqueue_scripts', [$this, 'enqueueTrackingScript']);
     }
 
-    public function renderTrackingWidget(): void
+    /**
+     * Enqueue the remote tracking script in the footer and add the tracker
+     * call after it. The code encodes the hash as JSON for the JavaScript
+     * context.
+     */
+    public function enqueueTrackingScript(): void
     {
         if ($this->canRenderTrackingScript() === false) {
             return;
         }
 
-        $this->render('public/tracking-script', [
-            'script_url' => $this->env->getUrl('metricool.tracking_script_url'),
-            'hash' => $this->service->getTrackingHash(),
-        ]);
+        wp_enqueue_script(
+            'metricool_tracking_script',
+            $this->env->getUrl('metricool.tracking_script_url'),
+            [],
+            null,
+            true
+        );
+
+        wp_add_inline_script(
+            'metricool_tracking_script',
+            sprintf(
+                'beTracker.t(%s);',
+                wp_json_encode(['hash' => $this->service->getTrackingHash()], JSON_HEX_TAG)
+            )
+        );
     }
 
     /**
