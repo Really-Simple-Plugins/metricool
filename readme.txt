@@ -102,6 +102,12 @@ Yes, we need to authenticate your site as your site statistics will be processed
 You can skip the onboarding and login with your existing login credentials.
 
 
+== Source code ==
+
+This plugin contains compiled JavaScript in `react/build/`. The uncompiled source code is publicly available at [https://github.com/Really-Simple-Plugins/metricool](https://github.com/Really-Simple-Plugins/metricool). The source of the admin app is located in `react/src/`.
+
+To build the admin app, run `npm install` and `npm run build` in the `react/` directory.
+
 == Screenshots ==
 
 1. The in-plugin Dashboard, with site statistics
