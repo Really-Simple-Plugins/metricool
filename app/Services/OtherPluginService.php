@@ -177,7 +177,22 @@ class OtherPluginService
             return false;
         }
 
+        $this->stopRedirectForPlugin();
+
         return true;
+    }
+
+    /**
+     * Disable the activation redirect by deleting the plugin's transient. Users
+     * should stay on the dashboard after activation.
+     */
+    protected function stopRedirectForPlugin(): void
+    {
+        $redirectTransientKey = $this->pluginConfig->getString('redirect_transient');
+
+        if (!empty($redirectTransientKey)) {
+            delete_transient($redirectTransientKey);
+        }
     }
 
     /**
