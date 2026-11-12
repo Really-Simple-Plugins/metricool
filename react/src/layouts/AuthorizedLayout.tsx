@@ -25,7 +25,7 @@ const AuthorizedLayout = ({ children }: React.ComponentProps<"div">) => {
                         href={metricool.metricool_help_url}
                         className={"gap-2! items-center"}
                     >
-                        <Icon icon={"faq"} className={"text-white"}/>
+                        <Icon icon={"help-center"} className={"text-white"}/>
                         {__("Help Center", "metricool")}
                     </Link>),
                     (!metricool.account?.is_premium && (
@@ -34,7 +34,7 @@ const AuthorizedLayout = ({ children }: React.ComponentProps<"div">) => {
                             href={metricoolDynamicUrl.withPath("user-settings/plan")}
                             className={"gap-2! items-center"}
                         >
-                            <Icon icon={"sparkle"} className={"text-secondary"}/>
+                            <Icon icon={"upsell"} className={"text-secondary"}/>
                             {__("Upgrade", "metricool")}
                         </Link>
                         )
