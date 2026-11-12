@@ -95,6 +95,19 @@ Yes, we need to authenticate your site as your site statistics will be processed
 = What if I already have a Metricool account? =
 You can skip the onboarding and login with your existing login credentials.
 
+== External services ==
+
+This plugin is a bridge between your WordPress site and your Metricool account. It connects to the Metricool API (app.metricool.com) to log you in, to save your account settings, and to load your site and social media statistics in the plugin dashboard. With each request it sends your site URL and the plugin, WordPress and PHP version to Metricool. When you share a post, the plugin opens the Metricool planner with the title, URL and featured image of the post.
+
+When you connect a brand, the plugin adds the Metricool tracking script to the pages of your site. The browser of each visitor loads this script from tracker.metricool.com. Metricool receives the IP address and browser data of the visitor and the visit data for your site statistics.
+
+During onboarding, the plugin can create a Metricool account for you. It sends your site URL and plugin installation data to the Really Simple Plugins account service (metricool.rsp-auth.com) together with your account details when you submit the account form. Google reCAPTCHA Enterprise protects this form and receives the IP address and browser data of the admin.
+
+For more information:
+
+* Metricool: [Legal Terms](https://metricool.com/legal-terms/) & [Privacy Policy](https://metricool.com/privacy-policy/)
+* Really Simple Plugins: [Terms of Use](https://really-simple-ssl.com/legal/terms-of-use/) & [Privacy Statement](https://really-simple-ssl.com/legal/privacy-statement/)
+* Google reCAPTCHA: [Terms of Service](https://policies.google.com/terms) & [Privacy Policy](https://policies.google.com/privacy)
 
 == Screenshots ==
 
