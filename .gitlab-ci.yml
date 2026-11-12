@@ -240,7 +240,6 @@ create_release:
       --exclude=".git*"
       --exclude="*.dist"
       --exclude=.agents
-      --exclude=README.md
       --exclude=composer.lock
       --exclude=composer-scoped.lock
       --include="/react/build/***"
