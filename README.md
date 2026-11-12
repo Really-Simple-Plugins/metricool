@@ -35,7 +35,6 @@ Requirements:
 - [Composer](https://getcomposer.org/)
 - [Node.js](https://nodejs.org/) (LTS)
 - A WordPress site with administrator access.
-- A [Font Awesome Pro](https://fontawesome.com/) package token. The React application uses Font Awesome Pro packages.
 
 ### 2. Clone the repository
 
@@ -56,11 +55,8 @@ This command also makes the scoped (prefixed) PHP dependencies in `vendor/_scope
 
 ### 4. Install and build the React application
 
-Make the `react/.npmrc` file from `react/.npmrc.config`. Replace `NPMRC_FA_AUTH_TOKEN` with your Font Awesome Pro package token. Do not commit the `react/.npmrc` file.
-
 ```bash
 cd react
-sed "s/NPMRC_FA_AUTH_TOKEN/<your-token>/g" .npmrc.config > .npmrc
 npm install
 npm run build
 ```
