@@ -25,7 +25,7 @@ const AuthorizedLayout = ({ children }: React.ComponentProps<"div">) => {
                         href={metricool.metricool_help_url}
                         className={"gap-2! items-center"}
                     >
-                        <Icon icon={"help-center"} className={"text-white"}/>
+                        <Icon icon={"book-open"} className={"text-white"}/>
                         {__("Help Center", "metricool")}
                     </Link>),
                     (!metricool.account?.is_premium && (

@@ -69,7 +69,7 @@ const iconMap = {
     "check": faCheck,
     "sparkle": faWandMagicSparkles,
     "faq": faCircleQuestion,
-    "help-center": faBookOpen,
+    "book-open": faBookOpen,
     "file": faFilePdf,
     "download": faDownload,
     "external-link": faArrowUpRightFromSquare,
