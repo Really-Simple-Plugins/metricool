@@ -6,7 +6,10 @@ import {
     faArrowUp,
     faArrowUpRightFromSquare,
     faCheck,
-    faCircle as faSolidCircle,
+    faCircle,
+    faGem,
+    faPenToSquare,
+    faCalendar,
     faCircleCheck,
     faClose,
     faMinus,
@@ -40,12 +43,6 @@ import {
     faTriangleExclamation,
     faFilter,
 } from "@fortawesome/free-solid-svg-icons";
-import {
-    faCircle,
-    faGem,
-    faPenToSquare,
-    faCalendar,
-} from "@fortawesome/free-regular-svg-icons";
 import {
     faBluesky,
     faFacebook,
@@ -97,7 +94,7 @@ const iconMap = {
     "stable": faMinus,
     "dot": faCircle,
     "ring": faCircle,
-    "circle": faSolidCircle,
+    "circle": faCircle,
     "sort": faSort,
     "sort-asc": faSortAsc,
     "sort-desc": faSortDesc,
