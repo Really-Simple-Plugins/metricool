@@ -78,6 +78,12 @@ Whether you’re growing your brand on Instagram, managing campaigns on Facebook
 = About Really Simple Plugins: =
 Really Simple Plugins is the creator of most-used plugins Really Simple Security and Complianz. With a total of ~6 million installs, we focus on making the most user-friendly and easy-to-use plugins. We work with Metricool to make the very best social media metrics and planning tool available directly in your WordPress dashboard.
 
+== Source code ==
+
+This plugin contains compiled JavaScript in `react/build/`. The uncompiled source code is publicly available at [https://github.com/Really-Simple-Plugins/metricool](https://github.com/Really-Simple-Plugins/metricool). The source of the admin app is located in `react/src/`.
+
+To build the admin app, run `npm install` and `npm run build` in the `react/` directory.
+
 == Installation ==
 
 1. Upload `metricool.zip` via WordPress -> Plugins -> Add New or the unzipped file via FTP to the `/wp-content/plugins/` directory
