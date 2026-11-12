@@ -3,6 +3,7 @@
 use Metricool\Features\UserSettings\Rules\FirstDayOfWeekRule;
 use Metricool\Features\UserSettings\Rules\SupportedLanguageRule;
 use Metricool\Features\UserSettings\Rules\TimezoneRule;
+use Metricool\Features\UserSettings\Rules\TrackingHashRule;
 
 return [
     'fields' => [
@@ -54,7 +55,7 @@ return [
         ],
         'trackingScriptHash' => [
             'section' => 'tracking',
-            'validators' => ['string'],
+            'validators' => ['string', TrackingHashRule::class],
         ]
     ],
     'storages' => [
