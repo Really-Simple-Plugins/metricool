@@ -9,7 +9,8 @@ use Metricool\Interfaces\MiddlewareInterface;
 
 /**
  * Set the locale for the current request. The locale is determined by the user's locale, or the site's locale if the user is not logged in.
- * The previous locale is restored after the next middleware has run.
+ * The previous locale is restored after the endpoint callback has returned its response, also when it throws an
+ * exception. {@see \Metricool\Managers\EndpointManager::buildPipeline()} runs the endpoint callback inside $next.
  */
 class SetLocale implements MiddlewareInterface
 {
@@ -20,12 +21,12 @@ class SetLocale implements MiddlewareInterface
 
         Carbon::setLocale($locale);
 
-        $response = $next($request);
-
-        if ($switched) {
-            restore_previous_locale();
+        try {
+            return $next($request);
+        } finally {
+            if ($switched) {
+                restore_previous_locale();
+            }
         }
-
-        return $response;
     }
 }
