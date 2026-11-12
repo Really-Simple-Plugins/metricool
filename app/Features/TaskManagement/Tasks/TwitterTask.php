@@ -14,7 +14,7 @@ class TwitterTask extends AbstractTask
     /**
      * @inheritDoc
      */
-    protected bool $required = true;
+    protected bool $required = false;
 
     /**
      * @inheritDoc
@@ -23,9 +23,14 @@ class TwitterTask extends AbstractTask
 
     private EnvironmentConfig $env;
 
+    /**
+     * Version 1.0.1: the task is dismissable. Set the version here, not as a
+     * property default. A property default also applies to stored tasks.
+     */
     public function __construct(EnvironmentConfig $env)
     {
         $this->env = $env;
+        $this->version = '1.0.1';
     }
 
     /**
