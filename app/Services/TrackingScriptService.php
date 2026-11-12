@@ -8,6 +8,7 @@ class TrackingScriptService
 {
     public const OPTION_TRACKING_HASH = 'metricool_tracking_script_hash';
     public const OPTION_TRACKING_ACTIVE = 'metricool_tracking_script_active';
+    public const TRACKING_HASH_PATTERN = '/^[a-zA-Z0-9]+$/';
 
     /**
      * Stores the tracking hash in the database
@@ -35,10 +36,22 @@ class TrackingScriptService
     }
 
     /**
-     * Returns the hash from settings
+     * Returns the hash from settings. The method returns an empty string for
+     * an invalid stored hash. The plugin then treats it as no hash.
      */
     public function getTrackingHash(): string
     {
-        return (string) get_option(self::OPTION_TRACKING_HASH, '');
+        $hash = (string) get_option(self::OPTION_TRACKING_HASH, '');
+
+        return $this->isValidTrackingHash($hash) ? $hash : '';
+    }
+
+    /**
+     * Checks if the hash has the format of a Metricool tracking hash. The
+     * hash is only letters and numbers.
+     */
+    public function isValidTrackingHash(string $hash): bool
+    {
+        return preg_match(self::TRACKING_HASH_PATTERN, $hash) === 1;
     }
 }
