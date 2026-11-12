@@ -75,26 +75,6 @@ For users coming from Google Analytics or using tools like Smash, Metricool prov
 
 Whether you’re growing your brand on Instagram, managing campaigns on Facebook, creating content for TikTok, publishing on YouTube, networking on LinkedIn, engaging on X (Twitter), or exploring newer platforms like Threads and Bluesky, Metricool gives you the analytics and statistics you need to succeed.
 
-= About Really Simple Plugins: =
-Really Simple Plugins is the creator of most-used plugins Really Simple Security and Complianz. With a total of ~6 million installs, we focus on making the most user-friendly and easy-to-use plugins. We work with Metricool to make the very best social media metrics and planning tool available directly in your WordPress dashboard.
-
-== Installation ==
-
-1. Upload `metricool.zip` via WordPress -> Plugins -> Add New or the unzipped file via FTP to the `/wp-content/plugins/` directory
-2. Activate the plugin through the Plugins menu in WordPress
-3. Follow the short plugin onboarding and immediately enjoy useful site and social media analytics!
-
-== Frequently Asked Questions ==
-
-= Is Metricool free to use? =
-Yes, the plugin and registering an account at Metricool.com is entirely free, without the need to add credit card information. You can gather metrics from your site and multiple social media accounts without the need to upgrade.
-
-= Do I need to register for an account? =
-Yes, we need to authenticate your site as your site statistics will be processed through our API. This allows us to provide you with the best features. The plugin will assist you through the short onboarding process. Alternatively, you can register an account at https://metricool.com
-
-= What if I already have a Metricool account? =
-You can skip the onboarding and login with your existing login credentials.
-
 == External services ==
 
 This plugin is a bridge between your WordPress site and your Metricool account. It connects to the Metricool API (app.metricool.com) to log you in, to save your account settings, and to load your site and social media statistics in the plugin dashboard. With each request it sends your site URL and the plugin, WordPress and PHP version to Metricool. When you share a post, the plugin opens the Metricool planner with the title, URL and featured image of the post.
@@ -114,6 +94,26 @@ For more information:
 This plugin contains compiled JavaScript in `react/build/`. The uncompiled source code is publicly available at [https://github.com/Really-Simple-Plugins/metricool](https://github.com/Really-Simple-Plugins/metricool). The source of the admin app is located in `react/src/`.
 
 To build the admin app, run `npm install` and `npm run build` in the `react/` directory.
+
+== About Really Simple Plugins ==
+Really Simple Plugins is the creator of most-used plugins Really Simple Security and Complianz. With a total of ~6 million installs, we focus on making the most user-friendly and easy-to-use plugins. We work with Metricool to make the very best social media metrics and planning tool available directly in your WordPress dashboard.
+
+== Installation ==
+
+1. Upload `metricool.zip` via WordPress -> Plugins -> Add New or the unzipped file via FTP to the `/wp-content/plugins/` directory
+2. Activate the plugin through the Plugins menu in WordPress
+3. Follow the short plugin onboarding and immediately enjoy useful site and social media analytics!
+
+== Frequently Asked Questions ==
+
+= Is Metricool free to use? =
+Yes, the plugin and registering an account at Metricool.com is entirely free, without the need to add credit card information. You can gather metrics from your site and multiple social media accounts without the need to upgrade.
+
+= Do I need to register for an account? =
+Yes, we need to authenticate your site as your site statistics will be processed through our API. This allows us to provide you with the best features. The plugin will assist you through the short onboarding process. Alternatively, you can register an account at https://metricool.com
+
+= What if I already have a Metricool account? =
+You can skip the onboarding and login with your existing login credentials.
 
 == Screenshots ==
 
