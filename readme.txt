@@ -109,6 +109,12 @@ For more information:
 * Really Simple Plugins: [Terms of Use](https://really-simple-ssl.com/legal/terms-of-use/) & [Privacy Statement](https://really-simple-ssl.com/legal/privacy-statement/)
 * Google reCAPTCHA: [Terms of Service](https://policies.google.com/terms) & [Privacy Policy](https://policies.google.com/privacy)
 
+== Source code ==
+
+This plugin contains compiled JavaScript in `react/build/`. The uncompiled source code is publicly available at [https://github.com/Really-Simple-Plugins/metricool](https://github.com/Really-Simple-Plugins/metricool). The source of the admin app is located in `react/src/`.
+
+To build the admin app, run `npm install` and `npm run build` in the `react/` directory.
+
 == Screenshots ==
 
 1. The in-plugin Dashboard, with site statistics
