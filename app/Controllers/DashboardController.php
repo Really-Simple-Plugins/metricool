@@ -81,7 +81,7 @@ class DashboardController implements ControllerInterface
      */
     public function addDashboardPage(): void
     {
-        if (current_user_can('metricool_manage') === false) {
+        if ($this->userCanManage() === false) {
             return;
         }
 
