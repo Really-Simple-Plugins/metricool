@@ -41,13 +41,12 @@ class DashboardController implements ControllerInterface
 
     public function register(): void
     {
-        // Show forced login screen when coming from legacy
-        add_action('metricool_plugin_legacy_upgrade', [$this->service, 'enableForcedLogin']);
-        add_action('metricool_onboarding_completed', [$this->service, 'disableForcedLogin']);
-
         // Redirect on the activation hook, but do it after anything else.
         add_action('metricool_activation', [$this, 'maybeRedirectToDashboard'], 9999);
 
+        // Show forced login screen when coming from legacy
+        add_action('metricool_plugin_legacy_upgrade', [$this->service, 'enableForcedLogin']);
+        add_action('metricool_onboarding_completed', [$this->service, 'disableForcedLogin']);
         add_action('admin_menu', [$this, 'addDashboardPage']);
     }
 
@@ -55,6 +54,10 @@ class DashboardController implements ControllerInterface
      * Redirect to metricool dashboard page on activation, but only if the user
      * manually activated the plugin via the plugins overview. React will handle
      * redirect to onboarding if needed.
+     *
+     * Doesn't need a capability check since this runs during activation and the
+     * capability may not have been assigned to the current user yet. The
+     * dashboard page itself is still protected via {@see self::addDashboardPage()}.
      *
      * @param string $pageSource The page where the activation was triggered,
      * usually 'plugins.php' but can be other pages as well.
@@ -71,11 +74,17 @@ class DashboardController implements ControllerInterface
 
     /**
      * Add the dashboard page to the admin menu of WordPress. Also triggers the
-     * action to enqueue scripts and styles
+     * action to enqueue scripts and styles. Only adds the page if the user has
+     * the correct capability.
+     *
      * @uses apply_filters metricool_menu_position
      */
     public function addDashboardPage(): void
     {
+        if (current_user_can('metricool_manage') === false) {
+            return;
+        }
+
         /**
          * Filter: metricool_menu_position
          * Can be used to change the position of the menu item in the admin menu.
