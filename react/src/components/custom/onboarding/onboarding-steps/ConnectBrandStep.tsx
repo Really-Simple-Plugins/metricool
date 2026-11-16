@@ -19,16 +19,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import OnboardingSchema from "@/support/form-schemas/OnboardingSchema.ts";
 import DOMPurify from "dompurify";
 import { useAuthenticationData } from "@/hooks/useAuthenticationData";
-import { type Dispatch, type SetStateAction } from "react";
 import { queryClient } from "@/main.tsx";
 import { useConnectedBrandsData } from "@/hooks/useConnectedBrandsData.tsx";
 
 type ConnectBrandStepProps = {
-    setModalOpen?: Dispatch<SetStateAction<boolean>>,
     resetSignInSteps?: () => void,
 }
 
-const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepProps) => {
+const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
     const { metricool } = useGlobalContext();
 
     const {
@@ -56,7 +54,6 @@ const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepPr
         logoutMutation: { mutate: logoutUser },
         finishOnboardingMutation: { mutate: onSubmit, error: submitError },
     } = useAuthenticationData({
-        ...(setModalOpen && { logoutCallback: () => setModalOpen(false) }),
         ...(!resetSignInSteps && { reloadOnLogout: true })
     });
 
