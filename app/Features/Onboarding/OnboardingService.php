@@ -110,14 +110,13 @@ class OnboardingService
     }
 
     /**
-     * Activate the tracking hash for the given brand and store it in the
-     * database. The plugin does not store a hash with an invalid format.
+     * Activate the tracking hash for the given brand and store it in the database
      */
     private function activateTrackingHash(array $brand): void
     {
         $trackingId = isset($brand['hash']) ? (string) $brand['hash'] : null;
 
-        if ($trackingId !== null && $this->tracking->isValidTrackingHash($trackingId)) {
+        if ($trackingId !== null) {
             $this->tracking->storeTrackingHash($trackingId)
                 ->activateTrackingWidget();
         }
