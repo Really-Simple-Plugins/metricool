@@ -88,7 +88,7 @@ const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
                             __html:
                                 DOMPurify.sanitize(
                                     sprintf(
-                                        /*translators: the two variables are opening and closing anchor tags */
+                                        /*translators: the first two variables are opening and closing anchor tags, the third is a translated string of 'Cancel' */
                                         __("Don’t see the brand you’re looking for? Switch accounts on %1$sMetricool.com%2$s and click '%3$s' to reconnect this website to your brand.", "metricool"),
                                         `<a href=${metricool.trusted_urls.base_url} target="_blank" class="underline font-semibold text-rsp-info-dark">`,
                                         `</a>`,
