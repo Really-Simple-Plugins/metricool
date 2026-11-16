@@ -10,7 +10,7 @@ import {
     Select,
     SelectOption,
 } from "@/components/shared";
-import { __ } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 import { useGlobalContext } from "@/context/GlobalContext.tsx";
 import { clsx } from "clsx";
 import { useForm } from "react-hook-form";
@@ -22,7 +22,6 @@ import { useAuthenticationData } from "@/hooks/useAuthenticationData";
 import { type Dispatch, type SetStateAction } from "react";
 import { queryClient } from "@/main.tsx";
 import { useConnectedBrandsData } from "@/hooks/useConnectedBrandsData.tsx";
-import { createInterpolateElement } from "@wordpress/element";
 
 type ConnectBrandStepProps = {
     setModalOpen?: Dispatch<SetStateAction<boolean>>,
@@ -71,14 +70,6 @@ const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepPr
         }
     };
 
-    const missingBrandNotice = createInterpolateElement(
-        /* translators: Please include the opening and closing <a> tags in your translation */
-        __("Don’t see the brand you’re looking for? <a>Go to Metricool.com</a> and make sure you’re logged into the correct account.", "metricool"),
-        {
-            a: <a className={"underline"} onClick={onCancel} href={metricool.trusted_urls.base_url} target={"_blank"} rel={"noopener noreferrer"}/>,
-        }
-    );
-
     return (
         <FlexContainer direction={"column"} className={"justify-center gap-6! items-center"}>
             <FlexContainer direction={"column"} className={"w-full gap-2!"}>
@@ -95,7 +86,20 @@ const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepPr
                     variant={"info"}
                     className={"text-left"}
                 >
-                    <div>{missingBrandNotice}</div>
+                    <div
+                        dangerouslySetInnerHTML={{
+                            __html:
+                                DOMPurify.sanitize(
+                                    sprintf(
+                                        /*translators: the two variables are opening and closing anchor tags */
+                                        __("Don’t see the brand you’re looking for? Switch accounts on %1$sMetricool.com%2$s and click '%3$s' to reconnect this website to your brand.", "metricool"),
+                                        `<a href=${metricool.trusted_urls.base_url} target="_blank" class="underline font-semibold text-rsp-info-dark">`,
+                                        `</a>`,
+                                        __("Cancel", "metricool")),
+                                    { ADD_ATTR: ["target"] }
+                                )
+                        }}
+                    />
                 </Alert>
             </FlexContainer>
             {submitError && (
