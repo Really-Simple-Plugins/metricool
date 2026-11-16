@@ -92,7 +92,8 @@ const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
                                         __("Don’t see the brand you’re looking for? Switch accounts on %1$sMetricool.com%2$s and click '%3$s' to reconnect this website to your brand.", "metricool"),
                                         `<a href=${metricool.trusted_urls.base_url} target="_blank" class="underline font-semibold text-rsp-info-dark">`,
                                         `</a>`,
-                                        __("Cancel", "metricool")),
+                                        __("Cancel", "metricool")
+                                    ),
                                     { ADD_ATTR: ["target"] }
                                 )
                         }}
