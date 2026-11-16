@@ -8,7 +8,6 @@ import { __, sprintf } from "@wordpress/i18n";
 
 type AuthenticationDataProps = {
     reloadOnLogout?: boolean,
-    logoutCallback?: () => void,
     signUpCallbacks?: {
         beforeSignUpCallback: () => void,
         onSignUpSuccessCallback: (onboarding: MetricoolData["onboarding"], account: Pick<Required<MetricoolData>, "account">["account"]) => void,
@@ -21,7 +20,7 @@ type AuthenticationDataProps = {
  *
  * Contains a {@link useMutation} to make the sign-up request.
  */
-const useAuthenticationData = ({ reloadOnLogout, logoutCallback, signUpCallbacks }: AuthenticationDataProps = {}) => {
+const useAuthenticationData = ({ reloadOnLogout, signUpCallbacks }: AuthenticationDataProps = {}) => {
     const { httpClient, dispatch, metricool } = useGlobalContext();
 
     const signUpMutation = useMutation({
@@ -93,9 +92,6 @@ const useAuthenticationData = ({ reloadOnLogout, logoutCallback, signUpCallbacks
             return httpClient.post("logout");
         },
         onSuccess: (response) => {
-            if (logoutCallback) {
-                logoutCallback();
-            }
             if (reloadOnLogout) {
                 window.location.reload();
                 return;
