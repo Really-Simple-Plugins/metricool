@@ -29,16 +29,9 @@ class TrackingScriptController implements ControllerInterface
     }
 
     /**
-     * Enqueue an inline loader in the footer that loads the remote tracking
-     * script async. WordPress cannot load a script async or deferred when it
-     * has an inline script in the 'after' position. Thus the handle has no
-     * source, and the loader does these steps in the browser:
-     * 1. Add the tracking script with the async attribute to the head.
-     * 2. Call beTracker.t() when the tracking script is loaded.
-     *
-     * The page does not wait for the tracking script. When the tracking script
-     * cannot load, the loader does not call the tracker. The URL and the hash
-     * are encoded as JSON for the JavaScript context.
+     * Load the tracking script async. WordPress cannot load a script async when
+     * it has an 'after' inline script. Thus the handle has no source. The inline
+     * loader adds the script and calls beTracker.t() when the script is loaded.
      */
     public function enqueueTrackingScript(): void
     {
