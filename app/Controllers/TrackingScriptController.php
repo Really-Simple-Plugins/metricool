@@ -29,9 +29,16 @@ class TrackingScriptController implements ControllerInterface
     }
 
     /**
-     * Enqueue the remote tracking script in the footer and add the tracker
-     * call after it. The code encodes the hash as JSON for the JavaScript
-     * context.
+     * Enqueue an inline loader in the footer that loads the remote tracking
+     * script async. WordPress cannot load a script async or deferred when it
+     * has an inline script in the 'after' position. Thus the handle has no
+     * source, and the loader does these steps in the browser:
+     * 1. Add the tracking script with the async attribute to the head.
+     * 2. Call beTracker.t() when the tracking script is loaded.
+     *
+     * The page does not wait for the tracking script. When the tracking script
+     * cannot load, the loader does not call the tracker. The URL and the hash
+     * are encoded as JSON for the JavaScript context.
      */
     public function enqueueTrackingScript(): void
     {
@@ -39,18 +46,15 @@ class TrackingScriptController implements ControllerInterface
             return;
         }
 
-        wp_enqueue_script(
-            'metricool_tracking_script',
-            $this->env->getUrl('metricool.tracking_script_url'),
-            [],
-            null,
-            true
-        );
+        wp_register_script('metricool_tracking_script', false, [], null, true);
+        wp_enqueue_script('metricool_tracking_script');
 
         wp_add_inline_script(
             'metricool_tracking_script',
             sprintf(
-                'beTracker.t(%s);',
+                '(function(u,c){var s=document.createElement("script");s.src=u;s.async=true;'
+                . 's.onload=function(){beTracker.t(c);};document.head.appendChild(s);})(%s,%s);',
+                wp_json_encode($this->env->getUrl('metricool.tracking_script_url'), JSON_HEX_TAG),
                 wp_json_encode(['hash' => $this->service->getTrackingHash()], JSON_HEX_TAG)
             )
         );
