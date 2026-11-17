@@ -30,8 +30,8 @@ class TrackingScriptController implements ControllerInterface
 
     /**
      * Load the tracking script async. WordPress cannot load a script async when
-     * it has an 'after' inline script. Thus the handle has no source. The inline
-     * loader adds the script and calls beTracker.t() when the script is loaded.
+     * it has an 'after' inline script. Thus the handle has no source, and the
+     * inline loader adds the script and calls beTracker.t() when it is loaded.
      */
     public function enqueueTrackingScript(): void
     {
