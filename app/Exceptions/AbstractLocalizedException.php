@@ -21,12 +21,6 @@ abstract class AbstractLocalizedException extends Exception
     protected const MESSAGE = 'An error occurred';
 
     /**
-     * The links config instance is used to fetch the support ticket link in
-     * the {@see defaultMessage} method.
-     */
-    protected ?MetricoolLinksConfig $links = null;
-
-    /**
      * The localized user facing message. By default, the global error message
      * set by {@see defaultMessage} is used.
      */
