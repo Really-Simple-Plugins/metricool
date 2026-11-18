@@ -7,6 +7,12 @@ namespace Metricool\Support\Helpers\Storages;
 use Metricool\Support\Helpers\DeferredObject;
 use Metricool\Support\Helpers\Storage;
 
+/**
+ * Metricool links configuration helper.
+ *
+ * @mixin Storage This class acts as a proxy to Storage. All method calls are
+ * resolved dynamically through {@see DeferredObject::__get()}
+ */
 final class MetricoolLinksConfig extends DeferredObject
 {
     /**
