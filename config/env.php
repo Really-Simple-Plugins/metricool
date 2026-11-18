@@ -48,11 +48,4 @@ return [
         'version' => 'v1',
         'namespace' => 'metricool',
     ],
-    'frontend' => [
-        'trusted_urls' => [
-            'legal_terms' => 'https://metricool.com/legal-terms/',
-            'new_support_ticket' => 'https://wordpress.org/support/plugin/metricool/#new-topic-0',
-            'base_url' => 'https://app.metricool.com/',
-        ],
-    ]
 ];

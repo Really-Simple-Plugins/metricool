@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Metricool\Support\Utility;
 
 use Metricool\Bootstrap\App;
-use Metricool\Support\Helpers\Storages\EnvironmentConfig;
+use Metricool\Support\Helpers\Storages\MetricoolLinksConfig;
 
 class SanitizeUtility
 {
@@ -51,7 +51,7 @@ class SanitizeUtility
      */
     private static function trustedUrls(): array
     {
-        $env = App::getInstance()->get(EnvironmentConfig::class);
-        return array_values((array) $env->get('frontend.trusted_urls'));
+        $links = App::getInstance()->get(MetricoolLinksConfig::class);
+        return array_values((array) $links->all());
     }
 }

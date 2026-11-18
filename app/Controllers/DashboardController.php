@@ -17,6 +17,7 @@ use Metricool\Http\Metricool\MetricoolApi;
 use Metricool\Interfaces\ControllerInterface;
 use Metricool\Services\MetricoolAccountService;
 use Metricool\Support\Helpers\Storages\EnvironmentConfig;
+use Metricool\Support\Helpers\Storages\MetricoolLinksConfig;
 
 class DashboardController implements ControllerInterface
 {
@@ -29,14 +30,16 @@ class DashboardController implements ControllerInterface
     private DashboardService $service;
     private MetricoolAccountService $account;
     private LanguagesConfig $languages;
+    private MetricoolLinksConfig $links;
 
-    public function __construct(EnvironmentConfig $env, MetricoolApi $metricool, DashboardService $service, MetricoolAccountService $account, LanguagesConfig $languages)
+    public function __construct(EnvironmentConfig $env, MetricoolApi $metricool, DashboardService $service, MetricoolAccountService $account, LanguagesConfig $languages, MetricoolLinksConfig $links)
     {
         $this->env = $env;
         $this->metricool = $metricool;
         $this->service = $service;
         $this->account = $account;
         $this->languages = $languages;
+        $this->links = $links;
     }
 
     public function register(): void
@@ -282,7 +285,7 @@ class DashboardController implements ControllerInterface
             'site_url' => site_url(),
             'assets_url' => $this->env->getUrl('plugin.assets_url'),
             'json_translations' => ($chunkTranslation['json_translations'] ?? []),
-            'trusted_urls' => $this->env->get('frontend.trusted_urls'),
+            'metricool_links' => $this->links->all(),
             'onboarding' => [
                 'state' => $this->service->state(),
                 'mode' => $this->service->mode(),
