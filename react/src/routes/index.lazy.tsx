@@ -37,7 +37,7 @@ function Index() {
      * backend. If the href doesn't match any of the urls, the element is removed.
      */
     DOMPurify.addHook("afterSanitizeAttributes", (node) => {
-        const listOfAcceptedLinks = Object.values(metricool.trusted_urls);
+        const listOfAcceptedLinks = Object.values(metricool.metricool_links);
         const href = node.getAttribute("href");
         if (href && !listOfAcceptedLinks.includes(href)) {
             node.remove();

@@ -113,7 +113,7 @@ const OnboardingForm = ({ onSubmit, isSignUpPending, onSignInClick }: Onboarding
                                         sprintf(
                                             /*translators: the two variables are opening and closing anchor tags */
                                             __("I have read and accept the %1$sLegal Terms%2$s by Metricool.", "metricool"),
-                                            `<a href=${metricool.trusted_urls.legal_terms} target="_blank" class="underline text-rss-blue hover:text-rss-blue">`,
+                                            `<a href=${metricool.metricool_links.legal_terms} target="_blank" class="underline text-rss-blue hover:text-rss-blue">`,
                                             `</a>`),
                                         { ADD_ATTR: ["target"] }
                                     )

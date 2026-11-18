@@ -75,7 +75,7 @@ const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepPr
         /* translators: Please include the opening and closing <a> tags in your translation */
         __("Don’t see the brand you’re looking for? <a>Go to Metricool.com</a> and make sure you’re logged into the correct account.", "metricool"),
         {
-            a: <a className={"underline"} onClick={onCancel} href={metricool.trusted_urls.base_url} target={"_blank"} rel={"noopener noreferrer"}/>,
+            a: <a className={"underline"} onClick={onCancel} href={metricool.metricool_links.base_url} target={"_blank"} rel={"noopener noreferrer"}/>,
         }
     );
 
@@ -114,7 +114,7 @@ const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepPr
                         isLoading={isLoading}
                         errorUpdateCount={errorUpdateCount}
                         refetch={refetch}
-                        supportTicketLink={metricool.trusted_urls.new_support_ticket}
+                        supportTicketLink={metricool.metricool_links.new_support_ticket}
                         emptyStateTitle={__("No connected brands", "metricool")}
                         emptyStateDescription={__("There appears to be no connected brands available.", "metricool")}
                     />

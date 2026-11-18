@@ -174,7 +174,7 @@ const AnalyticsTab = () => {
                                 isLoading={isFetching}
                                 errorUpdateCount={errorUpdateCount}
                                 refetch={refetch}
-                                supportTicketLink={metricool.trusted_urls.new_support_ticket}
+                                supportTicketLink={metricool.metricool_links.new_support_ticket}
                                 emptyStateTitle={__("No Analytics data", "metricool")}
                                 emptyStateDescription={__("There appears to be no Analytics data available for the selected time period.", "metricool")}
                             />
