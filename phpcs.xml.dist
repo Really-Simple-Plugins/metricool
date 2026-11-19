@@ -62,5 +62,5 @@
 
     <!-- PHPCompatibility: WP ruleset ignores what WordPress core polyfills -->
     <rule ref="PHPCompatibilityWP"/>
-    <config name="testVersion" value="7.4-8.5"/>
+    <config name="testVersion" value="7.4-8.6"/>
 </ruleset>
