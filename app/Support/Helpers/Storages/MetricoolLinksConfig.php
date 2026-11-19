@@ -16,7 +16,8 @@ use Metricool\Support\Helpers\Storage;
 final class MetricoolLinksConfig extends DeferredObject
 {
     /**
-     * @inheritDoc
+     * Defers to {@see Storage}, which holds the links and handles the
+     * calls made through this class.
      */
     protected function deferredClassString(): string
     {
@@ -24,7 +25,8 @@ final class MetricoolLinksConfig extends DeferredObject
     }
 
     /**
-     * @inheritDoc
+     * Passes the links from config/links.php to the {@see Storage}
+     * constructor as its items.
      */
     protected function deferredConstructArguments(): array
     {
