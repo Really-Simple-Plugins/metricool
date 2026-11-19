@@ -8,7 +8,6 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-use Metricool\Support\Helpers\Storages\LanguagesConfig;
 use Metricool\Traits\HasViews;
 use Metricool\Traits\HasUserAccess;
 use Metricool\Services\DashboardService;
@@ -16,6 +15,7 @@ use Metricool\Traits\HasAllowlistControl;
 use Metricool\Http\Metricool\MetricoolApi;
 use Metricool\Interfaces\ControllerInterface;
 use Metricool\Services\MetricoolAccountService;
+use Metricool\Support\Helpers\Storages\LanguagesConfig;
 use Metricool\Support\Helpers\Storages\EnvironmentConfig;
 
 class DashboardController implements ControllerInterface
@@ -47,6 +47,7 @@ class DashboardController implements ControllerInterface
         // Show forced login screen when coming from legacy
         add_action('metricool_plugin_legacy_upgrade', [$this->service, 'enableForcedLogin']);
         add_action('metricool_onboarding_completed', [$this->service, 'disableForcedLogin']);
+
         add_action('admin_menu', [$this, 'addDashboardPage']);
     }
 
@@ -55,12 +56,11 @@ class DashboardController implements ControllerInterface
      * manually activated the plugin via the plugins overview. React will handle
      * redirect to onboarding if needed.
      *
-     * Doesn't need a capability check since this runs during activation and the
-     * capability may not have been assigned to the current user yet. The
-     * dashboard page itself is still protected via {@see self::addDashboardPage()}.
-     *
      * @param string $pageSource The page where the activation was triggered,
      * usually 'plugins.php' but can be other pages as well.
+     *
+     * @internal Do not add a capability check to this method as this prevents
+     *  the redirect from happening. Capability is only added on that redirect.
      */
     public function maybeRedirectToDashboard(string $pageSource = ''): void
     {
