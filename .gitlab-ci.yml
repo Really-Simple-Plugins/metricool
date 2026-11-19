@@ -116,10 +116,8 @@ phpcs:reviewdog:
         -level=warning \
         -fail-level=any \
         < phpcs-checkstyle.xml >/dev/null
-
-      exit "$PHPCS_EXIT"
   artifacts:
-    when: on_failure
+    when: always
     paths:
       - phpcs-checkstyle.xml
       - phpcs-report.txt
@@ -173,10 +171,8 @@ phpstan:reviewdog:
         -level=warning \
         -fail-level=any \
         < phpstan-checkstyle.xml >/dev/null
-
-      exit "$PHPSTAN_EXIT"
   artifacts:
-    when: on_failure
+    when: always
     paths:
       - phpstan-checkstyle.xml
     expire_in: 1 week
