@@ -288,6 +288,7 @@ create_release:
       --exclude="/$PLUGIN_SLUG"
       --exclude=".git*"
       --exclude="*.dist"
+      --exclude=phpmd.baseline.xml
       --exclude=.agents
       --exclude=README.md
       --exclude=composer.lock
