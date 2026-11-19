@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<phpmd-baseline>
+  <violation rule="PHPMD\Rule\Controversial\CamelCaseVariableName" file="app/Controllers/AdminController.php"/>
+  <violation rule="PHPMD\Rule\Design\ExitExpression" file="app/Controllers/DashboardController.php"/>
+  <violation rule="PHPMD\Rule\Controversial\CamelCaseVariableName" file="app/Controllers/DashboardController.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\IfStatementAssignment" file="app/Controllers/DashboardController.php" method="getReactChunkTranslations"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Controllers/MigrationsController.php"/>
+  <violation rule="PHPMD\Rule\Naming\ShortVariable" file="app/Controllers/MigrationsController.php"/>
+  <violation rule="PHPMD\Rule\Design\ExitExpression" file="app/Controllers/SharePostController.php"/>
+  <violation rule="PHPMD\Rule\UnusedLocalVariable" file="app/Exceptions/SettingsException.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Exceptions/SettingsException.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Features/AdminNotices/AbstractAdminNotice.php"/>
+  <violation rule="PHPMD\Rule\Naming\LongVariable" file="app/Features/AdminNotices/Notices/ReviewNotice.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\ElseExpression" file="app/Features/Notifications/NotificationListener.php"/>
+  <violation rule="PHPMD\Rule\UnusedLocalVariable" file="app/Features/Notifications/NotificationsService.php"/>
+  <violation rule="PHPMD\Rule\Design\ExitExpression" file="app/Features/Onboarding/OnboardingController.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\ElseExpression" file="app/Features/TaskManagement/TaskManagementListener.php"/>
+  <violation rule="PHPMD\Rule\UnusedLocalVariable" file="app/Features/TaskManagement/TaskManagementService.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Features/UserSettings/Factories/FieldFactory.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Features/UserSettings/Factories/StorageFactory.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Features/UserSettings/Fields/Field.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Features/UserSettings/Storage/AbstractStorage.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Features/UserSettings/Storage/OptionsStorage.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Http/Endpoints/DistributionEndpoint.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Http/Metricool/Entities/DistributionStatistics.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Http/Metricool/Entities/RealtimeStatistics.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Http/Metricool/Entities/TimelineStatistics.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Http/Metricool/Entities/UserSettings.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Http/Metricool/Filters/PeriodFilter.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Http/Metricool/MetricoolApi.php"/>
+  <violation rule="PHPMD\Rule\Design\TooManyMethods" file="app/Http/Metricool/MetricoolClient.php"/>
+  <violation rule="PHPMD\Rule\Design\TooManyPublicMethods" file="app/Http/Metricool/MetricoolClient.php"/>
+  <violation rule="PHPMD\Rule\Design\WeightedMethodCount" file="app/Http/Metricool/MetricoolClient.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\ElseExpression" file="app/Http/Metricool/Traits/IsFilterable.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Http/RSPAL/RspalApiClient.php"/>
+  <violation rule="PHPMD\Rule\Naming\ShortMethodName" file="app/Interfaces/MigrationInterface.php" method="up"/>
+  <violation rule="PHPMD\Rule\Naming\LongVariable" file="app/Managers/AbstractManager.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Managers/AbstractManager.php"/>
+  <violation rule="PHPMD\Rule\Design\CouplingBetweenObjects" file="app/Managers/EndpointManager.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Managers/EndpointManager.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\UndefinedVariable" file="app/Services/Analytics/TrendService.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Services/Analytics/TrendService.php"/>
+  <violation rule="PHPMD\Rule\Naming\LongVariable" file="app/Services/Analytics/TrendService.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\ElseExpression" file="app/Services/OptionsService.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Services/OtherPluginService.php"/>
+  <violation rule="PHPMD\Rule\UnusedLocalVariable" file="app/Support/Builders/StatsChartTableBuilder.php"/>
+  <violation rule="PHPMD\Rule\UnusedLocalVariable" file="app/Support/Builders/StatsTimelineBuilder.php"/>
+  <violation rule="PHPMD\Rule\Design\TooManyPublicMethods" file="app/Support/Helpers/Collection.php"/>
+  <violation rule="PHPMD\Rule\Design\WeightedMethodCount" file="app/Support/Helpers/Collection.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\ElseExpression" file="app/Support/Helpers/Collection.php"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="app/Support/Helpers/Collection.php" method="operatorForWhere"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Support/Helpers/DeferredObject.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Support/Helpers/Event.php"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="app/Support/Helpers/Storages/GeneralConfig.php" method="storageFromPath"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Support/Helpers/Storages/GeneralConfig.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\ElseExpression" file="app/Support/Helpers/Storages/GeneralConfig.php"/>
+  <violation rule="PHPMD\Rule\Controversial\CamelCaseVariableName" file="app/Support/Utility/StringUtility.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Support/Validation/RuleFactory.php"/>
+  <violation rule="PHPMD\Rule\Design\NumberOfChildren" file="app/Support/Validation/Rules/AbstractRule.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Traits/HasRestAccess.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Traits/HasViews.php"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="bootstrap/App.php" method="make"/>
+  <violation rule="PHPMD\Rule\Design\NpathComplexity" file="bootstrap/App.php" method="make"/>
+  <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="bootstrap/App.php"/>
+  <violation rule="PHPMD\Rule\Design\TooManyPublicMethods" file="bootstrap/Plugin.php"/>
+  <violation rule="PHPMD\Rule\Design\CouplingBetweenObjects" file="bootstrap/Plugin.php"/>
+</phpmd-baseline>
