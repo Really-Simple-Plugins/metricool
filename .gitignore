@@ -84,12 +84,14 @@ assets/languages/*
 !assets/languages/index.php
 !assets/languages/*.pot
 
-# Ignore PHPCS and PHPStan reports
+# Ignore PHPCS, PHPStan and PHPMD reports
 phpcs-report.txt
 phpcs-checkstyle.xml
 phpstan-report.txt
 phpstan-checkstyle.xml
+phpmd-checkstyle.xml
 
-# Ignore PHPCS and PHPStan local configs
+# Ignore PHPCS, PHPStan and PHPMD local configs
 phpcs.xml
 phpstan.neon
+phpmd.xml
