@@ -8,10 +8,10 @@ use Metricool\Support\Helpers\DeferredObject;
 use Metricool\Support\Helpers\Storage;
 
 /**
- * Metricool links configuration helper.
+ * Provides the Metricool URLS from config/links.php.
  *
  * @mixin Storage This class acts as a proxy to Storage. All method calls are
- * resolved dynamically through {@see DeferredObject::__get()}
+ * resolved dynamically through {@see DeferredObject::__call()}
  */
 final class MetricoolLinksConfig extends DeferredObject
 {
@@ -34,7 +34,7 @@ final class MetricoolLinksConfig extends DeferredObject
     }
 
     /**
-     * Method automatically resolves the environment configuration file.
+     * Load the link items from the links configuration file.
      */
     private function getStorageItems(): array
     {

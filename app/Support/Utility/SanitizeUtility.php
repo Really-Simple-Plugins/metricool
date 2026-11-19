@@ -12,7 +12,7 @@ class SanitizeUtility
     /**
      * Use this method to sanitize messages that are displayed to the user. The
      * messages are stripped from all HTML except for <strong> tags and
-     * <a href|target|rel> tags that are listed in frontend.trusted_urls.
+     * <a href|target|rel> tags that are listed in the links config.
      */
     public static function sanitizeMessage(string $message): string
     {
@@ -47,7 +47,7 @@ class SanitizeUtility
     }
 
     /**
-     * Returns the trusted URLs from the env config.
+     * Returns the trusted URLs from the links config.
      */
     private static function trustedUrls(): array
     {
