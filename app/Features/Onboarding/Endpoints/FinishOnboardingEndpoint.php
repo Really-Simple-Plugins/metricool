@@ -9,7 +9,7 @@ use WP_REST_Server;
 use Metricool\Traits\HasRestAccess;
 use Metricool\Interfaces\SingleEndpointInterface;
 use Metricool\Features\Onboarding\OnboardingService;
-use Metricool\Support\Helpers\Storages\EnvironmentConfig;
+use Metricool\Support\Helpers\Storages\MetricoolLinksConfig;
 use Metricool\Features\Onboarding\Exceptions\BrandAccessDeniedException;
 
 final class FinishOnboardingEndpoint implements SingleEndpointInterface
@@ -19,12 +19,12 @@ final class FinishOnboardingEndpoint implements SingleEndpointInterface
     public const ROUTE = 'onboarding/finish_onboarding';
 
     private OnboardingService $onboarding;
-    private EnvironmentConfig $env;
+    private MetricoolLinksConfig $links;
 
-    public function __construct(OnboardingService $onboarding, EnvironmentConfig $env)
+    public function __construct(OnboardingService $onboarding, MetricoolLinksConfig $links)
     {
         $this->onboarding = $onboarding;
-        $this->env = $env;
+        $this->links = $links;
     }
 
     /**
@@ -82,7 +82,7 @@ final class FinishOnboardingEndpoint implements SingleEndpointInterface
             return $this->sendHttpErrorResponse(wp_kses_post(sprintf(
                 /* translators: %1$s is opening link and %2$s is closing link */
                 __('Something went wrong. Please try again or %1$sleave a support message%2$s.', 'metricool'),
-                '<a href="' . $this->env->get('frontend.trusted_urls.new_support_ticket') . '" target="_blank">',
+                '<a href="' . $this->links->get('new_support_ticket') . '" target="_blank">',
                 '</a>',
             )), ['data' => $e->getMessage()], $e->getCode() ?: 500);
         }
