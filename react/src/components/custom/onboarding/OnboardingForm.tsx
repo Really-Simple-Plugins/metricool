@@ -104,7 +104,7 @@ const OnboardingForm = ({ onSubmit, isSignUpPending, onSignInClick }: Onboarding
                     )}
                     label={(
                         // When links need to be displayed within translatable text, our only option is to use dangerouslySetInnerHTML.
-                        // DOMPurify is used to sanitize, with a custom hook to remove any element containing an href not specified in trusted_urls
+                        // DOMPurify is used to sanitize, with a custom hook to remove any element containing an href not specified in metricool_links
                         <span
                             className={"required-asterisk"}
                             dangerouslySetInnerHTML={{
