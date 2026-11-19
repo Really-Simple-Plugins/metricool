@@ -267,6 +267,10 @@ class DashboardController implements ControllerInterface
 
     /**
      * Build the localization array for the React script with the translations
+     *
+     * @since 2.3.0 Replaced the `trusted_urls` key with `metricool_links`. The
+     * links now come from config/links.php.
+     *
      * @uses apply_filters metricool_localize_dashboard_script
      */
     private function localizedReactSettings(array $chunkTranslation): array
