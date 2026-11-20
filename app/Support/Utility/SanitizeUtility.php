@@ -12,7 +12,9 @@ class SanitizeUtility
     /**
      * Use this method to sanitize messages that are displayed to the user. The
      * messages are stripped from all HTML except for <strong> tags and
-     * <a href|target|rel> tags that are listed in the links config.
+     * <a href|target|rel> tags that are listed in the links config. The check
+     * covers the whole message: If the message contains any untrusted URL,
+     * all <a> tags are stripped.
      */
     public static function sanitizeMessage(string $message): string
     {
