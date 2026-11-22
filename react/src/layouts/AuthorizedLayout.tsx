@@ -34,7 +34,7 @@ const AuthorizedLayout = ({ children }: React.ComponentProps<"div">) => {
                             href={metricoolDynamicUrl.withPath("user-settings/plan")}
                             className={"gap-2! items-center"}
                         >
-                            <Icon icon={"upsell"} className={"text-secondary"}/>
+                            <Icon icon={"upsell"} className={"text-secondary-light"}/>
                             {__("Upgrade", "metricool")}
                         </Link>
                         )
