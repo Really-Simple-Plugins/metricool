@@ -38,7 +38,12 @@ import {
     faSquareArrowUpRight,
     faTable,
 } from "@fortawesome/free-solid-svg-icons";
-import { faCalendar, faCircle, faGem, faPenToSquare, } from "@fortawesome/free-regular-svg-icons";
+import {
+    faCalendar,
+    faCircle,
+    faGem,
+    faPenToSquare,
+} from "@fortawesome/free-regular-svg-icons";
 import {
     faBluesky,
     faFacebook,
@@ -52,9 +57,11 @@ import {
     faWhatsapp,
     faXTwitter,
     faYoutube,
+    type IconDefinition,
 } from "@fortawesome/free-brands-svg-icons";
+import type { ComponentType, ReactElement } from "react";
 
-const iconMap = {
+const iconMap: Record<string, IconDefinition> = {
     "close": faClose,
     "expand": faChevronDown,
     "collapse": faChevronUp,
@@ -105,7 +112,9 @@ const iconMap = {
     "inbox": faInbox,
 };
 
-const Gbp = ({ className, ...props }: Pick<IconProps, "className" | "style">) => (
+type CustomIconProps = Pick<IconProps, "className" | "style">;
+
+const Gbp = ({ className, ...props }: CustomIconProps) => (
     <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="5.5 5.5 8 8"
@@ -116,7 +125,7 @@ const Gbp = ({ className, ...props }: Pick<IconProps, "className" | "style">) =>
     </svg>
 );
 
-const GoogleAds = ({ className, ...props }: Pick<IconProps, "className" | "style">) => (
+const GoogleAds = ({ className, ...props }: CustomIconProps) => (
     className?.includes("text-white") ? (
         <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -146,19 +155,13 @@ const GoogleAds = ({ className, ...props }: Pick<IconProps, "className" | "style
     ));
 
 const Faq = ({ className, ...props }: Omit<IconProps, "icon">) => (
-    <span className={"size-4 relative"}>
-        <FontAwesomeIcon icon={faMessage} className={cn(className, "absolute")} {...props} />
-        <FontAwesomeIcon
-            icon={faQuestion}
-            className={cn(
-                className,
-                "absolute top-[--spacing(-.4)]",
-                className?.includes("text-white") ? "fa-inverse" : "text-black"
-            )}
-            {...props}
-            transform={"shrink-6"}
-        />
-    </span>
+    <FontAwesomeIcon
+        icon={faQuestion}
+        mask={faMessage}
+        className={className}
+        {...props}
+        transform={"shrink-6 up-1.5"}
+    />
 );
 
 const Info = ({ className, ...props }: Omit<IconProps, "icon">) => (
@@ -175,7 +178,7 @@ const Domain = ({ className, ...props }: Omit<IconProps, "icon">) => (
     </span>
 );
 
-const Error = ({ className, ...props }: Pick<IconProps, "className" | "style">) => (
+const Error = ({ className, ...props }: CustomIconProps) => (
     <svg
         xmlns="http://www.w3.org/2000/svg"
         className={className}
@@ -193,7 +196,7 @@ const Error = ({ className, ...props }: Pick<IconProps, "className" | "style">) 
     </svg>
 );
 
-const Warning = ({ className, ...props }: Pick<IconProps, "className" | "style">) => (
+const Warning = ({ className, ...props }: CustomIconProps) => (
     <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
@@ -211,8 +214,18 @@ const Warning = ({ className, ...props }: Pick<IconProps, "className" | "style">
     </svg>
 );
 
+const customIconMap: Record<string, (props: CustomIconProps) => ReactElement> = {
+    "gbp": Gbp,
+    "googleAds": GoogleAds,
+    "faq": Faq,
+    "info": Info,
+    "domain": Domain,
+    "error": Error,
+    "warning": Warning,
+};
+
 export type IconProps = {
-    icon: keyof typeof iconMap | "gbp" | "googleAds" | "faq" | "info" | "domain" | "error" | "warning",
+    icon: keyof typeof iconMap | keyof typeof customIconMap,
     inverse?: boolean,
 } & Omit<FontAwesomeIconProps, "icon" | "size">;
 
@@ -230,58 +243,25 @@ const Icon = ({ icon, className, inverse, style, ...props }: IconProps) => {
         }
     );
 
-    switch (icon) {
-        case "gbp": {
-            return (
-                <Gbp className={classes} style={style}/>
-            );
-        }
-        case "googleAds": {
-            return (
-                <GoogleAds className={classes} {...props}/>
-            );
-        }
-        case "faq": {
-            return (
-                <Faq className={classes} {...props}/>
-            );
-        }
-        case "info": {
-            return (
-                <Info className={classes} {...props}/>
-            );
-        }
-        case "domain": {
-            return (
-                <Domain className={classes} {...props}/>
-            );
-        }
-        case "error": {
-            return (
-                <Error className={classes} {...props}/>
-            );
-        }
-        case "warning": {
-            return (
-                <Warning className={classes} {...props}/>
-            );
-        }
-        default: {
-            return (
-                <FontAwesomeIcon
-                    inverse={inverse}
-                    icon={iconMap[icon]}
-                    className={cn(
-                        {
-                            "animate-spin": (icon === "loading")
-                        },
-                        className
-                    )}
-                    {...props}
-                />
-            );
-        }
+    if (icon in customIconMap) {
+        const CustomIconComponent: ComponentType<CustomIconProps> = customIconMap[icon];
+        return (<CustomIconComponent className={classes} style={style}/>);
     }
+
+    return (
+        <FontAwesomeIcon
+            inverse={inverse}
+            icon={iconMap[icon]}
+            className={cn(
+                {
+                    "animate-spin": (icon === "loading")
+                },
+                className
+            )}
+            style={style}
+            {...props}
+        />
+    );
 };
 
 export { Icon };
