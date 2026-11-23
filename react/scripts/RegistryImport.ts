@@ -11,7 +11,7 @@ const registry = await getRegistry("@RSPDS", {
     useCache: true,
 });
 
-const itemsToSkip = ["npmrc-config", "index", "date-range-picker-select", "date-range-picker", "primitive-calendar", "primitive-popover", "wp-to-date-fns-locale-map", "toggle", "primitive-toggle", "country-translations", "phone-number-input", "primitive-combobox"];
+const itemsToSkip = ["index", "date-range-picker-select", "date-range-picker", "primitive-calendar", "primitive-popover", "wp-to-date-fns-locale-map", "toggle", "primitive-toggle", "country-translations", "phone-number-input", "primitive-combobox"];
 
 const registryItems = registry.items
     .filter((item) => (!(itemsToSkip.includes(item.name))))
