@@ -226,7 +226,6 @@ const customIconMap: Record<string, (props: CustomIconProps) => ReactElement> = 
 
 export type IconProps = {
     icon: keyof typeof iconMap | keyof typeof customIconMap,
-    inverse?: boolean,
 } & Omit<FontAwesomeIconProps, "icon" | "size">;
 
 /**
@@ -245,7 +244,8 @@ const Icon = ({ icon, className, inverse, style, ...props }: IconProps) => {
 
     if (icon in customIconMap) {
         const CustomIconComponent: ComponentType<CustomIconProps> = customIconMap[icon];
-        return (<CustomIconComponent className={classes} style={style}/>);
+        const dataAndAriaProps = Object.fromEntries(Object.entries(props).filter(([key]) => (key.includes("data") || key.includes("aria"))));
+        return (<CustomIconComponent className={classes} style={style} {...dataAndAriaProps}/>);
     }
 
     return (
