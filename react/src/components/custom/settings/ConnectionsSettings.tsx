@@ -40,7 +40,7 @@ const ConnectionsSettings = () => {
                                 isLoading={isLoading}
                                 errorUpdateCount={errorUpdateCount}
                                 refetch={refetch}
-                                supportTicketLink={metricool.metricool_links.new_support_ticket}
+                                supportTicketLink={metricool.links.new_support_ticket}
                                 emptyStateTitle={__("No Connections information", "metricool")}
                                 emptyStateDescription={__("There appears to be no connections information available.", "metricool")}
                             />

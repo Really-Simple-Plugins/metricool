@@ -30,7 +30,7 @@ export const queryClient = new QueryClient();
 // but the tsc complains it can't find it
 // Saving as a const as we have no access to the context before initializing it,
 // but we need it for the ErrorBoundary
-const METRICOOL_SUPPORT_TICKET_LINK = window.metricool.values.metricool_links.new_support_ticket;
+const METRICOOL_SUPPORT_TICKET_LINK = window.metricool.values.links.new_support_ticket;
 
 // Create a new router instance
 // Use hashHistory to make routes relative to the WP route for the plugin

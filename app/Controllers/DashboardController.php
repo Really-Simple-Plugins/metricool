@@ -17,7 +17,7 @@ use Metricool\Http\Metricool\MetricoolApi;
 use Metricool\Interfaces\ControllerInterface;
 use Metricool\Services\MetricoolAccountService;
 use Metricool\Support\Helpers\Storages\EnvironmentConfig;
-use Metricool\Support\Helpers\Storages\MetricoolLinksConfig;
+use Metricool\Support\Helpers\Storages\LinksConfig;
 
 class DashboardController implements ControllerInterface
 {
@@ -30,9 +30,9 @@ class DashboardController implements ControllerInterface
     private DashboardService $service;
     private MetricoolAccountService $account;
     private LanguagesConfig $languages;
-    private MetricoolLinksConfig $links;
+    private LinksConfig $links;
 
-    public function __construct(EnvironmentConfig $env, MetricoolApi $metricool, DashboardService $service, MetricoolAccountService $account, LanguagesConfig $languages, MetricoolLinksConfig $links)
+    public function __construct(EnvironmentConfig $env, MetricoolApi $metricool, DashboardService $service, MetricoolAccountService $account, LanguagesConfig $languages, LinksConfig $links)
     {
         $this->env = $env;
         $this->metricool = $metricool;
@@ -268,7 +268,7 @@ class DashboardController implements ControllerInterface
     /**
      * Build the localization array for the React script with the translations
      *
-     * @since 2.3.0 Replaced the `trusted_urls` key with `metricool_links`. The
+     * @since 2.3.0 Replaced the `trusted_urls` key with `links`. The
      * links now come from config/links.php.
      *
      * @uses apply_filters metricool_localize_dashboard_script
@@ -289,7 +289,7 @@ class DashboardController implements ControllerInterface
             'site_url' => site_url(),
             'assets_url' => $this->env->getUrl('plugin.assets_url'),
             'json_translations' => ($chunkTranslation['json_translations'] ?? []),
-            'metricool_links' => $this->links->all(),
+            'links' => $this->links->all(),
             'onboarding' => [
                 'state' => $this->service->state(),
                 'mode' => $this->service->mode(),

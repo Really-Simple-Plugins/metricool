@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Metricool\Support\Utility;
 
 use Metricool\Bootstrap\App;
-use Metricool\Support\Helpers\Storages\MetricoolLinksConfig;
+use Metricool\Support\Helpers\Storages\LinksConfig;
 
 class SanitizeUtility
 {
@@ -53,7 +53,7 @@ class SanitizeUtility
      */
     private static function trustedUrls(): array
     {
-        $links = App::getInstance()->get(MetricoolLinksConfig::class);
+        $links = App::getInstance()->get(LinksConfig::class);
         return array_values((array) $links->all());
     }
 }

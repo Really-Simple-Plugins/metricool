@@ -9,7 +9,7 @@ use WP_REST_Server;
 use Metricool\Traits\HasRestAccess;
 use Metricool\Interfaces\SingleEndpointInterface;
 use Metricool\Features\Onboarding\OnboardingService;
-use Metricool\Support\Helpers\Storages\MetricoolLinksConfig;
+use Metricool\Support\Helpers\Storages\LinksConfig;
 use Metricool\Features\Onboarding\Exceptions\BrandAccessDeniedException;
 
 final class FinishOnboardingEndpoint implements SingleEndpointInterface
@@ -19,9 +19,9 @@ final class FinishOnboardingEndpoint implements SingleEndpointInterface
     public const ROUTE = 'onboarding/finish_onboarding';
 
     private OnboardingService $onboarding;
-    private MetricoolLinksConfig $links;
+    private LinksConfig $links;
 
-    public function __construct(OnboardingService $onboarding, MetricoolLinksConfig $links)
+    public function __construct(OnboardingService $onboarding, LinksConfig $links)
     {
         $this->onboarding = $onboarding;
         $this->links = $links;

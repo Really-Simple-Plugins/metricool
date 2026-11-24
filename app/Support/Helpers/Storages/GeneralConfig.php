@@ -20,7 +20,7 @@ final class GeneralConfig extends DeferredObject
         'middleware', // MiddlewareConfig
         'user_settings', // UserSettingsConfig
         'languages', // LanguagesConfig
-        'links', // MetricoolLinksConfig
+        'links', // LinksConfig
     ];
 
     /**

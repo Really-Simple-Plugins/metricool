@@ -7,7 +7,7 @@ namespace Metricool\Exceptions;
 use Exception;
 use Metricool\Bootstrap\App;
 use Metricool\Support\Utility\SanitizeUtility;
-use Metricool\Support\Helpers\Storages\MetricoolLinksConfig;
+use Metricool\Support\Helpers\Storages\LinksConfig;
 
 /**
  * Base class for exceptions that expose a localized message for the client.
@@ -60,7 +60,7 @@ abstract class AbstractLocalizedException extends Exception
      */
     final protected function defaultMessage(): string
     {
-        $links = App::getInstance()->get(MetricoolLinksConfig::class);
+        $links = App::getInstance()->get(LinksConfig::class);
 
         return sprintf(
             /* translators: %1$s is opening link and %2$s is closing link */

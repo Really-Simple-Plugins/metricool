@@ -13,7 +13,7 @@ use Metricool\Support\Helpers\Storage;
  * @mixin Storage This class acts as a proxy to Storage. All method calls are
  * resolved dynamically through {@see DeferredObject::__call()}
  */
-final class MetricoolLinksConfig extends DeferredObject
+final class LinksConfig extends DeferredObject
 {
     /**
      * Defers to {@see Storage}, which holds the links and handles the

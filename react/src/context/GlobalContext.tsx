@@ -30,7 +30,7 @@ export type MetricoolData = {
     site_url: string,
     assets_url: string,
     json_translations: string[],
-    metricool_links: {
+    links: {
         legal_terms: string,
         new_support_ticket: string,
         base_url: string,
