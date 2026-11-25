@@ -1,13 +1,13 @@
 import {
     Line as RechartLine,
     LineChart as RechartLineChart,
+    LineDrawShape,
+    type LineDrawShapeProps,
     type LineProps as RechartLineProps,
     XAxis as RechartXAxis,
     type XAxisProps as RechartXAxisProps,
     YAxis as RechartYAxis,
     type YAxisProps as RechartYAxisProps,
-    LineDrawShape,
-    type LineDrawShapeProps,
 } from "recharts";
 import {
     type ChartConfig as PrimitiveChartConfig,
@@ -24,7 +24,7 @@ import { cn } from "cn";
  */
 function OpacityShape(props: LineDrawShapeProps) {
     const hasLineAnimationNotStarted = props.visibleLength === 0;
-    return <LineDrawShape {...props} strokeOpacity={hasLineAnimationNotStarted ? 0 : props.strokeOpacity} />;
+    return <LineDrawShape {...props} strokeOpacity={hasLineAnimationNotStarted ? 0 : props.strokeOpacity}/>;
 }
 
 type ChartConfig = PrimitiveChartConfig & {
@@ -33,11 +33,15 @@ type ChartConfig = PrimitiveChartConfig & {
     }
 }
 
+type ChartData = {
+    [k:string]: string | number | boolean | undefined,
+    label: string
+}
+
 type LineChartProps = {
     chartConfig: ChartConfig,
-    chartData: object[],
-    chartSettings: {
-        xAxisKey: string,
+    chartData: ChartData[],
+    chartSettings?: {
         general?: {
             displayTooltip?: boolean,
             hideTooltipLabel?: boolean,
@@ -80,10 +84,10 @@ const LineChart = ({
             >
                 <RechartXAxis
                     padding={{ left: 12, right: 6 }}
-                    dataKey={chartSettings.xAxisKey}
+                    dataKey={"label"}
                     tickLine={false}
                     axisLine={{ stroke: "#DCDCDE" }}
-                    interval={chartSettings.xAxis?.interval ?? 4}
+                    interval={chartSettings?.xAxis?.interval ?? 4}
                 />
                 <RechartYAxis
                     padding={{ bottom: 12 }}
@@ -96,7 +100,7 @@ const LineChart = ({
                 <PrimitiveChartTooltip
                     cursor={false}
                     content={
-                        <PrimitiveChartTooltipContent hideLabel={chartSettings.general?.hideTooltipLabel ?? false}/>
+                        <PrimitiveChartTooltipContent hideLabel={chartSettings?.general?.hideTooltipLabel ?? false}/>
                     }
                 />
                 {Object.entries(chartConfig).map(([key, data]) => (
