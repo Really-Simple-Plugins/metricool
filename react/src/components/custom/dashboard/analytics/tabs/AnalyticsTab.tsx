@@ -115,7 +115,7 @@ const AnalyticsTab = () => {
             hidden: false,
         },
     });
-    const lineChartXAxisDataKey = "label";
+
     const [xAxisInterval, setXAxisInterval] = useState(getCurrentPeriodFilter(defaultPeriodFilter, dashboardSettings.activePeriodFilter).xAxisInterval);
 
     const adjustXAxisInterval = (timelineDataLength: number) => {
@@ -184,7 +184,6 @@ const AnalyticsTab = () => {
                             className={cn(isFetching && "opacity-45")}
                             chartConfig={chartConfig}
                             chartSettings={{
-                                xAxisKey: lineChartXAxisDataKey,
                                 xAxis: { interval: xAxisInterval },
                             }}
                             maxHeightClass={"max-h-72.5"}

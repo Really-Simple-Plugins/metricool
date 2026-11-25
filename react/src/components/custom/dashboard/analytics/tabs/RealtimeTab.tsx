@@ -7,7 +7,6 @@ import { isEmptyArray } from "@/support/functions/utils.ts";
 
 const RealtimeTab = () => {
     const { dynamicPluginUrl, pluginData } = useAppContext();
-    const lineChartXAxisDataKey = "label";
 
     const {
         realtimeDataQuery: {
@@ -63,9 +62,6 @@ const RealtimeTab = () => {
                     </FlexContainer>
                     <hr className={"-mx-2"}/>
                     <LineChart
-                        chartSettings={{
-                            xAxisKey: lineChartXAxisDataKey,
-                        }}
                         maxHeightClass={"max-h-72.5"}
                         chartConfig={chartConfig}
                         chartData={realTimeData.timelineData}
