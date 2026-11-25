@@ -9,7 +9,8 @@ export type MetricData = {
 }
 
 type TimelineData = {
-    date: string,
+    timestamp: number,
+    label: string,
     pageViews: number,
     comments: number,
     posts: number,
