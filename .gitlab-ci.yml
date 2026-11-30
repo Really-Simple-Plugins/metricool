@@ -245,12 +245,6 @@ create_release:
       when: manual
       allow_failure: true
   before_script:
-    # Check for Font Awesome Pro token
-    - |
-      if [ -z "${NPMRC_FA_AUTH_TOKEN:-}" ]; then
-        echo "ERROR: NPMRC_FA_AUTH_TOKEN CI/CD variable is not set."
-        exit 1
-      fi
     # Install OS deps for packaging
     - apt-get update -qq
     - apt-get install -yqq --no-install-recommends unzip zip rsync php-cli php-zip php-xml php-mbstring php-curl > /dev/null
@@ -276,7 +270,6 @@ create_release:
       fi
 
     # Build plugin
-    - sed "s/NPMRC_FA_AUTH_TOKEN/${NPMRC_FA_AUTH_TOKEN}/g" react/.npmrc.config > react/.npmrc
     - (cd react && npm ci && npm run build)
     - composer install --no-interaction --no-progress --prefer-dist
     - test -f vendor/_scoped/scoper-autoload.php
