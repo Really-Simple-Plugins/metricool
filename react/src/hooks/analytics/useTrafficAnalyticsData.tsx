@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { type TrafficDataTableColumns } from "@/components/custom";
 
 /**
@@ -7,7 +7,7 @@ import { type TrafficDataTableColumns } from "@/components/custom";
  *
  */
 const useTrafficAnalyticsData = () => {
-    const { httpClient } = useGlobalContext();
+    const { httpClient } = useAppContext();
 
     const trafficDataQuery = useQuery({
         queryKey: ["analytics", "traffic"],

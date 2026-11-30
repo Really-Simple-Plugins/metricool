@@ -11,7 +11,7 @@ import {
     SelectOption,
 } from "@/components/shared";
 import { __ } from "@wordpress/i18n";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { cn } from "cn";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -30,7 +30,7 @@ type ConnectBrandStepProps = {
 }
 
 const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepProps) => {
-    const { metricool } = useGlobalContext();
+    const { pluginData } = useAppContext();
 
     const {
         handleSubmit,
@@ -75,7 +75,7 @@ const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepPr
         /* translators: Please include the opening and closing <a> tags in your translation */
         __("Don’t see the brand you’re looking for? <a>Go to Metricool.com</a> and make sure you’re logged into the correct account.", "metricool"),
         {
-            a: <a className={"underline"} onClick={onCancel} href={metricool.trusted_urls.base_url} target={"_blank"} rel={"noopener noreferrer"}/>,
+            a: <a className={"underline"} onClick={onCancel} href={pluginData.trusted_urls.base_url} target={"_blank"} rel={"noopener noreferrer"}/>,
         }
     );
 
@@ -83,7 +83,7 @@ const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepPr
         <FlexContainer direction={"column"} className={"justify-center gap-6! items-center"}>
             <FlexContainer direction={"column"} className={"w-full gap-2!"}>
                 <DialogHeader className={"justify-center items-center"}>
-                    <img src={`${metricool.assets_url}img/onboarding-connect-brand.svg`} alt={__("Link icon", "metricool")}/>
+                    <img src={`${pluginData.assets_url}img/onboarding-connect-brand.svg`} alt={__("Link icon", "metricool")}/>
                     <DialogTitle className={"font-bold font-nunito m-0 text-2xl"}>
                         {__("Connect your brand", "metricool")}
                     </DialogTitle>
@@ -114,7 +114,7 @@ const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepPr
                         isLoading={isLoading}
                         errorUpdateCount={errorUpdateCount}
                         refetch={refetch}
-                        supportTicketLink={metricool.trusted_urls.new_support_ticket}
+                        supportTicketLink={pluginData.trusted_urls.new_support_ticket}
                         emptyStateTitle={__("No connected brands", "metricool")}
                         emptyStateDescription={__("There appears to be no connected brands available.", "metricool")}
                     />

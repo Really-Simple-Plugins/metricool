@@ -1,4 +1,4 @@
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { showToast, type TaskProps, } from "@/components/shared";
 import { __ } from "@wordpress/i18n";
@@ -15,7 +15,7 @@ type UseTaskDataProps = {
  * Contains a {@link useMutation} which dismisses a task based on ID.
  */
 const useTaskData = ({ hasConnectedAccountsDataLoaded }: UseTaskDataProps) => {
-    const { httpClient } = useGlobalContext();
+    const { httpClient } = useAppContext();
 
     // The 'enabled' option ensures the connected accounts call, which updates the
     // first_connection task in the database if a connection is detected, will

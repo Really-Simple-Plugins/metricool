@@ -10,7 +10,7 @@ import {
     SelectOption,
 } from "@/components/shared";
 import { __ } from "@wordpress/i18n";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { useState } from "react";
 import { cn, isEmptyArray } from "@/support/functions/utils";
 import { useWebAnalyticsData } from "@/hooks/analytics/useWebAnalyticsData.tsx";
@@ -85,7 +85,7 @@ const getCurrentPeriodFilter = (defaultPeriodFilter: PeriodFilterOption, activeP
 };
 
 const AnalyticsTab = () => {
-    const { metricool, dispatch, dashboardSettings, metricoolDynamicUrl } = useGlobalContext();
+    const { pluginData, dispatch, dashboardSettings, dynamicPluginUrl } = useAppContext();
 
     const [periodFilter, setPeriodFilter] = useState(getCurrentPeriodFilter(defaultPeriodFilter, dashboardSettings.activePeriodFilter));
     const [chartConfig, setChartConfig] = useState<AnalyticsChartConfig>({
@@ -174,7 +174,7 @@ const AnalyticsTab = () => {
                                 isLoading={isFetching}
                                 errorUpdateCount={errorUpdateCount}
                                 refetch={refetch}
-                                supportTicketLink={metricool.trusted_urls.new_support_ticket}
+                                supportTicketLink={pluginData.trusted_urls.new_support_ticket}
                                 emptyStateTitle={__("No Analytics data", "metricool")}
                                 emptyStateDescription={__("There appears to be no Analytics data available for the selected time period.", "metricool")}
                             />
@@ -199,7 +199,7 @@ const AnalyticsTab = () => {
                     <Select
                         disabled={isFetching}
                         defaultValue={periodFilter.option}
-                        icon={!metricool.account?.is_premium ? {
+                        icon={!pluginData.account?.is_premium ? {
                             icon: "upsell",
                             className: "bg-upsell size-2.5 p-0.5 text-black rounded-full"
                         } : undefined}
@@ -219,12 +219,12 @@ const AnalyticsTab = () => {
                         placeholder={periodFilter.label}
                     >
                         {Object.values(periodFilterOptions).map((filterOption) =>
-                            filterOption.isUpsell && !metricool.account?.is_premium ? (
+                            filterOption.isUpsell && !pluginData.account?.is_premium ? (
                                 <DisabledSelectOption
                                     className={"bg-secondary-light hover:bg-upsell focus:bg-upsell"}
                                 >
                                     <Link
-                                        href={metricoolDynamicUrl.withPath("user-settings/plan")}
+                                        href={dynamicPluginUrl.withPath("user-settings/plan")}
                                         className={"no-underline! font-semibold hover:text-black gap-2! items-center"}
                                     >
                                         <span className={"flex size-3.5 items-center justify-center"}>
@@ -244,15 +244,15 @@ const AnalyticsTab = () => {
                         )}
                     </Select>
                     <Link
-                        variant={metricool.account?.is_premium ? "black-ghost" : "upsell"}
+                        variant={pluginData.account?.is_premium ? "black-ghost" : "upsell"}
                         className={cn(
                             "gap-2! items-center",
                             {
-                                "border-neutral-200": metricool.account?.is_premium,
+                                "border-neutral-200": pluginData.account?.is_premium,
                             }
                         )}
                         size={"sm"}
-                        href={metricoolDynamicUrl.withPath("evolution/reports")}
+                        href={dynamicPluginUrl.withPath("evolution/reports")}
                     >
                         <Icon icon={"file"}/>
                         {__("Report", "metricool")}
@@ -260,7 +260,7 @@ const AnalyticsTab = () => {
                 </FlexContainer>
                 <Link
                     variant={"primary-gradient-ghost"}
-                    href={metricoolDynamicUrl.withPath("evolution/web")}
+                    href={dynamicPluginUrl.withPath("evolution/web")}
                     className={"gap-2! items-center"}
                 >
                     {__("View Analytics", "metricool")}

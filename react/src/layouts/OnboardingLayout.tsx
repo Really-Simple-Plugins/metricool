@@ -1,6 +1,7 @@
 import { __ } from "@wordpress/i18n";
 import { Alert, Dialog, FlexContainer, Header } from "@/components/shared";
-import { type MetricoolData, useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
+import type { PluginData } from "@/types/PluginData.gen";
 import { ConnectBrandStep, LoadingStep, OnboardingForm, SignInStep } from "@/components/custom";
 import { useEffect, useState } from "react";
 import { HeadContent } from "@tanstack/react-router";
@@ -21,8 +22,8 @@ import { useAuthenticationData } from "@/hooks/useAuthenticationData.tsx";
  *
  */
 export const OnboardingLayout = () => {
-    const { metricool, dispatch } = useGlobalContext();
-    const { mode, state } = metricool.onboarding;
+    const { pluginData, dispatch } = useAppContext();
+    const { mode, state } = pluginData.onboarding;
     const [signInModalOpen, setSignInModalOpen] = useState<boolean>((mode.forced_login || mode.lost_connection || (state.authenticated && !state.blog_id_selected)));
     const [onboardingModalOpen, setOnboardingModalOpen] = useState<boolean>(false);
     const [activeOnboardingStep, setActiveOnboardingStep] = useState<number>(0);
@@ -33,17 +34,17 @@ export const OnboardingLayout = () => {
         setOnboardingModalOpen(true);
     };
 
-    const onSignUpSuccessCallback = (onboarding: MetricoolData["onboarding"], account: Pick<Required<MetricoolData>, "account">["account"]) => {
+    const onSignUpSuccessCallback = (onboarding: PluginData["onboarding"], account: Pick<Required<PluginData>, "account">["account"]) => {
         dispatch({
             dispatchType: "setAccountData",
-            change: { metricool: { account: { ...account } } }
+            change: { pluginData: { account: { ...account } } }
         });
         if (onboarding.state.blog_id_selected === false) {
             setActiveOnboardingStep(1);
         } else {
             dispatch({
                 dispatchType: "setOnboardingState",
-                change: { metricool: { onboarding: { ...onboarding } } }
+                change: { pluginData: { onboarding: { ...onboarding } } }
             });
         }
     };
@@ -69,7 +70,7 @@ export const OnboardingLayout = () => {
 
     /**
      * The ConnectBrandStep is here purely as a contingency, just in case the
-     * `metricool.onboarding.state` ever returns the wring combination of
+     * `pluginData.onboarding.state` ever returns the wring combination of
      * booleans, but it should never appear to the user during onboarding.
      */
     const onboardingSteps = [
@@ -112,8 +113,8 @@ export const OnboardingLayout = () => {
                 variant={"transparent"}
                 logo={(
                     <FlexContainer direction={"row"} className={"text-base font-bold font-nunito items-center"}>
-                        <img src={`${metricool.assets_url}img/mc-logo.svg`} alt={__("Metricool logo icon", "metricool")}/>
-                        <img src={`${metricool.assets_url}img/logo.svg`} className={"h-7.5"} alt={__("Metricool logo", "metricool")}/>
+                        <img src={`${pluginData.assets_url}img/mc-logo.svg`} alt={__("Metricool logo icon", "metricool")}/>
+                        <img src={`${pluginData.assets_url}img/logo.svg`} className={"h-7.5"} alt={__("Metricool logo", "metricool")}/>
                         {__("The digital Swiss Army Knife for social media marketers", "metricool")}
                     </FlexContainer>
                 )}
@@ -138,7 +139,7 @@ export const OnboardingLayout = () => {
                         onSignInClick={() => setSignInModalOpen(true)}
                     />
                 </FlexContainer>
-                <img src={`${metricool.assets_url}img/mc-onboarding-image.webp`} className={"max-w-[55%] h-fit"} alt={__("Laptop and phone displaying the Metricool app", "metricool")}/>
+                <img src={`${pluginData.assets_url}img/mc-onboarding-image.webp`} className={"max-w-[55%] h-fit"} alt={__("Laptop and phone displaying the Metricool app", "metricool")}/>
             </FlexContainer>
             <Dialog
                 id={"sign-in-modal"}

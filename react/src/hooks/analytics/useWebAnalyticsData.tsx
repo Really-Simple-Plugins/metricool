@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { periodFilterOptions, defaultPeriodFilter } from "@/components/custom";
 
 export type MetricData = {
@@ -34,7 +34,7 @@ type UseAnalyticsDataProps = {
  * any data for that period yet.
  */
 const useWebAnalyticsData = ({ selectedAnalyticsPeriod = defaultPeriodFilter.option }: UseAnalyticsDataProps) => {
-    const { httpClient } = useGlobalContext();
+    const { httpClient } = useAppContext();
 
     const webAnalyticsDataQuery = useQuery({
         queryKey: ["analytics", selectedAnalyticsPeriod],

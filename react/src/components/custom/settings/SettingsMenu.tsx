@@ -1,10 +1,10 @@
 import { Block, BlockHeader, FlexContainer, ListItem, Link } from "@/components/shared";
 import { __ } from "@wordpress/i18n";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { cn } from "@/support/functions/utils.ts";
 
 const SettingsMenu = () => {
-    const { metricoolDynamicUrl, metricool } = useGlobalContext();
+    const { dynamicPluginUrl, pluginData } = useAppContext();
 
     return (
         <Block className={"md:sticky md:top-12"}>
@@ -18,7 +18,7 @@ const SettingsMenu = () => {
                 </Link>
                 <ListItem
                     className={"text-md text-black cursor-pointer hover:underline max-w-fit"}
-                    link={metricoolDynamicUrl.withPath("affiliation/general")}
+                    link={dynamicPluginUrl.withPath("affiliation/general")}
                     iconProps={{
                         icon: "inline-external-link",
                         iconPosition: "right",
@@ -27,9 +27,9 @@ const SettingsMenu = () => {
                     {__("Affiliation Program", "metricool")}
                 </ListItem>
                 <ListItem
-                    className={cn("text-md cursor-pointer hover:underline max-w-fit", !metricool.account?.is_premium ? "text-upsell font-semibold focus:text-upsell!" : "text-black")}
-                    link={metricoolDynamicUrl.withPath("user-management/users")}
-                    {...(!metricool.account?.is_premium ? {
+                    className={cn("text-md cursor-pointer hover:underline max-w-fit", !pluginData.account?.is_premium ? "text-upsell font-semibold focus:text-upsell!" : "text-black")}
+                    link={dynamicPluginUrl.withPath("user-management/users")}
+                    {...(!pluginData.account?.is_premium ? {
                         iconProps: {
                             icon: "upsell",
                             iconClass: "rounded-full bg-upsell size-2.5 p-0.5 text-black",
@@ -45,9 +45,9 @@ const SettingsMenu = () => {
                     {__("User Management", "metricool")}
                 </ListItem>
                 <ListItem
-                    className={cn("text-md cursor-pointer hover:underline max-w-fit", !metricool.account?.is_premium ? "text-upsell font-semibold focus:text-upsell!" : "text-black")}
-                    link={metricoolDynamicUrl.withPath("my-tasks")}
-                    {...(!metricool.account?.is_premium ? {
+                    className={cn("text-md cursor-pointer hover:underline max-w-fit", !pluginData.account?.is_premium ? "text-upsell font-semibold focus:text-upsell!" : "text-black")}
+                    link={dynamicPluginUrl.withPath("my-tasks")}
+                    {...(!pluginData.account?.is_premium ? {
                         iconProps: {
                             icon: "upsell",
                             iconClass: "rounded-full bg-upsell size-2.5 p-0.5 text-black",

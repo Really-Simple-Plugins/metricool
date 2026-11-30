@@ -14,7 +14,7 @@ import {
 } from "@/components/shared";
 import { __, sprintf } from "@wordpress/i18n";
 import { useBlocker } from "@tanstack/react-router";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { useAuthenticationData } from "@/hooks/useAuthenticationData.tsx";
 import { useUserSettingsData } from "@/hooks/useUserSettingsData.tsx";
 
@@ -33,7 +33,7 @@ import { useUserSettingsData } from "@/hooks/useUserSettingsData.tsx";
  *
  */
 const AccountSettings = () => {
-    const { metricool, metricoolDynamicUrl } = useGlobalContext();
+    const { pluginData, dynamicPluginUrl } = useAppContext();
 
     const {
         userSettingsDataQuery: {
@@ -78,10 +78,10 @@ const AccountSettings = () => {
             <FlexContainer direction={"column"}>
                 <Block className={"rounded-md"}>
                     <BlockHeader title={__("Account settings", "metricool")}/>
-                    <SignOut onSignOut={() => logoutUser()} currentUserEmail={metricool.account?.user.mail ?? ""}/>
+                    <SignOut onSignOut={() => logoutUser()} currentUserEmail={pluginData.account?.user.mail ?? ""}/>
                     <Link
                         variant={"primary-ghost"}
-                        href={metricoolDynamicUrl.withPath("user-settings/access")}
+                        href={dynamicPluginUrl.withPath("user-settings/access")}
                     >
                         {__("Change Password", "metricool")}
                         <Icon icon={"external-link"}/>
@@ -95,7 +95,7 @@ const AccountSettings = () => {
                             isLoading={isLoading}
                             errorUpdateCount={errorUpdateCount}
                             refetch={refetch}
-                            supportTicketLink={metricool.trusted_urls.new_support_ticket}
+                            supportTicketLink={pluginData.trusted_urls.new_support_ticket}
                             emptyStateTitle={__("No Settings information", "metricool")}
                             emptyStateDescription={__("There appears to be no settings information available.", "metricool")}
                         />
@@ -138,12 +138,12 @@ const AccountSettings = () => {
                                             />
                                         )}
                                     />
-                                    {metricool.account?.user.mail && !getValues().alternativeEmail && (
+                                    {pluginData.account?.user.mail && !getValues().alternativeEmail && (
                                         <span className={"text-gray-400 pl-2"}>
                                             {sprintf(
                                                 /*translators: variable is number the user's email address*/
                                                 __("When this field is empty the monthly summary is sent to %1$s", "metricool"),
-                                                [metricool.account.user.mail]
+                                                [pluginData.account.user.mail]
                                             )}
                                         </span>
                                     )}

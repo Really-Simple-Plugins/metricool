@@ -1,4 +1,4 @@
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { __ } from "@wordpress/i18n";
 import { queryClient } from "@/main.tsx";
@@ -43,7 +43,7 @@ type PluginActionArguments = {
  * containing a {@link OtherPlugin} object for each plugin.
  */
 const useOtherPluginsData = () => {
-    const { httpClient } = useGlobalContext();
+    const { httpClient } = useAppContext();
 
     const otherPluginsDataQuery = useQuery({
         queryKey: ["other_plugins_data"],

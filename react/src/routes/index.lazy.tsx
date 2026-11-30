@@ -1,5 +1,5 @@
 import { createLazyFileRoute } from "@tanstack/react-router";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { OnboardingLayout } from "@/layouts/OnboardingLayout.tsx";
 import DOMPurify from "dompurify";
 import { ToastContainer } from "@/components/shared";
@@ -27,7 +27,7 @@ export const Route = createLazyFileRoute("/")({
  *
  */
 function Index() {
-    const { metricool } = useGlobalContext();
+    const { pluginData } = useAppContext();
 
     /**
      * DOMPurify is used when `dangerouslySetInnerHtml` is required. This extra
@@ -37,7 +37,7 @@ function Index() {
      * backend. If the href doesn't match any of the urls, the element is removed.
      */
     DOMPurify.addHook("afterSanitizeAttributes", (node) => {
-        const listOfAcceptedLinks = Object.values(metricool.trusted_urls);
+        const listOfAcceptedLinks = Object.values(pluginData.trusted_urls);
         const href = node.getAttribute("href");
         if (href && !listOfAcceptedLinks.includes(href)) {
             node.remove();
@@ -46,7 +46,7 @@ function Index() {
 
     return (
         <>
-            {metricool.onboarding.state.completed ? (
+            {pluginData.onboarding.state.completed ? (
                 <AuthorizedLayout>
                     <DashboardLayout/>
                 </AuthorizedLayout>

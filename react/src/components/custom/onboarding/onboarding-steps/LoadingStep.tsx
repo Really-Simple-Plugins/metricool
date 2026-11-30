@@ -1,13 +1,13 @@
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { DialogHeader, DialogTitle, FlexContainer } from "@/components/shared";
 import { __ } from "@wordpress/i18n";
 
 const LoadingStep = () => {
-    const { metricool } = useGlobalContext();
+    const { pluginData } = useAppContext();
     return (
         <FlexContainer direction={"column"} className={"justify-center items-center"}>
             <DialogHeader className={"gap-8! justify-center items-center"}>
-                <img src={`${metricool.assets_url}img/onboarding-loading.svg`} alt={__("Metricool logo with cog icon", "metricool")}/>
+                <img src={`${pluginData.assets_url}img/onboarding-loading.svg`} alt={__("Metricool logo with cog icon", "metricool")}/>
                 <DialogTitle className={"font-bold font-nunito m-0 text-2xl loading-ellipses"}>
                     {__("Creating Awesomeness", "metricool")}
                 </DialogTitle>

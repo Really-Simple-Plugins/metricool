@@ -6,7 +6,7 @@ import {
     ListItem,
 } from "@/components/shared";
 import { __ } from "@wordpress/i18n";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { useOtherPluginsData } from "@/hooks/useOtherPluginsData.tsx";
 import { isEmptyObject } from "@/support/functions/utils.ts";
 
@@ -18,7 +18,7 @@ import { isEmptyObject } from "@/support/functions/utils.ts";
  * Displays everything in a {@link Block} with a fixed height (14.5rem)
  */
 const OtherPlugins = () => {
-    const { metricool } = useGlobalContext();
+    const { pluginData } = useAppContext();
 
     const {
         otherPluginsDataQuery: {
@@ -38,7 +38,7 @@ const OtherPlugins = () => {
                 action={(
                     <img
                         className={"h-3.5"}
-                        src={`${metricool.assets_url}img/really-simple-plugins-logo.svg`}
+                        src={`${pluginData.assets_url}img/really-simple-plugins-logo.svg`}
                         alt={__("Really Simple Plugins logo", "metricool")}
                     />
                 )}
@@ -50,7 +50,7 @@ const OtherPlugins = () => {
                         isLoading={isLoading}
                         errorUpdateCount={errorUpdateCount}
                         refetch={refetch}
-                        supportTicketLink={metricool.trusted_urls.new_support_ticket}
+                        supportTicketLink={pluginData.trusted_urls.new_support_ticket}
                         emptyStateTitle={__("No Other Plugins", "metricool")}
                         emptyStateDescription={__("There appear to be no Other Plugins available.", "metricool")}
                     />

@@ -8,7 +8,7 @@ import {
     Link,
 } from "@/components/shared";
 import { __ } from "@wordpress/i18n";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { useTrafficAnalyticsData } from "@/hooks/analytics/useTrafficAnalyticsData.tsx";
 import { isEmptyArray } from "@/support/functions/utils.ts";
 
@@ -33,7 +33,7 @@ const columns = [
 ];
 
 const TrafficTab = () => {
-    const { metricoolDynamicUrl, metricool } = useGlobalContext();
+    const { dynamicPluginUrl, pluginData } = useAppContext();
 
     const {
         trafficDataQuery: {
@@ -53,7 +53,7 @@ const TrafficTab = () => {
                     isLoading={isLoading}
                     errorUpdateCount={errorUpdateCount}
                     refetch={refetch}
-                    supportTicketLink={metricool.trusted_urls.new_support_ticket}
+                    supportTicketLink={pluginData.trusted_urls.new_support_ticket}
                     emptyStateTitle={__("No Traffic data", "metricool")}
                     emptyStateDescription={__("There appears to be no Traffic data available right now.", "metricool")}
                 />
@@ -72,7 +72,7 @@ const TrafficTab = () => {
             <FlexContainer direction={"row"} className={"w-full justify-end items-center"}>
                 <Link
                     variant={"primary-gradient-ghost"}
-                    href={metricoolDynamicUrl.withPath("evolution/web")}
+                    href={dynamicPluginUrl.withPath("evolution/web")}
                     className={"gap-2! items-center"}
                 >
                     {__("View Analytics", "metricool")}

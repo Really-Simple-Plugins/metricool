@@ -1,4 +1,4 @@
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { useQuery } from "@tanstack/react-query";
 import type { IconProps } from "@/components/shared";
 import { __, sprintf } from "@wordpress/i18n";
@@ -28,7 +28,7 @@ type UseConnectedAccountsDataProps = {
  *
  */
 const useConnectedAccountsData = ({ useLimitedDashboardList }: UseConnectedAccountsDataProps = {}) => {
-    const { httpClient, metricool } = useGlobalContext();
+    const { httpClient, pluginData } = useAppContext();
 
     const connectedAccountsQuery = useQuery({
         queryKey: ["connected", "accounts"],
@@ -109,7 +109,7 @@ const useConnectedAccountsData = ({ useLimitedDashboardList }: UseConnectedAccou
                     icon: "twitter",
                     connectedClasses: "text-x",
                     unconnectedClasses: "bg-x border-x hover:bg-transparent hover:**:data-content:text-x",
-                    upsell: !metricool.account?.is_premium,
+                    upsell: !pluginData.account?.is_premium,
                     metricoolWebsitePath: "evolution/twitter",
                     isConnected: !!response.data.twitter?.username,
                     ...(response.data.twitter && { userName: response.data.twitter.username }),
@@ -193,7 +193,7 @@ const useConnectedAccountsData = ({ useLimitedDashboardList }: UseConnectedAccou
                     icon: "linkedIn",
                     connectedClasses: "text-linkedin",
                     unconnectedClasses: "bg-linkedin border-linkedin hover:bg-transparent hover:**:data-content:text-linkedin",
-                    upsell: !metricool.account?.is_premium,
+                    upsell: !pluginData.account?.is_premium,
                     metricoolWebsitePath: "evolution/linkedin",
                     isConnected: !!response.data.linkedin?.username,
                     ...(response.data.linkedin && { userName: response.data.linkedin.username }),

@@ -1,4 +1,4 @@
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import OnboardingSchema from "@/support/form-schemas/OnboardingSchema.ts";
@@ -8,7 +8,7 @@ import OnboardingSchema from "@/support/form-schemas/OnboardingSchema.ts";
  *
  */
 const useConnectedBrandsData = () => {
-    const { httpClient } = useGlobalContext();
+    const { httpClient } = useAppContext();
 
     const connectedBrandsQuery = useQuery({
         queryKey: ["connected_brands"],

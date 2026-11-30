@@ -8,7 +8,7 @@ import {
 } from "@/components/shared";
 import { __ } from "@wordpress/i18n";
 import { AccountTile } from "@/components/custom/general/AccountTile.tsx";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { useConnectedAccountsData } from "@/hooks/useConnectedAccountsData.tsx";
 import { isEmptyArray } from "@/support/functions/utils.ts";
 
@@ -23,7 +23,7 @@ import { isEmptyArray } from "@/support/functions/utils.ts";
  * Displays everything in a {@link Block} with a fixed height (14.5rem)
  */
 const ConnectedAccounts = () => {
-    const { metricoolDynamicUrl, metricool } = useGlobalContext();
+    const { dynamicPluginUrl, pluginData } = useAppContext();
 
     const {
         connectedAccountsQuery: {
@@ -45,20 +45,20 @@ const ConnectedAccounts = () => {
                         isLoading={isLoading}
                         errorUpdateCount={errorUpdateCount}
                         refetch={refetch}
-                        supportTicketLink={metricool.trusted_urls.new_support_ticket}
+                        supportTicketLink={pluginData.trusted_urls.new_support_ticket}
                         emptyStateTitle={__("No Connected Accounts", "metricool")}
                         emptyStateDescription={__("There appear to be no Connected Accounts available.", "metricool")}
                     />
                 ) : (
                     <div className={"grid grid-cols-1 xl:grid-cols-2 gap-2"}>
                         {connectedAccountsData.map((account) => (
-                            <AccountTile {...account} link={metricoolDynamicUrl.withPath(account.metricoolWebsitePath)}/>
+                            <AccountTile {...account} link={dynamicPluginUrl.withPath(account.metricoolWebsitePath)}/>
                         ))}
                     </div>
                 )}
                 <Link
                     variant={"primary-gradient-ghost"}
-                    href={metricoolDynamicUrl.withPath("evolution/settings/connections")}
+                    href={dynamicPluginUrl.withPath("evolution/settings/connections")}
                     className={"gap-2! items-center"}
                 >
                     {__("Connected Accounts", "metricool")}

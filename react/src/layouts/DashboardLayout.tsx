@@ -1,6 +1,6 @@
 import { ConnectedAccounts, OtherPlugins, Progress, WebsiteAnalytics, } from "@/components/custom";
 import { Button, Dialog, DialogHeader, DialogTitle, FlexContainer, Icon } from "@/components/shared";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { __ } from "@wordpress/i18n";
 
 /**
@@ -13,7 +13,7 @@ import { __ } from "@wordpress/i18n";
  *
  */
 export const DashboardLayout = () => {
-    const { metricool, dispatch } = useGlobalContext();
+    const { pluginData, dispatch } = useAppContext();
     return (
         <>
             <FlexContainer direction={"column"} className={"px-4 w-full max-w-8xl"}>
@@ -28,13 +28,13 @@ export const DashboardLayout = () => {
             </FlexContainer>
             <Dialog
                 id={"onboarding-completed-modal"}
-                open={metricool.onboarding.mode.show_welcome_screen}
+                open={pluginData.onboarding.mode.show_welcome_screen}
                 showCloseButton={true}
                 onOpenChange={() => dispatch({ dispatchType: "setDashboardModalClosed" })}
                 className={"flex flex-col justify-center items-center"}
             >
                 <FlexContainer direction={"column"} className={"justify-center items-center !gap-6"}>
-                    <img src={`${metricool.assets_url}img/onboarding-completed.svg`} alt={__("Checkmark icon", "metricool")}/>
+                    <img src={`${pluginData.assets_url}img/onboarding-completed.svg`} alt={__("Checkmark icon", "metricool")}/>
                     <FlexContainer direction={"column"} className={"!gap-2"}>
                         <DialogHeader className={"justify-center items-center"}>
                             <DialogTitle className={"font-bold font-nunito m-0 text-2xl"}>

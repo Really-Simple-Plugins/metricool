@@ -1,4 +1,4 @@
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "@tanstack/react-router";
 
@@ -25,7 +25,7 @@ export type Notice = {
  * are visible based on the current pathname using {@link useLocation}.
  */
 const useNotificationData = () => {
-    const { httpClient } = useGlobalContext();
+    const { httpClient } = useAppContext();
 
     const pathname = useLocation({
         select: (location) => location.pathname.split("/").at(-1),
