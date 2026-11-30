@@ -1,7 +1,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 
-import { cn } from "@/support/functions/utils"
 import { Button } from "@/components/shared/primitives/button"
 import { Input } from "@/components/shared/primitives/input"
 import { Textarea } from "@/components/shared/primitives/textarea"

@@ -5,7 +5,7 @@ import {
     AlertTitle as PrimitiveAlertTitle,
 } from "@/components/shared/primitives/alert";
 import { type VariantProps } from "class-variance-authority";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 import { alertVariants } from "@/support/helpers/Variants";
 
 type AlertVariantsProps = VariantProps<typeof alertVariants>;

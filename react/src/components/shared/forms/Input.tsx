@@ -6,7 +6,7 @@ import {
     InputGroupInput as PrimitiveInputGroupInput,
     InputGroupText as PrimitiveInputGroupText,
 } from "@/components/shared/primitives/input-group";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 import * as React from "react";
 
 const inputClasses = "mx-0! px-2 flex text-md md:text-md *:data-[slot=input-group-control]:text-md md:*:data-[slot=input-group-control]:text-md font-semibold min-h-10 min-h-10! aria-invalid:focus-visible:ring-rsp-error-dark/20 focus-visible:aria-invalid:ring-3 aria-invalid:border-rsp-error-dark";

@@ -1,6 +1,6 @@
 import { Button as PrimitiveButton } from "@/components/shared/primitives/button";
 import { type VariantProps } from "class-variance-authority";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 import { buttonVariants, ButtonVariantChildrenWrapper } from "@/support/helpers/Variants";
 import type { RequiredProperty } from "@/types/utility/RequiredProperty";
 

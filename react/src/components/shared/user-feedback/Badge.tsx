@@ -1,5 +1,5 @@
 import { Badge as PrimitiveBadge } from "@/components/shared/primitives/badge";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 import { type VariantProps } from "class-variance-authority";
 import { badgeVariants } from "@/support/helpers/Variants";
 

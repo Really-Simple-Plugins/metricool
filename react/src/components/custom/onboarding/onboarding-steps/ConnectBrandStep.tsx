@@ -12,7 +12,7 @@ import {
 } from "@/components/shared";
 import { __ } from "@wordpress/i18n";
 import { useGlobalContext } from "@/context/GlobalContext.tsx";
-import { clsx } from "clsx";
+import { cn } from "cn";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -134,7 +134,7 @@ const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepPr
                                 {connectedBrands.map((brand) => (
                                     <SelectOption
                                         value={brand.id}
-                                        className={clsx("font-semibold hover:bg-primary-light/50 focus:bg-primary-light/50")}
+                                        className={cn("font-semibold hover:bg-primary-light/50 focus:bg-primary-light/50")}
                                     >
                                         {brand.label ?? __("Empty Brand", "metricool")}
                                     </SelectOption>

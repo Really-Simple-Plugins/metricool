@@ -4,7 +4,7 @@ import {
     AccordionItem as PrimitiveAccordionItem,
     AccordionTrigger as PrimitiveAccordionTrigger,
 } from "@/components/shared/primitives/accordion";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 
 type AccordionProps = {
     title: string,

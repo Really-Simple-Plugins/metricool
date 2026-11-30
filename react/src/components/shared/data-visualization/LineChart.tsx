@@ -15,7 +15,7 @@ import {
     ChartTooltip as PrimitiveChartTooltip,
     ChartTooltipContent as PrimitiveChartTooltipContent,
 } from "@/components/shared/primitives/chart";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 
 /**
  * Custom shape. Needed because the lines flash at the start of rendering before

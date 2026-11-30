@@ -4,7 +4,8 @@ import {
     FieldLabel as PrimitiveFieldLabel,
 } from "@/components/shared/primitives/field";
 import { type ComponentProps, type ReactNode, useState } from "react";
-import { camelCaseToHyphenated, cn } from "@/support/functions/utils";
+import { camelCaseToHyphenated } from "@/support/functions/utils";
+import { cn } from "cn";
 import { FlexContainer } from "@/components/shared/general/FlexContainer";
 import { type Control, Controller, type ControllerRenderProps, type FieldValues, type Path } from "react-hook-form";
 

@@ -1,4 +1,4 @@
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 import { FlexContainer } from "@/components/shared/general/FlexContainer";
 import { Icon, type IconProps } from "@/components/shared/user-feedback/Icon";
 

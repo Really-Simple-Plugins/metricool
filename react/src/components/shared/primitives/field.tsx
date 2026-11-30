@@ -1,7 +1,7 @@
 import { useMemo } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 
-import { cn } from "@/support/functions/utils"
 import { Label } from "@/components/shared/primitives/label"
 import { Separator } from "@/components/shared/primitives/separator"
 import { Icon } from "@/components/shared/user-feedback/Icon"

@@ -1,6 +1,5 @@
 import * as React from "react"
-
-import { cn } from "@/support/functions/utils"
+import { cn } from "cn"
 
 function Table({ className, roundedTopCornersTableHeader, ...props }: React.ComponentProps<"table"> & { roundedTopCornersTableHeader?: boolean }) {
   return (

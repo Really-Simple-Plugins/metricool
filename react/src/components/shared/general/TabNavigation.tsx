@@ -1,6 +1,6 @@
 import { type Dispatch, Fragment, type SetStateAction } from "react";
 import { FlexContainer } from "@/components/shared/general/FlexContainer";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 import { Button } from "@/components/shared/forms/Button";
 
 type TabNavigationProps = {

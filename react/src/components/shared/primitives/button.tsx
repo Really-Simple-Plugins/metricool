@@ -1,11 +1,11 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 import { Slot } from "radix-ui"
 import { defaultPrimitiveButtonClasses } from "@/support/helpers/Variants";
-import { cn } from "@/support/functions/utils"
 
 const buttonVariants = cva(
-    defaultPrimitiveButtonClasses,
+  defaultPrimitiveButtonClasses,
   {
     variants: {
       variant: {

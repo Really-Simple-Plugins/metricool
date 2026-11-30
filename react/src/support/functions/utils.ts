@@ -1,17 +1,10 @@
-import { type ClassValue, clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
 import { setLocaleData } from "@wordpress/i18n";
 
 /**
- * Function defined by shadcn, should not be renamed.
- * Combines {@link clsx} with {@link twMerge}.
- * Returns one string of classes, taking conditional logic into account,
- * with no duplicates.
- * @param inputs
+ * shadcn recommends keeping this line in this file for backwards compatibility.
+ * @see {@link https://ui.shadcn.com/docs/changelog/2026-09-cn}
  */
-export function cn(...inputs: ClassValue[]) {
-    return twMerge(clsx(inputs));
-}
+export { cn } from "cn";
 
 /**
  * Capitalizes first character of the given string.
