@@ -1,8 +1,7 @@
 import * as React from "react"
-import * as AccordionPrimitive from "@radix-ui/react-accordion"
-import { Icon } from "@/components/shared/user-feedback/Icon"
-
 import { cn } from "cn"
+import { Accordion as AccordionPrimitive } from "radix-ui"
+import { Icon } from "@/components/shared/user-feedback/Icon"
 
 function Accordion({
   ...props
