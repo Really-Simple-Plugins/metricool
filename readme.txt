@@ -47,11 +47,9 @@ Metricool brings the statistics of your site, your social media accounts and you
 
 Read more at [Metricool](https://metricool.com).
 
-This is the official Metricool plugin, built by Metricool together with Really Simple Plugins. Metricool collects and stores your site statistics and your account settings, and the plugin loads them through the Metricool API. Want the details? The **External services** section below lists each service the plugin connects to, the data it sends, and the terms and privacy policy of each one.
-
 = What the plugin does for you =
 
-The plugin brings Metricool into your WordPress dashboard, so your site statistics, your social media accounts and your posts are all in the same tab. No more jumping between tools.
+This is the official Metricool plugin, built by Metricool together with Really Simple Plugins. It brings Metricool into your WordPress dashboard, so you can check your site statistics, your social media accounts and your posts without jumping between tools. Metricool collects and stores your statistics and account settings, and the plugin loads them through the Metricool API. The **External services** section below lists each service the plugin connects to, the data it sends, and the terms and privacy policy of each one.
 
 * **Start in minutes.** Create a free Metricool account from the plugin onboarding, or sign in with an existing account. Then choose the Metricool brand for your site.
 * **Track your site.** When you connect a brand, the plugin adds the Metricool tracking script to the pages of your site. You don't need to edit your theme.
