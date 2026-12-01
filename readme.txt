@@ -13,7 +13,7 @@ Site metrics and social media analytics for Instagram, Facebook, YouTube, Linked
 
 == Description ==
 
-Plan, measure and manage your social media and your website in one tool that saves you time. This plugin connects your WordPress site to your Metricool account, so the statistics of your site and of your social media accounts are right there in your WordPress dashboard.
+Metricool lets you plan, measure and manage your social media and your website in one tool that saves you time. This plugin connects your WordPress site to your Metricool account, so the statistics of your site and of your social media accounts are right there in your WordPress dashboard.
 
 Metricool supports these social media platforms, advertising channels and reporting tools:
 
