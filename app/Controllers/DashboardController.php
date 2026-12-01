@@ -17,6 +17,7 @@ use Metricool\Http\Metricool\MetricoolApi;
 use Metricool\Interfaces\ControllerInterface;
 use Metricool\Services\MetricoolAccountService;
 use Metricool\Support\Helpers\Storages\EnvironmentConfig;
+use Metricool\Support\Helpers\Storages\LinksConfig;
 
 class DashboardController implements ControllerInterface
 {
@@ -29,14 +30,16 @@ class DashboardController implements ControllerInterface
     private DashboardService $service;
     private MetricoolAccountService $account;
     private LanguagesConfig $languages;
+    private LinksConfig $links;
 
-    public function __construct(EnvironmentConfig $env, MetricoolApi $metricool, DashboardService $service, MetricoolAccountService $account, LanguagesConfig $languages)
+    public function __construct(EnvironmentConfig $env, MetricoolApi $metricool, DashboardService $service, MetricoolAccountService $account, LanguagesConfig $languages, LinksConfig $links)
     {
         $this->env = $env;
         $this->metricool = $metricool;
         $this->service = $service;
         $this->account = $account;
         $this->languages = $languages;
+        $this->links = $links;
     }
 
     public function register(): void
@@ -264,6 +267,10 @@ class DashboardController implements ControllerInterface
 
     /**
      * Build the localization array for the React script with the translations
+     *
+     * @since 2.3.0 Replaced the `trusted_urls` key with `links`. The
+     * links now come from config/links.php.
+     *
      * @uses apply_filters metricool_localize_dashboard_script
      */
     private function localizedReactSettings(array $chunkTranslation): array
@@ -282,7 +289,7 @@ class DashboardController implements ControllerInterface
             'site_url' => site_url(),
             'assets_url' => $this->env->getUrl('plugin.assets_url'),
             'json_translations' => ($chunkTranslation['json_translations'] ?? []),
-            'trusted_urls' => $this->env->get('frontend.trusted_urls'),
+            'links' => $this->links->all(),
             'onboarding' => [
                 'state' => $this->service->state(),
                 'mode' => $this->service->mode(),

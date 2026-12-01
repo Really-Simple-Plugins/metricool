@@ -90,7 +90,7 @@ const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
                                     sprintf(
                                         /*translators: the first two variables are opening and closing anchor tags, the third is a translated string of 'Cancel' */
                                         __("Don’t see the brand you’re looking for? Switch accounts on %1$sMetricool.com%2$s and click '%3$s' to reconnect this website to your brand.", "metricool"),
-                                        `<a href=${metricool.trusted_urls.base_url} target="_blank" class="underline font-semibold text-rsp-info-dark">`,
+                                        `<a href=${metricool.links.base_url} target="_blank" class="underline font-semibold text-rsp-info-dark">`,
                                         `</a>`,
                                         __("Cancel", "metricool")
                                     ),
@@ -116,7 +116,7 @@ const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
                         isLoading={isLoading}
                         errorUpdateCount={errorUpdateCount}
                         refetch={refetch}
-                        supportTicketLink={metricool.trusted_urls.new_support_ticket}
+                        supportTicketLink={metricool.links.new_support_ticket}
                         emptyStateTitle={__("No connected brands", "metricool")}
                         emptyStateDescription={__("There appears to be no connected brands available.", "metricool")}
                     />
