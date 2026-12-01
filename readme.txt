@@ -45,7 +45,7 @@ Less chaos, more control. Metricool is the platform behind the plugin. It brings
 * **Post at the right time.** Find the best times to post for your audience.
 * **Report with ease.** Make reports that combine website, social media and ad statistics. Build custom dashboards with Looker Studio.
 
-Read more at [Metricool](https://metricool.com).
+Want to see everything Metricool can do? Explore the [Planner](https://metricool.com/planner/), [Analytics](https://metricool.com/metricoolanalytics/) and [Reports](https://metricool.com/reports/) on metricool.com.
 
 This is the official Metricool plugin, built by Metricool together with Really Simple Plugins. Metricool collects and stores your site statistics and your account settings, and the plugin loads them through the Metricool API. Want the details? The **External services** section below lists each service the plugin connects to, the data it sends, and the terms and privacy policy of each one.
 
