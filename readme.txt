@@ -106,6 +106,22 @@ You can skip the onboarding and login with your existing login credentials.
 
 == Changelog ==
 
+= 2.3.0 - 2026-12-01 =
+* Security: All REST API routes now explicitly check user permissions.
+* Security: Hardened the Metricool tracking script output on your site.
+* Fixed: The brand selection step no longer crashes on sites that load React 19.
+* Fixed: Saving settings with an empty monthly summary e-mail field no longer fails.
+* Added: Documentation of the external services the plugin uses in the readme.
+* Added: A link to the public source code on GitHub in the readme.
+* Added: A README.md with setup, installation and contribution instructions.
+* Changed: Installing a plugin from the "Other plugins" section no longer affects other WordPress behavior.
+* Changed: Clearer instructions when the brand you are looking for is not listed.
+* Changed: Premium tasks on the dashboard can now be dismissed.
+* Changed: Improved the wording of texts in the plugin.
+* Changed: The tracking script is now loaded through WordPress, so caching and optimization plugins can handle it.
+* Changed: Updated third-party libraries to their latest versions.
+* Removed: Font Awesome Pro icons; the plugin now uses free icons only.
+
 = 2.2.1 - 2026-11-11 =
 * Added: Toast notifications now inform signed-in users when an action succeeds or fails.
 * Added: Support for more special characters in passwords when creating an account.
