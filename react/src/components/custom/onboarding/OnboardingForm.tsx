@@ -114,7 +114,8 @@ const OnboardingForm = ({ onSubmit, isSignUpPending, onSignInClick }: Onboarding
                                             /*translators: the two variables are opening and closing anchor tags */
                                             __("I have read and accept the %1$sLegal Terms%2$s by Metricool.", "metricool"),
                                             `<a href=${metricool.links.legal_terms} target="_blank" class="underline text-rss-blue hover:text-rss-blue">`,
-                                            `</a>`),
+                                            `</a>`
+                                        ),
                                         { ADD_ATTR: ["target"] }
                                     )
                             }}
