@@ -93,7 +93,7 @@ Really Simple Plugins is the creator of several widely used plugins, including R
 == Frequently Asked Questions ==
 
 = Is Metricool free to use? =
-Yes. The plugin is free and Metricool offers a free plan. You do not need to enter credit card details to create an account. On the Free plan you can collect the statistics of your site and of multiple social media accounts.
+Yes! The plugin is free, and you can use Metricool for free, forever. No credit card, no strings attached. On the Free plan you can collect the statistics of your site and of your social media accounts.
 
 = Do I need to register for an account? =
 Yes. Metricool processes the statistics of your site through the Metricool API, so the plugin needs to connect your site to a Metricool account. The plugin guides you through a short onboarding, or you can register at [Metricool](https://metricool.com) first.
