@@ -36,7 +36,7 @@ Metricool supports these social media platforms, advertising channels and report
 
 = Why Metricool? =
 
-Less chaos, more control. Metricool is the platform behind the plugin. It brings the statistics of your site, your social media accounts and your ads together in one dashboard, so you can plan, publish and analyze your content on [Metricool](https://metricool.com) without the hassle.
+Metricool brings the statistics of your site, your social media accounts and your ads together in one dashboard, so you can plan, publish and analyze your content on [Metricool](https://metricool.com) without the hassle.
 
 * **All channels in one place.** Measure the performance of all major social media platforms, including Instagram, Facebook, TikTok, LinkedIn, YouTube and X (Twitter).
 * **Plan ahead.** Plan, schedule and publish content on all your social media channels with a visual planner.
