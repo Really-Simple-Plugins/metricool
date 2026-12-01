@@ -173,8 +173,22 @@ class OtherPluginService
             return false;
         }
 
-        $this->cancelShepherdTour();
+        $this->stopRedirectForPlugin();
+
         return true;
+    }
+
+    /**
+     * Disable the activation redirect by deleting the plugin's transient. Users
+     * should stay on the dashboard after activation.
+     */
+    protected function stopRedirectForPlugin(): void
+    {
+        $redirectTransientKey = $this->pluginConfig->getString('redirect_transient');
+
+        if (!empty($redirectTransientKey)) {
+            delete_transient($redirectTransientKey);
+        }
     }
 
     /**
@@ -262,18 +276,5 @@ class OtherPluginService
 
         set_transient($transientName, $pluginInfo, WEEK_IN_SECONDS);
         return $pluginInfo;
-    }
-
-    /**
-     * Cancel shepherd tour
-     * @todo - This should be moved to a separate service as its not specific to
-     * this class. Following SRP principle.
-     */
-    public function cancelShepherdTour(): void
-    {
-        $prefix = $this->pluginConfig->getString('options_prefix');
-        update_site_option($prefix . '_tour_started', false);
-        update_site_option($prefix . '_tour_shown_once', true);
-        delete_transient($prefix . '_redirect_to_settings');
     }
 }
