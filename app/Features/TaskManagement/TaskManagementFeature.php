@@ -5,14 +5,11 @@ declare(strict_types=1);
 namespace Metricool\Features\TaskManagement;
 
 use Metricool\Services\DashboardService;
-use Metricool\Traits\HasAllowlistControl;
 use Metricool\Interfaces\FeatureInterface;
 use Metricool\Features\TaskManagement\Endpoints\TaskManagementEndpoints;
 
 final class TaskManagementFeature implements FeatureInterface
 {
-    use HasAllowlistControl;
-
     private DashboardService $dashboard;
 
     public function __construct(DashboardService $dashboard)
@@ -69,11 +66,12 @@ final class TaskManagementFeature implements FeatureInterface
     }
 
     /**
-     * Currently the only actions the {@see TaskManagementListener} has to
-     * listen to are all triggered by admins. So this guard is broad enough.
+     * Task Management is always in scope because it must listen to actions in
+     * all contexts. For example, the plugin upgrade can run on a frontend,
+     * cron or WP-CLI request.
      */
     public function inScope(): bool
     {
-        return $this->userCanManage();
+        return true;
     }
 }

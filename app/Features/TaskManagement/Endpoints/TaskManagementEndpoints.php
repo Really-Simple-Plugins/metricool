@@ -21,9 +21,9 @@ final class TaskManagementEndpoints implements MultiEndpointInterface
     }
 
     /**
-     * Endpoints are guarded by the {@see TaskManagementFeature}, which only
-     * registers these endpoints when the current user can manage the plugin.
-     * So this class does not need its own capability check.
+     * The default permission callback of the
+     * {@see \Metricool\Managers\EndpointManager} checks the 'metricool_manage'
+     * capability. So this class does not need its own capability check.
      */
     public function enabled(): bool
     {
