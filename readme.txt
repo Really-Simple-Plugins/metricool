@@ -9,7 +9,7 @@ Stable tag: 2.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Site metrics and social media analytics for Instagram, Facebook, YouTube, LinkedIn, X Twitter. The single best tool for Social Media Managers!
+See your site statistics in WordPress and share your posts on Instagram, Facebook, TikTok and more with the Metricool planner.
 
 == Description ==
 
