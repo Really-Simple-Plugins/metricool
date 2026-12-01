@@ -86,6 +86,8 @@ Really Simple Plugins is the creator of several widely used plugins, including R
 
 == Installation ==
 
+Install and connect the plugin in a few minutes:
+
 1. Upload `metricool.zip` via WordPress -> Plugins -> Add New or the unzipped file via FTP to the `/wp-content/plugins/` directory
 2. Activate the plugin through the Plugins menu in WordPress
 3. Follow the short onboarding to create or connect your Metricool account and choose your brand. The plugin starts tracking your site right away.
