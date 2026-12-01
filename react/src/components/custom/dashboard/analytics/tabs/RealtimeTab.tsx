@@ -34,7 +34,7 @@ const RealtimeTab = () => {
                     isLoading={isLoading}
                     errorUpdateCount={errorUpdateCount}
                     refetch={refetch}
-                    supportTicketLink={metricool.trusted_urls.new_support_ticket}
+                    supportTicketLink={metricool.links.new_support_ticket}
                     emptyStateTitle={__("No Real-time data", "metricool")}
                     emptyStateDescription={__("There appears to be no Real-time analytics data available right now.", "metricool")}
                 />
