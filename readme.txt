@@ -109,7 +109,7 @@ You can skip the onboarding and login with your existing login credentials.
 = 2.3.0 - 2026-12-01 =
 * Security: All REST API routes now explicitly check user permissions.
 * Security: Hardened the Metricool tracking script output on your site.
-* Fixed: The brand selection step no longer crashes on sites that load React 19.
+* Fixed: The brand selection step loads correctly on sites that use React 19.
 * Fixed: Saving settings with an empty monthly summary e-mail field no longer fails.
 * Added: Documentation of the external services the plugin uses in the readme.
 * Added: A link to the public source code on GitHub in the readme.
