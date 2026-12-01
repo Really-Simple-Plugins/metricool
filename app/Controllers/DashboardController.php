@@ -8,7 +8,6 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-use Metricool\Support\Helpers\Storages\LanguagesConfig;
 use Metricool\Traits\HasViews;
 use Metricool\Traits\HasUserAccess;
 use Metricool\Services\DashboardService;
@@ -16,6 +15,7 @@ use Metricool\Traits\HasAllowlistControl;
 use Metricool\Http\Metricool\MetricoolApi;
 use Metricool\Interfaces\ControllerInterface;
 use Metricool\Services\MetricoolAccountService;
+use Metricool\Support\Helpers\Storages\LanguagesConfig;
 use Metricool\Support\Helpers\Storages\EnvironmentConfig;
 use Metricool\Support\Helpers\Storages\LinksConfig;
 
@@ -44,12 +44,12 @@ class DashboardController implements ControllerInterface
 
     public function register(): void
     {
+        // Redirect on the activation hook, but do it after anything else.
+        add_action('metricool_activation', [$this, 'maybeRedirectToDashboard'], 9999);
+
         // Show forced login screen when coming from legacy
         add_action('metricool_plugin_legacy_upgrade', [$this->service, 'enableForcedLogin']);
         add_action('metricool_onboarding_completed', [$this->service, 'disableForcedLogin']);
-
-        // Redirect on the activation hook, but do it after anything else.
-        add_action('metricool_activation', [$this, 'maybeRedirectToDashboard'], 9999);
 
         add_action('admin_menu', [$this, 'addDashboardPage']);
     }
@@ -61,6 +61,9 @@ class DashboardController implements ControllerInterface
      *
      * @param string $pageSource The page where the activation was triggered,
      * usually 'plugins.php' but can be other pages as well.
+     *
+     * @internal Do not add a capability check to this method as this prevents
+     *  the redirect from happening. Capability is only added on that redirect.
      */
     public function maybeRedirectToDashboard(string $pageSource = ''): void
     {
@@ -74,11 +77,17 @@ class DashboardController implements ControllerInterface
 
     /**
      * Add the dashboard page to the admin menu of WordPress. Also triggers the
-     * action to enqueue scripts and styles
+     * action to enqueue scripts and styles. Only adds the page if the user has
+     * the correct capability.
+     *
      * @uses apply_filters metricool_menu_position
      */
     public function addDashboardPage(): void
     {
+        if ($this->userCanManage() === false) {
+            return;
+        }
+
         /**
          * Filter: metricool_menu_position
          * Can be used to change the position of the menu item in the admin menu.
