@@ -56,7 +56,7 @@ The plugin brings Metricool into your WordPress dashboard, so your site statisti
 * **Start in minutes.** Create a free Metricool account from the plugin onboarding, or sign in with an existing account. Then choose the Metricool brand for your site.
 * **Track your site.** When you connect a brand, the plugin adds the Metricool tracking script to the pages of your site. You do not need to edit your theme.
 * **See your site statistics.** The plugin dashboard shows page views, visits, visitors, posts and comments for the period that you select. See the visits of the last 30 minutes, which pages your visitors read most and which countries they come from. No digging, no guessing.
-* **Check your social media accounts.** The plugin dashboard shows which social media accounts are connected to your brand, with links to connect more accounts in Metricool.
+* **Check your social media accounts.** See at a glance which social media accounts are connected to your brand. Missing one? The plugin dashboard links straight to Metricool to connect it.
 * **Share your posts and plan smarter.** Share a published post or page from the post list or the post editor. The plugin opens the Metricool planner with the title, URL and featured image of the post, ready to schedule on all your social media.
 * **Follow your setup tasks.** The plugin dashboard lists what is still open, such as connecting your social media accounts or scheduling a post to promote your site. It also warns you when Metricool can't track the traffic on your site.
 * **Get your monthly summary where you want it.** Metricool emails a monthly summary to the address of your account. In the plugin settings, you can send it to a different email address, for example a shared team inbox.
