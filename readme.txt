@@ -59,7 +59,7 @@ The plugin brings Metricool into your WordPress dashboard, so your site statisti
 * **Check your social media accounts.** The plugin dashboard shows which social media accounts are connected to your brand, with links to connect more accounts in Metricool.
 * **Share your posts and plan smarter.** Share a published post or page from the post list or the post editor. The plugin opens the Metricool planner with the title, URL and featured image of the post, ready to schedule on all your social media.
 * **Follow your setup tasks.** The plugin dashboard lists what is still open, such as connecting your social media accounts or scheduling a post to promote your site. It also warns you when Metricool can't track the traffic on your site.
-* **Get your monthly summary.** In the plugin settings, you can send the Metricool monthly summary to a different e-mail address.
+* **Get your monthly summary where you want it.** Metricool emails a monthly summary to the address of your account. In the plugin settings, you can send it to a different email address, for example a shared team inbox.
 
 == External services ==
 
