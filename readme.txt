@@ -124,7 +124,7 @@ Metricool collects and stores the statistics of your site and of your social med
 The plugin requires WordPress 6.6 or higher and PHP 7.4 or higher. The WordPress REST API must be enabled, as the plugin uses it to communicate with your site.
 
 = Where can I get help? =
-Instructions are available in the [Metricool help center](https://help.metricool.com). For questions about the plugin, you can post in the [support forum on WordPress.org](https://wordpress.org/support/plugin/metricool/).
+Need a hand? The [Metricool help center](https://help.metricool.com) has guides and answers to the most common questions. Something in the plugin not working as it should? Post in the [support forum on WordPress.org](https://wordpress.org/support/plugin/metricool/).
 
 == Screenshots ==
 
