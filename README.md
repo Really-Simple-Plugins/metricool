@@ -1,0 +1,105 @@
+# Metricool - Social media and site statistics
+
+The Metricool WordPress plugin which connects a website to [Metricool](https://metricool.com/). Use it to see the site statistics and the social media analytics of Instagram, Facebook, YouTube, LinkedIn and X (Twitter) in the WordPress dashboard.
+
+- WordPress.org: https://wordpress.org/plugins/metricool/
+- Support: https://wordpress.org/support/plugin/metricool/
+- GitHub Repository: https://github.com/Really-Simple-Plugins/metricool/
+
+## About this repository
+
+This repository is the publicly available source code of the Metricool WordPress plugin, actively maintained by Really Simple Plugins.
+
+## Requirements
+
+- WordPress 6.6 or higher
+- PHP 7.4 up to 8.5
+- A Metricool account. You can create a free account on [metricool.com](https://metricool.com/), or from this plugin.
+
+## Install a release from GitHub
+
+Releases are made by the Really Simple Plugins team. For every release, the team creates a [GitHub release](https://github.com/Really-Simple-Plugins/metricool/releases) and adds the packaged zip. This zip is the same package that is published to WordPress.org and can be distributed freely.
+
+1. Open the [releases page](https://github.com/Really-Simple-Plugins/metricool/releases).
+2. Download the `metricool-x.x.x.zip` asset of the release. Do not download the "Source code" archive. The source code does not contain the built dependencies.
+3. In WordPress, go to **Plugins > Add New Plugin > Upload Plugin**.
+4. Select the zip file and click **Install Now**, then **Activate**.
+
+## Development
+
+### 1. Set up a local development environment
+
+Requirements:
+
+- PHP 7.4 or higher
+- [Composer](https://getcomposer.org/)
+- [Node.js](https://nodejs.org/) (LTS)
+- A WordPress site with administrator access.
+
+### 2. Clone the repository
+
+Clone the repository into the `wp-content/plugins` folder of your WordPress site.
+
+```bash
+cd wp-content/plugins
+git clone https://github.com/Really-Simple-Plugins/metricool.git metricool
+```
+
+### 3. Install the PHP dependencies
+
+```bash
+composer install
+```
+
+This command also makes the scoped (prefixed) PHP dependencies in `vendor/_scoped`.
+
+### 4. Install and build the React application
+
+```bash
+cd react
+npm install
+npm run build
+```
+
+Use these commands during development:
+
+| Command |  |
+| - | - |
+| `npm start` | Build the React application and watch for changes. |
+| `npm run build` | Make a production build in `react/build`. |
+| `npm run lint` | ESLint |
+
+### 5. Code quality
+
+Run these commands from the plugin root. All checks must pass before you open a merge request or pull request.
+
+| Command |  |
+| - | - |
+| `composer lint` | PHP_CodeSniffer |
+| `composer quality` | PHPStan |
+
+## Contribute
+
+We welcome bug reports, feature requests and pull requests.
+
+### Report a bug or request a feature
+
+- Open a topic on the [WordPress.org support forum](https://wordpress.org/support/plugin/metricool/).
+- We encourage responsible disclosure of vulnerabilities in our plugins. If you believe you have found a vulnerability in our plugin(s), please keep it confidential and report it to support@really-simple-plugins.com in line with our [Coordinated Vulnerability Disclosure Policy](https://really-simple-ssl.com/coordinated-vulnerability-disclosure-policy).
+
+### Submit a change
+
+1. Fork the repository on GitHub.
+2. Create a branch from `main`.
+3. Make your change. Keep the change small and focused.
+4. Run the code quality checks. Fix all reported problems.
+5. Write commit messages in the [Conventional Commits](https://www.conventionalcommits.org/) format. Example: `fix: correct the period filter of the analytics chart`.
+6. Open a pull request against `main`. Describe what the change does and why.
+
+We ask you to not change any version numbers, update the changelog or translation files. The team does this in the release process.
+
+The team reviews the pull request on GitHub. Accepted changes are merged into the GitLab repository. GitLab then mirrors the change back to GitHub. The team credits you in the changelog and closes the pull request on GitHub.
+
+## License
+
+GPL-2.0-or-later. See the `License` header in `metricool.php` and https://www.gnu.org/licenses/gpl-2.0.html.
