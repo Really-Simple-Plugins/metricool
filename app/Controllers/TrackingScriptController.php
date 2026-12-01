@@ -8,15 +8,12 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-use Metricool\Traits\HasViews;
 use Metricool\Services\TrackingScriptService;
 use Metricool\Interfaces\ControllerInterface;
 use Metricool\Support\Helpers\Storages\EnvironmentConfig;
 
 class TrackingScriptController implements ControllerInterface
 {
-    use HasViews;
-
     private EnvironmentConfig $env;
     private TrackingScriptService $service;
 
@@ -28,19 +25,32 @@ class TrackingScriptController implements ControllerInterface
 
     public function register(): void
     {
-        add_action('wp_footer', [$this, 'renderTrackingWidget']);
+        add_action('wp_enqueue_scripts', [$this, 'enqueueTrackingScript']);
     }
 
-    public function renderTrackingWidget(): void
+    /**
+     * Load the tracking script async. WordPress cannot load a script async when
+     * it has an 'after' inline script. Thus the handle has no source, and the
+     * inline loader adds the script and calls beTracker.t() when it is loaded.
+     */
+    public function enqueueTrackingScript(): void
     {
         if ($this->canRenderTrackingScript() === false) {
             return;
         }
 
-        $this->render('public/tracking-script', [
-            'script_url' => $this->env->getUrl('metricool.tracking_script_url'),
-            'hash' => $this->service->getTrackingHash(),
-        ]);
+        wp_register_script('metricool_tracking_script', false, [], null, true);
+        wp_enqueue_script('metricool_tracking_script');
+
+        wp_add_inline_script(
+            'metricool_tracking_script',
+            sprintf(
+                '(function(u,c){var s=document.createElement("script");s.src=u;s.async=true;'
+                . 's.onload=function(){beTracker.t(c);};document.head.appendChild(s);})(%s,%s);',
+                wp_json_encode($this->env->getUrl('metricool.tracking_script_url'), JSON_HEX_TAG),
+                wp_json_encode(['hash' => $this->service->getTrackingHash()], JSON_HEX_TAG)
+            )
+        );
     }
 
     /**
