@@ -47,7 +47,7 @@ Less chaos, more control. Metricool is the platform behind the plugin. It brings
 
 Read more at [Metricool](https://metricool.com).
 
-This is the official Metricool plugin. Metricool and Really Simple Plugins develop it together. Metricool collects and stores the statistics of your site. The plugin saves your account settings on Metricool and loads your statistics through the Metricool API. Read the **External services** section below for each service the plugin connects to, the data it sends, and the terms and privacy policy of each service.
+This is the official Metricool plugin, built by Metricool together with Really Simple Plugins. Metricool collects and stores your site statistics and your account settings, and the plugin loads them through the Metricool API. Want the details? The **External services** section below lists each service the plugin connects to, the data it sends, and the terms and privacy policy of each one.
 
 = What the plugin does for you =
 
