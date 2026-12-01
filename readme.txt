@@ -51,7 +51,7 @@ This is the official Metricool plugin, built by Metricool together with Really S
 
 = What the plugin does for you =
 
-The plugin brings Metricool into your WordPress dashboard. You do not need to leave WordPress to get started.
+The plugin brings Metricool into your WordPress dashboard, so your site statistics, your social media accounts and your posts are all in the same tab. No more jumping between tools.
 
 * **Start in minutes.** Create a free Metricool account from the plugin onboarding, or sign in with an existing account. Then choose the Metricool brand for your site.
 * **Track your site.** When you connect a brand, the plugin adds the Metricool tracking script to the pages of your site. You do not need to edit your theme.
