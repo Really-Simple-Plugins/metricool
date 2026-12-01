@@ -43,7 +43,7 @@ return [
         ],
         'alternativeEmail' => [
             'section' => 'account',
-            'validators' => ['requiredIf:sendToAlternativeEmail,true', 'email'],
+            'validators' => ['email'],
             'storage' => 'metricool',
         ],
         'trackingScriptActive' => [
