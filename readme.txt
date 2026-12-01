@@ -99,7 +99,7 @@ Yes! The plugin is free, and you can use Metricool for free, forever. No credit 
 Yes. Metricool processes the statistics of your site through the Metricool API, so the plugin needs to connect your site to a Metricool account. The plugin guides you through a short onboarding, or you can register at [Metricool](https://metricool.com) first.
 
 = What if I already have a Metricool account? =
-Skip the onboarding and sign in with your existing credentials. Then choose the brand that you want to connect to your site.
+Great, you're almost done. Skip the account form in the onboarding and sign in with your Metricool account. Then choose the brand that you want to connect to your site, and the plugin starts tracking your site right away.
 
 = Do I need to add a tracking code to my site? =
 No. When you connect a brand, the plugin adds the Metricool tracking script to the pages of your site. The plugin does not add the script to the WordPress admin.
