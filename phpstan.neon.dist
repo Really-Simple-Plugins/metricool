@@ -9,8 +9,6 @@ parameters:
         - bootstrap
     bootstrapFiles:
         - vendor/_scoped/scoper-autoload.php
-    dynamicConstantNames:
-        EXTENDIFY_PARTNER_ID: string|null
     reportUnmatchedIgnoredErrors: false
     ignoreErrors:
         # Ignore errors for add_action and add_filter callbacks that have a return type declared

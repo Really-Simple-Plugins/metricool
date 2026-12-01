@@ -4,7 +4,7 @@ namespace Metricool\Http\RSPAL;
 
 use Metricool\Vendor\GuzzleHttp\Client;
 use Metricool\Vendor\GuzzleHttp\Exception\GuzzleException;
-use Metricool\Vendor\GuzzleHttp\Exception\RequestException;
+use Metricool\Vendor\GuzzleHttp\Exception\ResponseException;
 use Metricool\Exceptions\RestDataException;
 use Metricool\Http\Metricool\MetricoolClient;
 use Metricool\Support\Helpers\Storages\EnvironmentConfig;
@@ -90,7 +90,7 @@ class RspalApiClient
             }
 
             $response = $this->client->request(strtoupper($method), $this->uri($path), $params);
-        } catch (RequestException $e) {
+        } catch (ResponseException $e) {
             throw (new RestDataException($e->getMessage()))
                 ->setResponseCode($e->getResponse()->getStatusCode());
         } catch (GuzzleException $e) {
