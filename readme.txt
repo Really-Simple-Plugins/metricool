@@ -54,7 +54,7 @@ This is the official Metricool plugin, built by Metricool together with Really S
 The plugin brings Metricool into your WordPress dashboard, so your site statistics, your social media accounts and your posts are all in the same tab. No more jumping between tools.
 
 * **Start in minutes.** Create a free Metricool account from the plugin onboarding, or sign in with an existing account. Then choose the Metricool brand for your site.
-* **Track your site.** When you connect a brand, the plugin adds the Metricool tracking script to the pages of your site. You do not need to edit your theme.
+* **Track your site.** When you connect a brand, the plugin adds the Metricool tracking script to the pages of your site. You don't need to edit your theme.
 * **See your site statistics.** The plugin dashboard shows page views, visits, visitors, posts and comments for the period that you select. See the visits of the last 30 minutes, which pages your visitors read most and which countries they come from. No digging, no guessing.
 * **Check your social media accounts.** See at a glance which social media accounts are connected to your brand. Missing one? The plugin dashboard links straight to Metricool to connect it.
 * **Share your posts and plan smarter.** Share a published post or page from the post list or the post editor. The plugin opens the Metricool planner with the title, URL and featured image of the post, ready to schedule on all your social media.
@@ -102,7 +102,7 @@ Yes. Your site statistics are collected in your Metricool account, so the plugin
 Great, you're almost done. Skip the account form in the onboarding and sign in with your Metricool account. Then choose the brand that you want to connect to your site, and the plugin starts tracking your site right away.
 
 = Do I need to add a tracking code to my site? =
-No. When you connect a brand, the plugin adds the Metricool tracking script to the pages of your site. The plugin does not add the script to the WordPress admin.
+No. When you connect a brand, the plugin adds the Metricool tracking script to the pages of your site. The plugin doesn't add the script to the WordPress admin.
 
 = Which statistics does the plugin dashboard show? =
 The plugin dashboard has four tabs:
