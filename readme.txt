@@ -38,12 +38,12 @@ Metricool supports these social media platforms, advertising channels and report
 
 Less chaos, more control. Metricool is the platform behind the plugin. It brings the statistics of your site, your social media accounts and your ads together in one dashboard, so you can plan, publish and analyze your content on [Metricool](https://metricool.com) without the hassle.
 
-* **All channels in one place.** Measure the performance of all major social media platforms, including Instagram, Facebook, TikTok, LinkedIn, YouTube and X (Twitter).
-* **Plan ahead.** Plan, schedule and publish content on all your social media channels with a visual planner.
-* **Write faster.** Create and optimize social media posts with the AI writing assistant.
-* **Know your ads.** Analyze the statistics of Meta Ads, Google Ads and TikTok Ads.
-* **Post at the right time.** Find the best times to post for your audience.
-* **Report with ease.** Make reports that combine website, social media and ad statistics. Build custom dashboards with Looker Studio.
+* **All channels in one place.** Measure Instagram, Facebook, TikTok, LinkedIn, YouTube, X (Twitter) and more with unified, comparable metrics that show the full picture of your social presence.
+* **Plan ahead.** Drag and drop content into the calendar, preview how it looks on each platform and schedule it on all your social media channels.
+* **Write faster.** Say goodbye to blank pages. The AI assistant writes posts in seconds, adapts each text to every platform and finds hashtags for TikTok and Instagram.
+* **Know your ads.** Create, analyze and fine-tune your Meta Ads, Google Ads and TikTok Ads campaigns from one dashboard. See impressions, clicks, conversions and cost per click at a glance.
+* **Post at the right time.** Find the ideal times for each network, based on the activity of your own followers.
+* **Report with ease.** Build a report with your brand colors and the metrics you choose, then download it as a PDF or schedule it to send automatically. For custom dashboards, connect Metricool to Looker Studio.
 
 Want to see everything Metricool can do? Explore the [Planner](https://metricool.com/planner/), [Analytics](https://metricool.com/metricoolanalytics/) and [Reports](https://metricool.com/reports/) on metricool.com.
 
