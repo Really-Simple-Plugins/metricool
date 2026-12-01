@@ -105,7 +105,14 @@ Skip the onboarding and sign in with your existing credentials. Then choose the 
 No. When you connect a brand, the plugin adds the Metricool tracking script to the pages of your site. The plugin does not add the script to the WordPress admin.
 
 = Which statistics does the plugin dashboard show? =
-The Analytics tab shows page views, visits, visitors, posts and comments for a period from one week up to 12 months. The Real-time tab shows the visits of the last 30 minutes. The Traffic tab shows your most viewed pages. The Countries tab shows the countries of your visitors. More statistics, for example of your social media accounts and ads, are available on Metricool.
+The plugin dashboard has four tabs:
+
+* **Analytics:** page views, visits, visitors, posts and comments, for a period from one week up to 12 months.
+* **Real-time:** the visits of the last 30 minutes.
+* **Traffic:** your most viewed pages.
+* **Countries:** where your visitors come from.
+
+Want more? The statistics of your social media accounts and your ads are on Metricool.
 
 = How do I share a post on my social media accounts? =
 Click **Share** in the Metricool column of the post list, or in the Metricool box of the post editor. The plugin opens the Metricool planner with the title, URL and featured image of the post. Schedule or publish the post from there. You can only share published posts. For post types other than posts and pages, enable the Metricool column in the Screen Options of the post list.
