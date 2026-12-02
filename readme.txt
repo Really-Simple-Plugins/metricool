@@ -9,19 +9,13 @@ Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Site metrics and social media analytics for Instagram, Facebook, YouTube, LinkedIn, X Twitter. The single best tool for Social Media Managers!
+See your site statistics in WordPress and share your posts on Instagram, Facebook, TikTok and more with the Metricool planner.
 
 == Description ==
 
-Metricool brings powerful analytics, actionable statistics, and complete social media insights directly into your WordPress dashboard. With a simple setup, this plugin connects your website to Metricool and automatically inserts the tracking JavaScript needed to collect accurate site analytics and statistics—no complicated configuration required.
+Metricool lets you plan, measure and manage your social media and your website in one tool that saves you time.
 
-Once connected, you can monitor your website performance alongside your social media analytics in one unified place. Track visits, user behavior, and key statistics from your WordPress site, while also gaining insights into your Instagram, Facebook, YouTube, LinkedIn, and X (Twitter) accounts. Metricool is designed for creators, businesses, and social media managers who want clear, visual analytics without the complexity.
-
-The plugin adds a lightweight tracking script to your front-end, enabling precise website analytics similar to tools like Google Analytics, but with a strong focus on social media performance and cross-channel statistics. Inside wp-admin, your data is presented in clean, easy-to-understand graphs, making it simple to analyze trends, measure growth, and optimize your social strategy.
-
-Getting started is effortless thanks to the built-in onboarding flow. You can quickly create a free Metricool account or connect an existing one, allowing you to start collecting analytics and statistics immediately. From there, you’ll have access to a complete overview of your social media and website performance in one place.
-
-Metricool supports a wide range of social media platforms, advertising channels, and reporting tools, allowing you to centralize all your analytics and statistics:
+Metricool supports these social media platforms, advertising channels and reporting tools:
 
 * Instagram
 * Facebook
@@ -40,61 +34,97 @@ Metricool supports a wide range of social media platforms, advertising channels,
 * TikTok Ads
 * Looker Studio
 
-Whether you’re tracking Instagram engagement, analyzing Facebook reach, optimizing TikTok performance, monitoring YouTube views, reviewing LinkedIn statistics, or understanding your X (Twitter) audience, Metricool centralizes all your analytics and statistics into a single, intuitive dashboard.
+= Why Metricool? =
 
-If you’re familiar with tools like Google Analytics or plugins like Smash, Metricool offers a more integrated approach—combining website analytics with social media analytics and advertising statistics for a complete picture of your digital performance.
+Metricool brings the statistics of your site, your social media accounts and your ads together in one dashboard, so you can plan, publish and analyze your content on [Metricool](https://metricool.com) without the hassle.
 
-== Why Metricool? ==
+* **All channels in one place.** Measure the performance of all major social media platforms, including Instagram, Facebook, TikTok, LinkedIn, YouTube and X (Twitter).
+* **Plan ahead.** Plan, schedule and publish content on all your social media channels with a visual planner.
+* **Write faster.** Create and optimize social media posts with the AI writing assistant.
+* **Know your ads.** Analyze the statistics of Meta Ads, Google Ads and TikTok Ads.
+* **Post at the right time.** Find the best times to post for your audience.
+* **Report with ease.** Make reports that combine website, social media and ad statistics. Build custom dashboards with Looker Studio.
 
-Metricool is built to simplify analytics and make social media statistics accessible, visual, and actionable. Instead of juggling multiple tools for your website and your social media channels, Metricool gives you everything in one place.
+Read more at [Metricool](https://metricool.com).
 
-With Metricool, you can:
+= What the plugin does for you =
 
-* Track your website analytics and user behavior with accurate, real-time statistics
-* Measure performance across all major social media platforms, including Instagram, Facebook, TikTok, LinkedIn, YouTube, and X (Twitter)
-* Analyze advertising statistics from Meta Ads, Google Ads, and TikTok Ads
-* Monitor visibility through platforms like Google Business Profile and streaming performance on Twitch
-* Plan, schedule, and automatically publish content across your social media channels
-* Manage your social media calendar with a visual planner for all platforms
-* Use an AI writing assistant to create and optimize social media posts
-* Track competitor social media strategies and benchmark your performance
-* Discover the best times to post using advanced analytics and audience statistics
-* Generate professional reports combining website analytics, social media analytics, and ad statistics
-* Build custom dashboards and reports with Looker Studio
-* Monitor hashtags, trends, and content performance across your social media
-* Centralize all your messages and interactions for better social media management
-* Understand your social media growth with clear, visual analytics
-* Compare social and website statistics side by side
-* Make data-driven decisions using easy-to-read graphs inside WordPress
+This is the official Metricool plugin, built by Metricool together with Really Simple Plugins. It brings Metricool into your WordPress dashboard, so you can check your site statistics, your social media accounts and your posts without jumping between tools. The **External services** section below lists each service the plugin connects to, the data it sends, and the terms and privacy policy of each one.
 
-Unlike traditional analytics tools, Metricool focuses on combining web analytics with social media analytics, helping you understand how your content performs across every channel—including Meta platforms like Facebook, Instagram, and Threads.
+* **Start in minutes.** Create a free Metricool account from the plugin onboarding, or sign in with an existing account. Then choose the Metricool brand for your site.
+* **Track your site.** When you connect a brand, the plugin adds the Metricool tracking script to the pages of your site. You don't need to edit your theme.
+* **See your site statistics.** The plugin dashboard shows page views, visits, visitors, posts and comments for the period that you select. See the visits of the last 30 minutes, which pages your visitors read most and which countries they come from. No digging, no guessing.
+* **Check your social media accounts.** See at a glance which social media accounts are connected to your brand. Missing one? The plugin dashboard links straight to Metricool to connect it.
+* **Share your posts and plan smarter.** Share a published post or page from the post list or the post editor. The plugin opens the Metricool planner with the title, URL and featured image of the post, ready to schedule on all your social media.
+* **Follow your setup tasks.** The plugin dashboard lists what is still open, such as connecting your social media accounts or scheduling a post to promote your site. It also warns you when Metricool can't track the traffic on your site.
+* **Get your monthly summary where you want it.** Metricool emails a monthly summary to the address of your account. In the plugin settings, you can send it to a different email address, for example a shared team inbox.
 
-The platform is designed to be powerful yet easy to use. No complex dashboards, no overwhelming data—just the statistics that matter for your social media and website growth.
+== External services ==
 
-For users coming from Google Analytics or using tools like Smash, Metricool provides a more complete solution by connecting your social media analytics, advertising analytics, and website analytics into one seamless experience.
+This plugin is a bridge between your WordPress site and your Metricool account. It connects to the Metricool API (app.metricool.com) to log you in, to save your account settings, and to load your site and social media statistics in the plugin dashboard. With each request it sends your site URL and the plugin, WordPress and PHP version to Metricool. When you share a post, the plugin opens the Metricool planner with the title, URL and featured image of the post.
 
-Whether you’re growing your brand on Instagram, managing campaigns on Facebook, creating content for TikTok, publishing on YouTube, networking on LinkedIn, engaging on X (Twitter), or exploring newer platforms like Threads and Bluesky, Metricool gives you the analytics and statistics you need to succeed.
+When you connect a brand, the plugin adds the Metricool tracking script to the pages of your site. The browser of each visitor loads this script from tracker.metricool.com. Metricool receives the IP address and browser data of the visitor and the visit data for your site statistics.
 
-= About Really Simple Plugins: =
-Really Simple Plugins is the creator of most-used plugins Really Simple Security and Complianz. With a total of ~6 million installs, we focus on making the most user-friendly and easy-to-use plugins. We work with Metricool to make the very best social media metrics and planning tool available directly in your WordPress dashboard.
+During onboarding, the plugin can create a Metricool account for you. It sends your site URL and plugin installation data to the Really Simple Plugins account service (metricool.rsp-auth.com) together with your account details when you submit the account form. Google reCAPTCHA Enterprise protects this form and receives the IP address and browser data of the admin.
+
+For more information:
+
+* Metricool: [Legal Terms](https://metricool.com/legal-terms/) & [Privacy Policy](https://metricool.com/privacy-policy/)
+* Really Simple Plugins: [Terms of Use](https://really-simple-ssl.com/legal/terms-of-use/) & [Privacy Statement](https://really-simple-ssl.com/legal/privacy-statement/)
+* Google reCAPTCHA: [Terms of Service](https://policies.google.com/terms) & [Privacy Policy](https://policies.google.com/privacy)
+
+== Source code ==
+
+This plugin contains compiled JavaScript in `react/build/`. The uncompiled source code is publicly available at [https://github.com/Really-Simple-Plugins/metricool](https://github.com/Really-Simple-Plugins/metricool). The source of the admin app is located in `react/src/`.
+
+To build the admin app, run `npm install` and `npm run build` in the `react/` directory.
+
+== About Really Simple Plugins ==
+Really Simple Plugins is the creator of several widely used plugins, including Really Simple Security and Complianz. With a total of ~5 million installs, we focus on making the most user-friendly and easy-to-use plugins. We work with Metricool to make the very best social media metrics and planning tool available directly in your WordPress dashboard.
 
 == Installation ==
 
+Install and connect the plugin in a few minutes:
+
 1. Upload `metricool.zip` via WordPress -> Plugins -> Add New or the unzipped file via FTP to the `/wp-content/plugins/` directory
 2. Activate the plugin through the Plugins menu in WordPress
-3. Follow the short plugin onboarding and immediately enjoy useful site and social media analytics!
+3. Follow the short onboarding to create or connect your Metricool account and choose your brand. The plugin starts tracking your site right away.
 
 == Frequently Asked Questions ==
 
 = Is Metricool free to use? =
-Yes, the plugin and registering an account at Metricool.com is entirely free, without the need to add credit card information. You can gather metrics from your site and multiple social media accounts without the need to upgrade.
+Yes! The plugin is free, and you can use Metricool for free, forever. No credit card, no strings attached. On the Free plan you can collect the statistics of your site and of your social media accounts.
 
 = Do I need to register for an account? =
-Yes, we need to authenticate your site as your site statistics will be processed through our API. This allows us to provide you with the best features. The plugin will assist you through the short onboarding process. Alternatively, you can register an account at https://metricool.com
+Yes. Your site statistics are collected in your Metricool account, so the plugin connects your site to it. Don't have an account yet? Create a free one in a few steps in the plugin onboarding, or sign up at [Metricool](https://metricool.com) first.
 
 = What if I already have a Metricool account? =
-You can skip the onboarding and login with your existing login credentials.
+Great, you're almost done. Skip the account form in the onboarding and sign in with your Metricool account. Then choose the brand that you want to connect to your site, and the plugin starts tracking your site right away.
 
+= Do I need to add a tracking code to my site? =
+No. When you connect a brand, the plugin adds the Metricool tracking script to the pages of your site. The plugin doesn't add the script to the WordPress admin.
+
+= Which statistics does the plugin dashboard show? =
+The plugin dashboard has four tabs:
+
+* **Analytics:** page views, visits, visitors, posts and comments, for a period from one week up to 12 months.
+* **Real-time:** the visits of the last 30 minutes.
+* **Traffic:** your most viewed pages.
+* **Countries:** where your visitors come from.
+
+Want more? The statistics of your social media accounts and your ads are on Metricool.
+
+= How do I share a post on my social media accounts? =
+Click **Share** in the Metricool column of the post list, or in the Metricool box of the post editor. The plugin opens the Metricool planner with the title, URL and featured image of the post. Schedule or publish the post from there. You can only share published posts. For post types other than posts and pages, enable the Metricool column in the Screen Options of the post list.
+
+= Where are my statistics stored? =
+Metricool collects and stores the statistics of your site and of your social media accounts. The plugin loads them through the Metricool API. See the External services section on this page for each service the plugin connects to and the data it sends.
+
+= What are the requirements for this plugin? =
+The plugin requires WordPress 6.6 or higher and PHP 7.4 or higher. The WordPress REST API must be enabled, as the plugin uses it to communicate with your site.
+
+= Where can I get help? =
+Need a hand? The [Metricool help center](https://help.metricool.com) has guides and answers to the most common questions. Something in the plugin not working as it should? Post in the [support forum on WordPress.org](https://wordpress.org/support/plugin/metricool/).
 
 == Screenshots ==
 
