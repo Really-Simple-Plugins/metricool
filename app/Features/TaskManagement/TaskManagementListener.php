@@ -56,7 +56,7 @@ class TaskManagementListener implements ListenerInterface
         if (count($socialNetworks) > 0) {
             $this->service->completeTask(Tasks\FirstConnectionTask::IDENTIFIER);
         } else {
-            $this->service->openTask(Tasks\FirstConnectionTask::IDENTIFIER);
+            $this->openTaskIfNotDismissed(Tasks\FirstConnectionTask::IDENTIFIER);
         }
     }
 
@@ -73,7 +73,7 @@ class TaskManagementListener implements ListenerInterface
         if ($isPremium) {
             $this->service->completeTask(HistoricalDataTask::IDENTIFIER);
         } else {
-            $this->service->openTask(HistoricalDataTask::IDENTIFIER);
+            $this->openTaskIfNotDismissed(HistoricalDataTask::IDENTIFIER);
         }
     }
 
@@ -99,7 +99,19 @@ class TaskManagementListener implements ListenerInterface
         // Open the tasks for the missing connected networks
         $missingNetworks = array_diff(array_keys($connectNetworkTasks), $foundNetworkTasks);
         foreach ($missingNetworks as $networkName) {
-            $this->service->openTask($connectNetworkTasks[$networkName]::IDENTIFIER);
+            $this->openTaskIfNotDismissed($connectNetworkTasks[$networkName]::IDENTIFIER);
+        }
+    }
+
+    /**
+     * Open a task unless the task has been dismissed, so events cannot reopen a
+     * task that was dismissed.
+     */
+    private function openTaskIfNotDismissed(string $taskId): void
+    {
+        $task = $this->service->getTask($taskId);
+        if ($task && !$task->isDismissed()) {
+            $this->service->openTask($taskId);
         }
     }
 }
