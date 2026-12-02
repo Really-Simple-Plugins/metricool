@@ -105,6 +105,17 @@ class TaskManagementService
     }
 
     /**
+     * Open a task unless the task has been dismissed.
+     */
+    public function openTaskIfNotDismissed(string $taskId): void
+    {
+        $task = $this->getTask($taskId);
+        if ($task && !$task->isDismissed()) {
+            $this->openTask($taskId);
+        }
+    }
+
+    /**
      * Dismiss a task
      */
     public function dismissTask(string $taskId): void
