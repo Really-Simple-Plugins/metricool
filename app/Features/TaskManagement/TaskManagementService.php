@@ -94,12 +94,14 @@ class TaskManagementService
     }
 
     /**
-     * Open a task in the repository
+     * Open a task in the repository. Dismissed tasks are skipped, so events
+     * (see {@see TaskManagementListener}) cannot reopen a task the user
+     * dismissed.
      */
     public function openTask(string $taskId): void
     {
         $task = $this->getTask($taskId);
-        if ($task) {
+        if ($task && !$task->isDismissed()) {
             $this->addTask($task->open());
         }
     }
