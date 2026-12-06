@@ -47,6 +47,7 @@ class TrackingScriptTest extends \WP_UnitTestCase
 
         do_action('wp_enqueue_scripts');
 
+        $this->assertStringContainsString('"hash":', $this->inlineScript());
         $this->assertStringNotContainsString('</script>', $this->inlineScript());
     }
 
