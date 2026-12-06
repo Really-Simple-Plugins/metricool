@@ -10,10 +10,12 @@ declare(strict_types=1);
  */
 class WP_REST_Response
 {
+    private const HTTP_OK = 200;
+
     private $data;
     private int $status;
 
-    public function __construct($data = null, int $status = 200)
+    public function __construct($data = null, int $status = self::HTTP_OK)
     {
         $this->data = $data;
         $this->status = $status;

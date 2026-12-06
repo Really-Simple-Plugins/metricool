@@ -27,7 +27,7 @@ class CollectionTest extends AbstractTestCase
         $this->assertSame(3, $collection->count());
     }
 
-    public function testSortByKeyDescending(): void
+    public function testSortByDescOrdersItemsByFieldValue(): void
     {
         $collection = new Collection([
             ['name' => 'a', 'visits' => 5],

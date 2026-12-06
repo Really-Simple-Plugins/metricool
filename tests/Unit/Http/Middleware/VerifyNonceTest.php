@@ -13,6 +13,7 @@ class VerifyNonceTest extends AbstractTestCase
 {
     private const NONCE_VALID_IN_CURRENT_TICK = 1;
     private const NEXT_HANDLER_RESULT = 'next';
+    private const HTTP_FORBIDDEN = 403;
 
     protected function setUp(): void
     {
@@ -55,7 +56,7 @@ class VerifyNonceTest extends AbstractTestCase
         $response = (new VerifyNonce())->handle($this->request($method, $nonce), $next);
 
         $this->assertInstanceOf(\WP_REST_Response::class, $response);
-        $this->assertSame(403, $response->get_status());
+        $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
         $this->assertSame('Forbidden', $response->get_data()['message']);
     }
 
