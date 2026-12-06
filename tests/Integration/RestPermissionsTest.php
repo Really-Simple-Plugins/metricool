@@ -1,0 +1,88 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Metricool\Tests\Integration;
+
+use Metricool\Bootstrap\App;
+use Metricool\Services\CapabilityService;
+
+/**
+ * Checks the REST permission and nonce rules against real WordPress. Unit
+ * tests mock current_user_can() and wp_verify_nonce(), so they cannot prove
+ * this behaviour.
+ */
+class RestPermissionsTest extends \WP_UnitTestCase
+{
+    private const READ_ROUTE = '/metricool/v1/other_plugins_data';
+    private const WRITE_ROUTE = '/metricool/v1/do_plugin_action';
+
+    public function set_up(): void
+    {
+        parent::set_up();
+        App::getInstance()->get(CapabilityService::class)->addSiteCapability('metricool_manage');
+    }
+
+    public function testAdministratorGetsTheManageCapability(): void
+    {
+        $this->assertTrue(get_role('administrator')->has_cap('metricool_manage'));
+        $this->assertFalse(get_role('editor')->has_cap('metricool_manage'));
+    }
+
+    public function testAdministratorCanReadRoute(): void
+    {
+        wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
+
+        $response = rest_do_request(new \WP_REST_Request('GET', self::READ_ROUTE));
+
+        $this->assertSame(200, $response->get_status());
+    }
+
+    public function testEditorCannotReadRoute(): void
+    {
+        wp_set_current_user(self::factory()->user->create(['role' => 'editor']));
+
+        $response = rest_do_request(new \WP_REST_Request('GET', self::READ_ROUTE));
+
+        $this->assertSame(403, $response->get_status());
+    }
+
+    public function testVisitorCannotReadRoute(): void
+    {
+        wp_set_current_user(0);
+
+        $response = rest_do_request(new \WP_REST_Request('GET', self::READ_ROUTE));
+
+        $this->assertSame(401, $response->get_status());
+    }
+
+    public function testPostWithoutNonceIsForbidden(): void
+    {
+        wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
+
+        $response = rest_do_request($this->jsonRequest(self::WRITE_ROUTE, []));
+
+        $this->assertSame(403, $response->get_status());
+        $this->assertSame('Forbidden', $response->get_data()['message']);
+    }
+
+    public function testPostWithNonceForOtherActionIsForbidden(): void
+    {
+        wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
+
+        $response = rest_do_request($this->jsonRequest(self::WRITE_ROUTE, [
+            'nonce' => wp_create_nonce('other_action'),
+        ]));
+
+        $this->assertSame(403, $response->get_status());
+    }
+
+    private function jsonRequest(string $route, array $body): \WP_REST_Request
+    {
+        $request = new \WP_REST_Request('POST', $route);
+        $request->set_header('Content-Type', 'application/json');
+        $request->set_body(wp_json_encode($body));
+
+        return $request;
+    }
+}
