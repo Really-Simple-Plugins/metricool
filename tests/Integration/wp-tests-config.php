@@ -6,7 +6,7 @@ define('ABSPATH', rtrim(getenv('WP_CORE_DIR') ?: '/tmp/wordpress', '/') . '/');
 
 define('DB_NAME', getenv('DB_NAME') ?: 'wordpress_test');
 define('DB_USER', getenv('DB_USER') ?: 'root');
-define('DB_PASSWORD', getenv('DB_PASSWORD') ?: 'root');
+define('DB_PASSWORD', getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : 'root');
 define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
 define('DB_CHARSET', 'utf8mb4');
 define('DB_COLLATE', '');
