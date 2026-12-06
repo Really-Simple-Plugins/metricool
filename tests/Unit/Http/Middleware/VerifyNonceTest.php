@@ -11,6 +11,9 @@ use Mockery;
 
 class VerifyNonceTest extends AbstractTestCase
 {
+    private const NONCE_VALID_IN_CURRENT_TICK = 1;
+    private const NEXT_HANDLER_RESULT = 'next';
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -24,21 +27,21 @@ class VerifyNonceTest extends AbstractTestCase
 
         $response = (new VerifyNonce())->handle($this->request('GET', null), $this->next());
 
-        $this->assertSame('next', $response);
+        $this->assertSame(self::NEXT_HANDLER_RESULT, $response);
     }
 
     public function testPostWithValidNonceCallsNext(): void
     {
         $nonce = 'valid';
-        Functions\expect('wp_verify_nonce')->once()->with($nonce, 'metricool_nonce')->andReturn(1);
+        Functions\expect('wp_verify_nonce')->once()->with($nonce, 'metricool_nonce')->andReturn(self::NONCE_VALID_IN_CURRENT_TICK);
 
         $response = (new VerifyNonce())->handle($this->request('POST', $nonce), $this->next());
 
-        $this->assertSame('next', $response);
+        $this->assertSame(self::NEXT_HANDLER_RESULT, $response);
     }
 
     /**
-     * @dataProvider rejectedNonceProvider
+     * @dataProvider rejectedRequestProvider
      * @param mixed $nonce
      */
     public function testModifyingRequestWithoutValidNonceIsForbidden(string $method, $nonce): void
@@ -56,7 +59,7 @@ class VerifyNonceTest extends AbstractTestCase
         $this->assertSame('Forbidden', $response->get_data()['message']);
     }
 
-    public function rejectedNonceProvider(): array
+    public function rejectedRequestProvider(): array
     {
         return [
             'POST without nonce' => ['POST', null],
@@ -82,7 +85,7 @@ class VerifyNonceTest extends AbstractTestCase
     private function next(): callable
     {
         return function (): string {
-            return 'next';
+            return self::NEXT_HANDLER_RESULT;
         };
     }
 }
