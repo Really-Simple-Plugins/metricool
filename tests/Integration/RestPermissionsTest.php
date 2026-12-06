@@ -78,6 +78,19 @@ class RestPermissionsTest extends \WP_UnitTestCase
         $this->assertSame(403, $response->get_status());
     }
 
+    public function testPostWithValidNonceIsAccepted(): void
+    {
+        wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
+
+        $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, [
+            'nonce' => wp_create_nonce('metricool_nonce'),
+            'slug' => 'not-an-other-plugin',
+        ]));
+
+        $this->assertNotSame(403, $response->get_status());
+        $this->assertSame('Plugin not found', $response->get_data()['message']);
+    }
+
     private function postJsonRequest(string $route, array $body): \WP_REST_Request
     {
         $request = new \WP_REST_Request('POST', $route);
