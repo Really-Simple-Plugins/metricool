@@ -21,7 +21,7 @@ class UpgradeTest extends \WP_UnitTestCase
     public function testLegacyUpgradeMigratesTrackingScript(): void
     {
         delete_option(self::VERSION_OPTION);
-        update_option(self::LEGACY_HASH_OPTION, ' legacy-hash ');
+        update_option(self::LEGACY_HASH_OPTION, ' legacy-hash ', false);
         get_role('administrator')->remove_cap(self::CAPABILITY);
 
         $this->fireUpgradeCheck();
@@ -30,13 +30,13 @@ class UpgradeTest extends \WP_UnitTestCase
         $this->assertTrue((bool) get_option(TrackingScriptService::OPTION_TRACKING_ACTIVE));
         $this->assertFalse(get_option(self::LEGACY_HASH_OPTION));
         $this->assertTrue(get_role('administrator')->has_cap(self::CAPABILITY));
-        $this->assertSame($this->pluginVersion(), get_option(self::VERSION_OPTION));
+        $this->assertSame($this->readPluginVersion(), get_option(self::VERSION_OPTION));
     }
 
     public function testMigrationKeepsExistingTrackingHash(): void
     {
         delete_option(self::VERSION_OPTION);
-        update_option(self::LEGACY_HASH_OPTION, 'legacy-hash');
+        update_option(self::LEGACY_HASH_OPTION, 'legacy-hash', false);
         update_option(TrackingScriptService::OPTION_TRACKING_HASH, 'current-hash', true);
 
         $this->fireUpgradeCheck();
@@ -46,7 +46,7 @@ class UpgradeTest extends \WP_UnitTestCase
 
     public function testSameVersionDoesNotFireUpgrade(): void
     {
-        update_option(self::VERSION_OPTION, $this->pluginVersion());
+        update_option(self::VERSION_OPTION, $this->readPluginVersion(), false);
         $upgrades = did_action(self::UPGRADE_ACTION);
 
         $this->fireUpgradeCheck();
@@ -59,7 +59,7 @@ class UpgradeTest extends \WP_UnitTestCase
         do_action('metricool_plugin_controllers_loaded');
     }
 
-    private function pluginVersion(): string
+    private function readPluginVersion(): string
     {
         return App::getInstance()->get(EnvironmentConfig::class)->getString('plugin.version');
     }

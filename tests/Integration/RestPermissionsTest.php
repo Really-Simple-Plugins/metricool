@@ -14,7 +14,10 @@ use Metricool\Services\CapabilityService;
  */
 class RestPermissionsTest extends \WP_UnitTestCase
 {
+    private const HTTP_OK = 200;
+    private const HTTP_UNAUTHORIZED = 401;
     private const HTTP_FORBIDDEN = 403;
+    private const NONCE_ACTION = 'metricool_nonce';
     private const READ_ROUTE = '/metricool/v1/other_plugins_data';
     private const WRITE_ROUTE = '/metricool/v1/do_plugin_action';
     private const CAPABILITY = 'metricool_manage';
@@ -25,7 +28,7 @@ class RestPermissionsTest extends \WP_UnitTestCase
         App::getInstance()->get(CapabilityService::class)->addSiteCapability(self::CAPABILITY);
     }
 
-    public function testAdministratorGetsTheManageCapability(): void
+    public function testOnlyAdministratorGetsTheManageCapability(): void
     {
         $this->assertTrue(get_role('administrator')->has_cap(self::CAPABILITY));
         $this->assertFalse(get_role('editor')->has_cap(self::CAPABILITY));
@@ -37,7 +40,7 @@ class RestPermissionsTest extends \WP_UnitTestCase
 
         $response = rest_do_request(new \WP_REST_Request('GET', self::READ_ROUTE));
 
-        $this->assertSame(200, $response->get_status());
+        $this->assertSame(self::HTTP_OK, $response->get_status());
     }
 
     public function testEditorCannotReadRoute(): void
@@ -55,7 +58,7 @@ class RestPermissionsTest extends \WP_UnitTestCase
 
         $response = rest_do_request(new \WP_REST_Request('GET', self::READ_ROUTE));
 
-        $this->assertSame(401, $response->get_status());
+        $this->assertSame(self::HTTP_UNAUTHORIZED, $response->get_status());
     }
 
     public function testPostWithoutNonceIsForbidden(): void
@@ -84,7 +87,7 @@ class RestPermissionsTest extends \WP_UnitTestCase
         wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
 
         $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, [
-            'nonce' => wp_create_nonce('metricool_nonce'),
+            'nonce' => wp_create_nonce(self::NONCE_ACTION),
             'slug' => 'not-an-other-plugin',
         ]));
 

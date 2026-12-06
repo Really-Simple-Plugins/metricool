@@ -20,7 +20,7 @@ class TrackingScriptTest extends \WP_UnitTestCase
         $GLOBALS['wp_scripts'] = null;
     }
 
-    public function testActiveWidgetEnqueuesTrackingHash(): void
+    public function testActiveWidgetEnqueuesScriptWithTrackingHash(): void
     {
         update_option(TrackingScriptService::OPTION_TRACKING_HASH, self::TRACKING_HASH, true);
         update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, true, true);
@@ -28,7 +28,7 @@ class TrackingScriptTest extends \WP_UnitTestCase
         do_action('wp_enqueue_scripts');
 
         $this->assertTrue(wp_script_is(self::HANDLE, 'enqueued'));
-        $this->assertStringContainsString('{"hash":"' . self::TRACKING_HASH . '"}', $this->inlineScript());
+        $this->assertStringContainsString('{"hash":"' . self::TRACKING_HASH . '"}', $this->readInlineScript());
     }
 
     public function testInactiveWidgetEnqueuesNoScript(): void
@@ -49,11 +49,11 @@ class TrackingScriptTest extends \WP_UnitTestCase
 
         do_action('wp_enqueue_scripts');
 
-        $this->assertStringContainsString('"hash":', $this->inlineScript());
-        $this->assertStringNotContainsString('</script>', $this->inlineScript());
+        $this->assertStringContainsString('"hash":', $this->readInlineScript());
+        $this->assertStringNotContainsString('</script>', $this->readInlineScript());
     }
 
-    private function inlineScript(): string
+    private function readInlineScript(): string
     {
         return implode('', (array) wp_scripts()->get_data(self::HANDLE, 'after'));
     }
