@@ -13,6 +13,7 @@ use Metricool\Support\Helpers\Storages\EnvironmentConfig;
  */
 class UpgradeTest extends \WP_UnitTestCase
 {
+    private const UPGRADE_ACTION = 'metricool_plugin_version_upgrade';
     private const VERSION_OPTION = '_metricool_current_version';
     private const LEGACY_HASH_OPTION = 'metricool_profile_id';
     private const CAPABILITY = 'metricool_manage';
@@ -46,11 +47,11 @@ class UpgradeTest extends \WP_UnitTestCase
     public function testSameVersionDoesNotFireUpgrade(): void
     {
         update_option(self::VERSION_OPTION, $this->pluginVersion());
-        $upgrades = did_action('metricool_plugin_version_upgrade');
+        $upgrades = did_action(self::UPGRADE_ACTION);
 
         $this->fireUpgradeCheck();
 
-        $this->assertSame($upgrades, did_action('metricool_plugin_version_upgrade'));
+        $this->assertSame($upgrades, did_action(self::UPGRADE_ACTION));
     }
 
     private function fireUpgradeCheck(): void

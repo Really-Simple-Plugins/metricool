@@ -14,6 +14,7 @@ use Metricool\Services\CapabilityService;
  */
 class RestPermissionsTest extends \WP_UnitTestCase
 {
+    private const HTTP_FORBIDDEN = 403;
     private const READ_ROUTE = '/metricool/v1/other_plugins_data';
     private const WRITE_ROUTE = '/metricool/v1/do_plugin_action';
     private const CAPABILITY = 'metricool_manage';
@@ -45,7 +46,7 @@ class RestPermissionsTest extends \WP_UnitTestCase
 
         $response = rest_do_request(new \WP_REST_Request('GET', self::READ_ROUTE));
 
-        $this->assertSame(403, $response->get_status());
+        $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
     }
 
     public function testVisitorCannotReadRoute(): void
@@ -63,7 +64,7 @@ class RestPermissionsTest extends \WP_UnitTestCase
 
         $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, []));
 
-        $this->assertSame(403, $response->get_status());
+        $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
         $this->assertSame('Forbidden', $response->get_data()['message']);
     }
 
@@ -75,10 +76,10 @@ class RestPermissionsTest extends \WP_UnitTestCase
             'nonce' => wp_create_nonce('other_action'),
         ]));
 
-        $this->assertSame(403, $response->get_status());
+        $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
     }
 
-    public function testPostWithValidNonceIsAccepted(): void
+    public function testPostWithValidNoncePassesNonceCheck(): void
     {
         wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
 
@@ -87,7 +88,7 @@ class RestPermissionsTest extends \WP_UnitTestCase
             'slug' => 'not-an-other-plugin',
         ]));
 
-        $this->assertNotSame(403, $response->get_status());
+        $this->assertNotSame(self::HTTP_FORBIDDEN, $response->get_status());
         $this->assertSame('Plugin not found', $response->get_data()['message']);
     }
 
