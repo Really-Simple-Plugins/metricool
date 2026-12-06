@@ -91,9 +91,9 @@ class ValidatorTest extends TestCase
      * @dataProvider emptyValueProvider
      * @param mixed $value
      */
-    public function testIsEmptyValue($value, bool $expected): void
+    public function testIsEmptyValue($value, bool $expectedEmpty): void
     {
-        $this->assertSame($expected, Validator::isEmptyValue($value));
+        $this->assertSame($expectedEmpty, Validator::isEmptyValue($value));
     }
 
     public function emptyValueProvider(): array

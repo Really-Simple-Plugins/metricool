@@ -12,6 +12,10 @@ class CollectionTest extends TestCase
     public function testFirstReturnsNullForEmptyCollection(): void
     {
         $this->assertNull((new Collection())->first());
+    }
+
+    public function testFirstReturnsFirstItem(): void
+    {
         $this->assertSame('a', (new Collection(['a', 'b']))->first());
     }
 
@@ -43,10 +47,10 @@ class CollectionTest extends TestCase
 
     public function testFilterPassesValueAndKey(): void
     {
-        $collection = new Collection(['keep' => 1, 'drop' => 2]);
+        $collection = new Collection(['keep' => 1, 'drop' => 2, 'other' => 1]);
 
         $filtered = $collection->filter(function (int $value, string $key): bool {
-            return $key === 'keep';
+            return $key === 'keep' && $value === 1;
         });
 
         $this->assertSame(['keep' => 1], $filtered->all());
