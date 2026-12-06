@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Metricool\Tests\Integration;
 
 use Metricool\Bootstrap\App;
-use Metricool\Controllers\UpgradeController;
 use Metricool\Services\TrackingScriptService;
 use Metricool\Support\Helpers\Storages\EnvironmentConfig;
 
@@ -24,7 +23,7 @@ class UpgradeTest extends \WP_UnitTestCase
         update_option(self::LEGACY_HASH_OPTION, ' legacy-hash ');
         get_role('administrator')->remove_cap(self::CAPABILITY);
 
-        $this->upgrade();
+        $this->fireUpgradeCheck();
 
         $this->assertSame('legacy-hash', get_option(TrackingScriptService::OPTION_TRACKING_HASH));
         $this->assertTrue((bool) get_option(TrackingScriptService::OPTION_TRACKING_ACTIVE));
@@ -39,7 +38,7 @@ class UpgradeTest extends \WP_UnitTestCase
         update_option(self::LEGACY_HASH_OPTION, 'legacy-hash');
         update_option(TrackingScriptService::OPTION_TRACKING_HASH, 'current-hash');
 
-        $this->upgrade();
+        $this->fireUpgradeCheck();
 
         $this->assertSame('current-hash', get_option(TrackingScriptService::OPTION_TRACKING_HASH));
     }
@@ -49,14 +48,14 @@ class UpgradeTest extends \WP_UnitTestCase
         update_option(self::VERSION_OPTION, $this->pluginVersion());
         $upgrades = did_action('metricool_plugin_version_upgrade');
 
-        $this->upgrade();
+        $this->fireUpgradeCheck();
 
         $this->assertSame($upgrades, did_action('metricool_plugin_version_upgrade'));
     }
 
-    private function upgrade(): void
+    private function fireUpgradeCheck(): void
     {
-        App::getInstance()->get(UpgradeController::class)->checkForUpgrades();
+        do_action('metricool_plugin_controllers_loaded');
     }
 
     private function pluginVersion(): string
