@@ -44,7 +44,11 @@ class VerifyNonceTest extends TestCase
     {
         Functions\when('wp_verify_nonce')->justReturn(false);
 
-        $response = (new VerifyNonce())->handle($this->request($method, $nonce), $this->next());
+        $next = function (): void {
+            $this->fail('The middleware must not call the next handler.');
+        };
+
+        $response = (new VerifyNonce())->handle($this->request($method, $nonce), $next);
 
         $this->assertInstanceOf(\WP_REST_Response::class, $response);
         $this->assertSame(403, $response->get_status());
