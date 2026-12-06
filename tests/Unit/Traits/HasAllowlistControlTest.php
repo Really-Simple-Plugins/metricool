@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Metricool\Tests\Unit\Traits;
 
 use Brain\Monkey\Functions;
-use Metricool\Tests\Unit\TestCase;
+use Metricool\Tests\Unit\AbstractTestCase;
 use Metricool\Traits\HasAllowlistControl;
 
-class HasAllowlistControlTest extends TestCase
+class HasAllowlistControlTest extends AbstractTestCase
 {
     public function testUserCanManageChecksMetricoolCapability(): void
     {

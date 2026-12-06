@@ -6,10 +6,10 @@ namespace Metricool\Tests\Unit\Http\Middleware;
 
 use Brain\Monkey\Functions;
 use Metricool\Http\Middleware\VerifyNonce;
-use Metricool\Tests\Unit\TestCase;
+use Metricool\Tests\Unit\AbstractTestCase;
 use Mockery;
 
-class VerifyNonceTest extends TestCase
+class VerifyNonceTest extends AbstractTestCase
 {
     protected function setUp(): void
     {

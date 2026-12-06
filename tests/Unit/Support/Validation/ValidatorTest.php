@@ -7,9 +7,9 @@ namespace Metricool\Tests\Unit\Support\Validation;
 use Brain\Monkey\Functions;
 use Metricool\Exceptions\ValidationException;
 use Metricool\Support\Validation\Validator;
-use Metricool\Tests\Unit\TestCase;
+use Metricool\Tests\Unit\AbstractTestCase;
 
-class ValidatorTest extends TestCase
+class ValidatorTest extends AbstractTestCase
 {
     public function testValidatedReturnsOnlyFieldsWithRules(): void
     {

@@ -7,9 +7,9 @@ namespace Metricool\Tests\Unit\Support\Builders;
 use Brain\Monkey\Functions;
 use Metricool\Http\Metricool\DTOs\TimelineDTO;
 use Metricool\Support\Builders\StatsTimelineBuilder;
-use Metricool\Tests\Unit\TestCase;
+use Metricool\Tests\Unit\AbstractTestCase;
 
-class StatsTimelineBuilderTest extends TestCase
+class StatsTimelineBuilderTest extends AbstractTestCase
 {
     private const FIRST_DAY_MS = 1767225600000; // 2026-01-01 00:00 UTC
     private const SECOND_DAY_MS = 1767312000000; // 2026-01-02 00:00 UTC

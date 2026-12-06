@@ -6,9 +6,9 @@ namespace Metricool\Tests\Unit\Support\Utility;
 
 use Brain\Monkey\Functions;
 use Metricool\Support\Utility\StringUtility;
-use Metricool\Tests\Unit\TestCase;
+use Metricool\Tests\Unit\AbstractTestCase;
 
-class StringUtilityTest extends TestCase
+class StringUtilityTest extends AbstractTestCase
 {
     public function testConvertUrlToTitleStripsSiteUrl(): void
     {

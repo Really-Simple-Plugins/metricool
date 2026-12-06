@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Metricool\Tests\Unit\Support\Helpers;
 
 use Metricool\Support\Helpers\Collection;
-use Metricool\Tests\Unit\TestCase;
+use Metricool\Tests\Unit\AbstractTestCase;
 
-class CollectionTest extends TestCase
+class CollectionTest extends AbstractTestCase
 {
     public function testFirstReturnsNullForEmptyCollection(): void
     {
