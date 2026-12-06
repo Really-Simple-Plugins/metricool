@@ -31,7 +31,7 @@ Releases are made by the Really Simple Plugins team. For every release, the team
 
 Requirements:
 
-- PHP 7.4 or higher
+- PHP 7.4 or higher, with the `dom` and `mbstring` extensions for the tests
 - [Composer](https://getcomposer.org/)
 - [Node.js](https://nodejs.org/) (LTS)
 - A WordPress site with administrator access.
