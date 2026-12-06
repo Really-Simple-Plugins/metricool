@@ -1,0 +1,57 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Metricool\Tests\Integration;
+
+use Metricool\Services\TrackingScriptService;
+
+/**
+ * Checks the tracking script output on the frontend.
+ */
+class TrackingScriptTest extends \WP_UnitTestCase
+{
+    private const HANDLE = 'metricool_tracking_script';
+
+    public function set_up(): void
+    {
+        parent::set_up();
+        $GLOBALS['wp_scripts'] = null;
+    }
+
+    public function testActiveWidgetPrintsTrackingHash(): void
+    {
+        update_option(TrackingScriptService::OPTION_TRACKING_HASH, 'abc123');
+        update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, true);
+
+        do_action('wp_enqueue_scripts');
+
+        $this->assertTrue(wp_script_is(self::HANDLE, 'enqueued'));
+        $this->assertStringContainsString('{"hash":"abc123"}', $this->inlineScript());
+    }
+
+    public function testInactiveWidgetPrintsNoScript(): void
+    {
+        update_option(TrackingScriptService::OPTION_TRACKING_HASH, 'abc123');
+        update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, false);
+
+        do_action('wp_enqueue_scripts');
+
+        $this->assertFalse(wp_script_is(self::HANDLE, 'enqueued'));
+    }
+
+    public function testHashIsEscapedForScriptContext(): void
+    {
+        update_option(TrackingScriptService::OPTION_TRACKING_HASH, '</script><script>alert(1)</script>');
+        update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, true);
+
+        do_action('wp_enqueue_scripts');
+
+        $this->assertStringNotContainsString('</script>', $this->inlineScript());
+    }
+
+    private function inlineScript(): string
+    {
+        return implode('', (array) wp_scripts()->get_data(self::HANDLE, 'after'));
+    }
+}
