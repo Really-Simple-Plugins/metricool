@@ -18,6 +18,13 @@ define('DB_COLLATE', '');
 
 $table_prefix = 'wptests_';
 
+// The WordPress installer drops every table with this prefix, so never accept a site prefix.
+$tablePrefixOverride = getenv('WP_PHPUNIT__TABLE_PREFIX');
+if ($tablePrefixOverride !== false && strpos($tablePrefixOverride, $table_prefix) !== 0) {
+    fwrite(STDERR, 'WP_PHPUNIT__TABLE_PREFIX must start with ' . $table_prefix . '.' . PHP_EOL);
+    exit(1);
+}
+
 define('WP_TESTS_DOMAIN', 'example.org');
 define('WP_TESTS_EMAIL', 'admin@example.org');
 define('WP_TESTS_TITLE', 'Metricool tests');
