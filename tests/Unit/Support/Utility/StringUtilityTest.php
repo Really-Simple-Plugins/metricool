@@ -12,12 +12,13 @@ class StringUtilityTest extends TestCase
 {
     public function testConvertUrlToTitleStripsSiteUrl(): void
     {
-        Functions\when('get_site_url')->justReturn('https://example.com');
+        $siteUrl = 'https://example.com';
+        Functions\when('get_site_url')->justReturn($siteUrl);
         Functions\when('trailingslashit')->alias(function (string $value): string {
             return rtrim($value, '/') . '/';
         });
 
-        $this->assertSame('About us', StringUtility::convertUrlToTitle('https://example.com/about-us'));
+        $this->assertSame('About us', StringUtility::convertUrlToTitle($siteUrl . '/about-us'));
     }
 
     public function testCaseConversions(): void

@@ -29,9 +29,10 @@ class VerifyNonceTest extends TestCase
 
     public function testPostWithValidNonceCallsNext(): void
     {
-        Functions\expect('wp_verify_nonce')->once()->with('valid', 'metricool_nonce')->andReturn(1);
+        $nonce = 'valid';
+        Functions\expect('wp_verify_nonce')->once()->with($nonce, 'metricool_nonce')->andReturn(1);
 
-        $response = (new VerifyNonce())->handle($this->request('POST', 'valid'), $this->next());
+        $response = (new VerifyNonce())->handle($this->request('POST', $nonce), $this->next());
 
         $this->assertSame('next', $response);
     }

@@ -47,9 +47,10 @@ class ValidatorTest extends TestCase
 
     public function testEmailRuleUsesWordPressCheck(): void
     {
-        Functions\expect('is_email')->once()->with('not-an-email')->andReturn(false);
+        $email = 'not-an-email';
+        Functions\expect('is_email')->once()->with($email)->andReturn(false);
 
-        $validator = Validator::make(['email' => 'not-an-email'], ['email' => 'email']);
+        $validator = Validator::make(['email' => $email], ['email' => 'email']);
 
         $this->assertSame(['email' => ['email must be a valid email address.']], $validator->errors());
     }
