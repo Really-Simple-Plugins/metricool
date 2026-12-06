@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 // phpcs:ignoreFile -- Mirrors the WordPress class name and method names.
 
 /**
