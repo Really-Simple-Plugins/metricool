@@ -94,3 +94,7 @@ phpmd-checkstyle.xml
 phpcs.xml
 phpstan.neon
 phpmd.xml
+
+# Ignore PHPUnit local config and cache
+phpunit.xml
+.phpunit.result.cache
