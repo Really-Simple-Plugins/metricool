@@ -17,11 +17,13 @@
         "php": ">=7.4"
     },
     "require-dev": {
+        "brain/monkey": "^2.6",
         "php-stubs/wordpress-stubs": "6.8.2",
         "phpcompatibility/phpcompatibility-wp": "^3.0@alpha",
         "phpmd/phpmd": "^2.15",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^9.6",
         "slevomat/coding-standard": "^8.14",
         "squizlabs/php_codesniffer": "^3.9",
         "szepeviktor/phpstan-wordpress": "^2.0",
@@ -31,6 +33,11 @@
         "psr-4": {
             "Metricool\\": "app",
             "Metricool\\Bootstrap\\": "bootstrap"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Metricool\\Tests\\": "tests"
         }
     },
     "config": {
@@ -72,7 +79,8 @@
         "quality:report": "vendor/bin/phpstan analyse --memory-limit=2048M > phpstan-report.txt",
         "quality:diagnose": "vendor/bin/phpstan diagnose --memory-limit=2048M",
         "mess": "vendor/bin/phpmd app,bootstrap,metricool.php ansi phpmd.xml.dist",
-        "mess:report": "vendor/bin/phpmd app,bootstrap,metricool.php checkstyle phpmd.xml.dist --reportfile phpmd-checkstyle.xml"
+        "mess:report": "vendor/bin/phpmd app,bootstrap,metricool.php checkstyle phpmd.xml.dist --reportfile phpmd-checkstyle.xml",
+        "test": "vendor/bin/phpunit --testsuite unit"
     },
     "minimum-stability": "alpha",
     "prefer-stable": true
