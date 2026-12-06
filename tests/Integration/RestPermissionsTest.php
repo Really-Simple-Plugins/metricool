@@ -16,17 +16,18 @@ class RestPermissionsTest extends \WP_UnitTestCase
 {
     private const READ_ROUTE = '/metricool/v1/other_plugins_data';
     private const WRITE_ROUTE = '/metricool/v1/do_plugin_action';
+    private const CAPABILITY = 'metricool_manage';
 
     public function set_up(): void
     {
         parent::set_up();
-        App::getInstance()->get(CapabilityService::class)->addSiteCapability('metricool_manage');
+        App::getInstance()->get(CapabilityService::class)->addSiteCapability(self::CAPABILITY);
     }
 
     public function testAdministratorGetsTheManageCapability(): void
     {
-        $this->assertTrue(get_role('administrator')->has_cap('metricool_manage'));
-        $this->assertFalse(get_role('editor')->has_cap('metricool_manage'));
+        $this->assertTrue(get_role('administrator')->has_cap(self::CAPABILITY));
+        $this->assertFalse(get_role('editor')->has_cap(self::CAPABILITY));
     }
 
     public function testAdministratorCanReadRoute(): void

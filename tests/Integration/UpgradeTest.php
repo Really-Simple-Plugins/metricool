@@ -15,26 +15,28 @@ use Metricool\Support\Helpers\Storages\EnvironmentConfig;
 class UpgradeTest extends \WP_UnitTestCase
 {
     private const VERSION_OPTION = '_metricool_current_version';
+    private const LEGACY_HASH_OPTION = 'metricool_profile_id';
+    private const CAPABILITY = 'metricool_manage';
 
     public function testLegacyUpgradeMigratesTrackingScript(): void
     {
         delete_option(self::VERSION_OPTION);
-        update_option('metricool_profile_id', ' legacy-hash ');
-        get_role('administrator')->remove_cap('metricool_manage');
+        update_option(self::LEGACY_HASH_OPTION, ' legacy-hash ');
+        get_role('administrator')->remove_cap(self::CAPABILITY);
 
         $this->upgrade();
 
         $this->assertSame('legacy-hash', get_option(TrackingScriptService::OPTION_TRACKING_HASH));
         $this->assertTrue((bool) get_option(TrackingScriptService::OPTION_TRACKING_ACTIVE));
-        $this->assertFalse(get_option('metricool_profile_id'));
-        $this->assertTrue(get_role('administrator')->has_cap('metricool_manage'));
+        $this->assertFalse(get_option(self::LEGACY_HASH_OPTION));
+        $this->assertTrue(get_role('administrator')->has_cap(self::CAPABILITY));
         $this->assertSame($this->pluginVersion(), get_option(self::VERSION_OPTION));
     }
 
     public function testMigrationKeepsExistingTrackingHash(): void
     {
         delete_option(self::VERSION_OPTION);
-        update_option('metricool_profile_id', 'legacy-hash');
+        update_option(self::LEGACY_HASH_OPTION, 'legacy-hash');
         update_option(TrackingScriptService::OPTION_TRACKING_HASH, 'current-hash');
 
         $this->upgrade();
