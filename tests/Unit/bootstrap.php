@@ -9,8 +9,6 @@ declare(strict_types=1);
  * then not mock them.
  */
 
-define('ABSPATH', dirname(__DIR__, 2) . '/');
-
 require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
 require_once dirname(__DIR__, 2) . '/vendor/_scoped/scoper-autoload.php';
 require_once __DIR__ . '/Stubs/WP_REST_Response.php';
