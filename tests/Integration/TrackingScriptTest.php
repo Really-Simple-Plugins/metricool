@@ -12,6 +12,7 @@ use Metricool\Services\TrackingScriptService;
 class TrackingScriptTest extends \WP_UnitTestCase
 {
     private const HANDLE = 'metricool_tracking_script';
+    private const TRACKING_HASH = 'abc123';
 
     public function set_up(): void
     {
@@ -19,20 +20,21 @@ class TrackingScriptTest extends \WP_UnitTestCase
         $GLOBALS['wp_scripts'] = null;
     }
 
-    public function testActiveWidgetPrintsTrackingHash(): void
+    public function testActiveWidgetEnqueuesTrackingHash(): void
     {
-        update_option(TrackingScriptService::OPTION_TRACKING_HASH, 'abc123', true);
+        update_option(TrackingScriptService::OPTION_TRACKING_HASH, self::TRACKING_HASH, true);
         update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, true, true);
 
         do_action('wp_enqueue_scripts');
 
         $this->assertTrue(wp_script_is(self::HANDLE, 'enqueued'));
-        $this->assertStringContainsString('{"hash":"abc123"}', $this->inlineScript());
+        $this->assertStringContainsString('{"hash":"' . self::TRACKING_HASH . '"}', $this->inlineScript());
     }
 
-    public function testInactiveWidgetPrintsNoScript(): void
+    public function testInactiveWidgetEnqueuesNoScript(): void
     {
-        update_option(TrackingScriptService::OPTION_TRACKING_HASH, 'abc123', true);
+        update_option(TrackingScriptService::OPTION_TRACKING_HASH, self::TRACKING_HASH, true);
+        update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, true, true);
         update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, false, true);
 
         do_action('wp_enqueue_scripts');
