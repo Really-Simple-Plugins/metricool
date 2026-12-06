@@ -61,7 +61,7 @@ class RestPermissionsTest extends \WP_UnitTestCase
     {
         wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
 
-        $response = rest_do_request($this->jsonRequest(self::WRITE_ROUTE, []));
+        $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, []));
 
         $this->assertSame(403, $response->get_status());
         $this->assertSame('Forbidden', $response->get_data()['message']);
@@ -71,14 +71,14 @@ class RestPermissionsTest extends \WP_UnitTestCase
     {
         wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
 
-        $response = rest_do_request($this->jsonRequest(self::WRITE_ROUTE, [
+        $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, [
             'nonce' => wp_create_nonce('other_action'),
         ]));
 
         $this->assertSame(403, $response->get_status());
     }
 
-    private function jsonRequest(string $route, array $body): \WP_REST_Request
+    private function postJsonRequest(string $route, array $body): \WP_REST_Request
     {
         $request = new \WP_REST_Request('POST', $route);
         $request->set_header('Content-Type', 'application/json');
