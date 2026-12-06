@@ -36,7 +36,7 @@ class UpgradeTest extends \WP_UnitTestCase
     {
         delete_option(self::VERSION_OPTION);
         update_option(self::LEGACY_HASH_OPTION, 'legacy-hash');
-        update_option(TrackingScriptService::OPTION_TRACKING_HASH, 'current-hash');
+        update_option(TrackingScriptService::OPTION_TRACKING_HASH, 'current-hash', true);
 
         $this->fireUpgradeCheck();
 

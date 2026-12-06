@@ -21,8 +21,8 @@ class TrackingScriptTest extends \WP_UnitTestCase
 
     public function testActiveWidgetPrintsTrackingHash(): void
     {
-        update_option(TrackingScriptService::OPTION_TRACKING_HASH, 'abc123');
-        update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, true);
+        update_option(TrackingScriptService::OPTION_TRACKING_HASH, 'abc123', true);
+        update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, true, true);
 
         do_action('wp_enqueue_scripts');
 
@@ -32,8 +32,8 @@ class TrackingScriptTest extends \WP_UnitTestCase
 
     public function testInactiveWidgetPrintsNoScript(): void
     {
-        update_option(TrackingScriptService::OPTION_TRACKING_HASH, 'abc123');
-        update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, false);
+        update_option(TrackingScriptService::OPTION_TRACKING_HASH, 'abc123', true);
+        update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, false, true);
 
         do_action('wp_enqueue_scripts');
 
@@ -42,8 +42,8 @@ class TrackingScriptTest extends \WP_UnitTestCase
 
     public function testHashIsEscapedForScriptContext(): void
     {
-        update_option(TrackingScriptService::OPTION_TRACKING_HASH, '</script><script>alert(1)</script>');
-        update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, true);
+        update_option(TrackingScriptService::OPTION_TRACKING_HASH, '</script><script>alert(1)</script>', true);
+        update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, true, true);
 
         do_action('wp_enqueue_scripts');
 
