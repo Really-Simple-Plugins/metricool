@@ -5,14 +5,16 @@ declare(strict_types=1);
 namespace Metricool\Support\Utility;
 
 use Metricool\Bootstrap\App;
-use Metricool\Support\Helpers\Storages\EnvironmentConfig;
+use Metricool\Support\Helpers\Storages\LinksConfig;
 
 class SanitizeUtility
 {
     /**
      * Use this method to sanitize messages that are displayed to the user. The
      * messages are stripped from all HTML except for <strong> tags and
-     * <a href|target|rel> tags that are listed in frontend.trusted_urls.
+     * <a href|target|rel> tags that are listed in the links config. The check
+     * covers the whole message: If the message contains any untrusted URL,
+     * all <a> tags are stripped.
      */
     public static function sanitizeMessage(string $message): string
     {
@@ -47,11 +49,11 @@ class SanitizeUtility
     }
 
     /**
-     * Returns the trusted URLs from the env config.
+     * Returns the trusted URLs from the links config.
      */
     private static function trustedUrls(): array
     {
-        $env = App::getInstance()->get(EnvironmentConfig::class);
-        return array_values((array) $env->get('frontend.trusted_urls'));
+        $links = App::getInstance()->get(LinksConfig::class);
+        return array_values((array) $links->all());
     }
 }

@@ -54,13 +54,11 @@
     </rule>
 
     <!-- Side-effects guard; ABSPATH protection is required by WordPress in every PHP file -->
-    <rule ref="PSR1.Files.SideEffects">
-        <exclude-pattern>metricool.php</exclude-pattern>
-        <exclude-pattern>app/*</exclude-pattern>
-        <exclude-pattern>bootstrap/*</exclude-pattern>
+    <rule ref="PSR1.Files">
+        <exclude name="PSR1.Files.SideEffects"/>
     </rule>
 
     <!-- PHPCompatibility: WP ruleset ignores what WordPress core polyfills -->
     <rule ref="PHPCompatibilityWP"/>
-    <config name="testVersion" value="7.4-8.5"/>
+    <config name="testVersion" value="7.4-8.6"/>
 </ruleset>

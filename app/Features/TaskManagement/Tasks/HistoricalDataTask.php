@@ -14,7 +14,7 @@ class HistoricalDataTask extends AbstractTask
     /**
      * @inheritDoc
      */
-    protected bool $required = true;
+    protected bool $required = false;
 
     /**
      * @inheritDoc
@@ -23,9 +23,16 @@ class HistoricalDataTask extends AbstractTask
 
     private EnvironmentConfig $env;
 
+    /**
+     * Set the version here, not as a property default. A property default also
+     * applies to stored tasks.
+     *
+     * @version 1.0.1 The task is now dismissable and the action text is "View plans".
+     */
     public function __construct(EnvironmentConfig $env)
     {
         $this->env = $env;
+        $this->version = '1.0.1';
     }
 
     /**
@@ -42,7 +49,7 @@ class HistoricalDataTask extends AbstractTask
     public function getAction(): array
     {
         return [
-            'text' => __('Upgrade', 'metricool'),
+            'text' => __('View plans', 'metricool'),
             'link' => MetricoolUrl::adminUrl($this->env->getUrl('metricool.upgrade_premium_url')),
             'target' => '_blank',
         ];

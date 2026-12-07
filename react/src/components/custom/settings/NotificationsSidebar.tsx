@@ -26,7 +26,7 @@ const NotificationsSidebar = () => {
                     isLoading={isLoading}
                     errorUpdateCount={errorUpdateCount}
                     refetch={refetch}
-                    supportTicketLink={metricool.trusted_urls.new_support_ticket}
+                    supportTicketLink={metricool.links.new_support_ticket}
                     customEmptyState={(
                         <div className={"text-gray-400 italic"}>
                             {__("You currently have no notifications.", "metricool")}

@@ -79,7 +79,7 @@ const Progress = () => {
                     isLoading={(isLoading || !connectedAccountsLoaded)}
                     errorUpdateCount={errorUpdateCount}
                     refetch={refetch}
-                    supportTicketLink={metricool.trusted_urls.new_support_ticket}
+                    supportTicketLink={metricool.links.new_support_ticket}
                     emptyStateTitle={__("No Progress data", "metricool")}
                     emptyStateDescription={__("There appears to be no Progress data available.", "metricool")}
                 />

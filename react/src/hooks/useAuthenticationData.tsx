@@ -8,7 +8,6 @@ import { __, sprintf } from "@wordpress/i18n";
 
 type AuthenticationDataProps = {
     reloadOnLogout?: boolean,
-    logoutCallback?: () => void,
     signUpCallbacks?: {
         beforeSignUpCallback: () => void,
         onSignUpSuccessCallback: (onboarding: MetricoolData["onboarding"], account: Pick<Required<MetricoolData>, "account">["account"]) => void,
@@ -21,7 +20,7 @@ type AuthenticationDataProps = {
  *
  * Contains a {@link useMutation} to make the sign-up request.
  */
-const useAuthenticationData = ({ reloadOnLogout, logoutCallback, signUpCallbacks }: AuthenticationDataProps = {}) => {
+const useAuthenticationData = ({ reloadOnLogout, signUpCallbacks }: AuthenticationDataProps = {}) => {
     const { httpClient, dispatch, metricool } = useGlobalContext();
 
     const signUpMutation = useMutation({
@@ -37,7 +36,7 @@ const useAuthenticationData = ({ reloadOnLogout, logoutCallback, signUpCallbacks
                 throw new Error(sprintf(
                     /* translators: %1$s is opening link and %2$s is closing link */
                     __("Something went wrong. Please try again or %1$sleave a support message%2$s.", "metricool"),
-                    `<a href="${metricool.trusted_urls.new_support_ticket}" target="_blank">`,
+                    `<a href="${metricool.links.new_support_ticket}" target="_blank">`,
                     "</a>",
                 ));
             }
@@ -93,9 +92,6 @@ const useAuthenticationData = ({ reloadOnLogout, logoutCallback, signUpCallbacks
             return httpClient.post("logout");
         },
         onSuccess: (response) => {
-            if (logoutCallback) {
-                logoutCallback();
-            }
             if (reloadOnLogout) {
                 window.location.reload();
                 return;

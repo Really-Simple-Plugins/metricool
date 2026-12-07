@@ -268,7 +268,7 @@ abstract class AbstractTask implements TaskInterface
     }
 
     /**
-     * Reads if the task is dismissed
+     * @inheritDoc
      */
     public function isDismissed(): bool
     {

@@ -10,7 +10,7 @@ import {
     Select,
     SelectOption,
 } from "@/components/shared";
-import { __ } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 import { useGlobalContext } from "@/context/GlobalContext.tsx";
 import { clsx } from "clsx";
 import { useForm } from "react-hook-form";
@@ -19,17 +19,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import OnboardingSchema from "@/support/form-schemas/OnboardingSchema.ts";
 import DOMPurify from "dompurify";
 import { useAuthenticationData } from "@/hooks/useAuthenticationData";
-import { type Dispatch, type SetStateAction } from "react";
 import { queryClient } from "@/main.tsx";
 import { useConnectedBrandsData } from "@/hooks/useConnectedBrandsData.tsx";
-import { createInterpolateElement } from "@wordpress/element";
 
 type ConnectBrandStepProps = {
-    setModalOpen?: Dispatch<SetStateAction<boolean>>,
     resetSignInSteps?: () => void,
 }
 
-const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepProps) => {
+const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
     const { metricool } = useGlobalContext();
 
     const {
@@ -57,7 +54,6 @@ const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepPr
         logoutMutation: { mutate: logoutUser },
         finishOnboardingMutation: { mutate: onSubmit, error: submitError },
     } = useAuthenticationData({
-        ...(setModalOpen && { logoutCallback: () => setModalOpen(false) }),
         ...(!resetSignInSteps && { reloadOnLogout: true })
     });
 
@@ -70,14 +66,6 @@ const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepPr
             resetSignInSteps();
         }
     };
-
-    const missingBrandNotice = createInterpolateElement(
-        /* translators: Please include the opening and closing <a> tags in your translation */
-        __("Don’t see the brand you’re looking for? <a>Go to Metricool.com</a> and make sure you’re logged into the correct account.", "metricool"),
-        {
-            a: <a className={"underline"} onClick={onCancel} href={metricool.trusted_urls.base_url} target={"_blank"} rel={"noopener noreferrer"}/>,
-        }
-    );
 
     return (
         <FlexContainer direction={"column"} className={"justify-center gap-6! items-center"}>
@@ -95,7 +83,21 @@ const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepPr
                     variant={"info"}
                     className={"text-left"}
                 >
-                    <div>{missingBrandNotice}</div>
+                    <div
+                        dangerouslySetInnerHTML={{
+                            __html:
+                                DOMPurify.sanitize(
+                                    sprintf(
+                                        /*translators: the first two variables are opening and closing anchor tags, the third is a translated string of 'Cancel' */
+                                        __("Don’t see the brand you’re looking for? Switch accounts on %1$sMetricool.com%2$s and click '%3$s' to reconnect this website to your brand.", "metricool"),
+                                        `<a href=${metricool.links.base_url} target="_blank" class="underline font-semibold text-rsp-info-dark">`,
+                                        `</a>`,
+                                        __("Cancel", "metricool")
+                                    ),
+                                    { ADD_ATTR: ["target"] }
+                                )
+                        }}
+                    />
                 </Alert>
             </FlexContainer>
             {submitError && (
@@ -114,7 +116,7 @@ const ConnectBrandStep = ({ setModalOpen, resetSignInSteps }: ConnectBrandStepPr
                         isLoading={isLoading}
                         errorUpdateCount={errorUpdateCount}
                         refetch={refetch}
-                        supportTicketLink={metricool.trusted_urls.new_support_ticket}
+                        supportTicketLink={metricool.links.new_support_ticket}
                         emptyStateTitle={__("No connected brands", "metricool")}
                         emptyStateDescription={__("There appears to be no connected brands available.", "metricool")}
                     />

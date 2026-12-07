@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 return [
     'plugin' => [
         'name' => 'Metricool',
-        'version' => '2.2.1',
+        'version' => '2.3.0',
         'pro' => true,
         'path' => dirname(__DIR__),
         'base_path' => dirname(__DIR__) . DIRECTORY_SEPARATOR . plugin_basename(dirname(__DIR__)) . '.php',
@@ -48,11 +48,4 @@ return [
         'version' => 'v1',
         'namespace' => 'metricool',
     ],
-    'frontend' => [
-        'trusted_urls' => [
-            'legal_terms' => 'https://metricool.com/legal-terms/',
-            'new_support_ticket' => 'https://wordpress.org/support/plugin/metricool/#new-topic-0',
-            'base_url' => 'https://app.metricool.com/',
-        ],
-    ]
 ];
