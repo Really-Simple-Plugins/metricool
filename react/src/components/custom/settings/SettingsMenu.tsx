@@ -7,7 +7,7 @@ const SettingsMenu = () => {
     const { dynamicPluginUrl, pluginData } = useAppContext();
 
     return (
-        <Block className={"md:sticky md:top-12"}>
+        <Block id={"settings-menu"} className={"md:sticky md:top-12"}>
             <BlockHeader title={__("Settings", "metricool")}/>
             <FlexContainer direction={"column"} className={"gap-3!"}>
                 <Link route={"/settings/account"} className={"text-md text-black no-underline hover:underline [&.active]:text-primary [&.active]:focus:text-primary! [&.active]:font-semibold [&.active]:border-none max-w-fit"}>

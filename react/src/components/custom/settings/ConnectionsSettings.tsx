@@ -26,7 +26,7 @@ const ConnectionsSettings = () => {
     } = useConnectedAccountsData();
 
     return (
-        <div className={"flex flex-col min-w-full md:min-w-[50%]"}>
+        <div id={"connections-settings"} className={"flex flex-col min-w-full md:min-w-[50%]"}>
             <FlexContainer direction={"column"}>
                 <Block className={"justify-between min-h-58"}>
                     <BlockHeader
@@ -36,6 +36,7 @@ const ConnectionsSettings = () => {
                     <FlexContainer direction={"column"}>
                         {(!connectedAccountsData || isEmptyArray(connectedAccountsData)) ? (
                             <EmptyDataState
+                                id={"connections-settings-empty-data-state"}
                                 error={error}
                                 isLoading={isLoading}
                                 errorUpdateCount={errorUpdateCount}

@@ -18,10 +18,11 @@ const NotificationsSidebar = () => {
     } = useNotificationData();
 
     return (
-        <Block variant={"transparent"} className={"px-0"}>
+        <Block id={"notifications-sidebar"} variant={"transparent"} className={"px-0"}>
             <BlockHeader title={__("Notifications", "metricool")} separator={true}/>
             {(!noticeData || isEmptyArray(noticeData.visibleNotifications)) ? (
                 <EmptyDataState
+                    id={"notifications-sidebar-empty-data-state"}
                     error={error}
                     isLoading={isLoading}
                     errorUpdateCount={errorUpdateCount}
