@@ -8,7 +8,7 @@ const SettingsMenu = () => {
 
     return (
         <Block id={"settings-menu"} className={"md:sticky md:top-12"}>
-            <BlockHeader title={__("Settings", "metricool")}/>
+            <BlockHeader id={"settings-menu-header"} title={__("Settings", "metricool")}/>
             <FlexContainer direction={"column"} className={"gap-3!"}>
                 <Link route={"/settings/account"} className={"text-md text-black no-underline hover:underline [&.active]:text-primary [&.active]:focus:text-primary! [&.active]:font-semibold [&.active]:border-none max-w-fit"}>
                     {__("Account Settings", "metricool")}
@@ -17,6 +17,7 @@ const SettingsMenu = () => {
                     {__("Connections", "metricool")}
                 </Link>
                 <ListItem
+                    id={"affiliation-program"}
                     className={"text-md text-black cursor-pointer hover:underline max-w-fit"}
                     link={dynamicPluginUrl.withPath("affiliation/general")}
                     iconProps={{
@@ -27,6 +28,7 @@ const SettingsMenu = () => {
                     {__("Affiliation Program", "metricool")}
                 </ListItem>
                 <ListItem
+                    id={"user-management"}
                     className={cn("text-md cursor-pointer hover:underline max-w-fit", !pluginData.account?.is_premium ? "text-upsell font-semibold focus:text-upsell!" : "text-black")}
                     link={dynamicPluginUrl.withPath("user-management/users")}
                     {...(!pluginData.account?.is_premium ? {
@@ -45,6 +47,7 @@ const SettingsMenu = () => {
                     {__("User Management", "metricool")}
                 </ListItem>
                 <ListItem
+                    id={"my-tasks"}
                     className={cn("text-md cursor-pointer hover:underline max-w-fit", !pluginData.account?.is_premium ? "text-upsell font-semibold focus:text-upsell!" : "text-black")}
                     link={dynamicPluginUrl.withPath("my-tasks")}
                     {...(!pluginData.account?.is_premium ? {

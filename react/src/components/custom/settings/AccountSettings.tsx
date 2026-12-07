@@ -76,8 +76,8 @@ const AccountSettings = () => {
     return (
         <form id={"account-settings"} onSubmit={handleSubmit((values) => onSubmit(values))} className={"flex flex-col min-w-full md:min-w-[50%]"}>
             <FlexContainer direction={"column"}>
-                <Block id={"account-block"} className={"rounded-md"}>
-                    <BlockHeader title={__("Account settings", "metricool")}/>
+                <Block id={"account"} className={"rounded-md"}>
+                    <BlockHeader id={"account-header"} title={__("Account settings", "metricool")}/>
                     <SignOut onSignOut={() => logoutUser()} currentUserEmail={pluginData.account?.user.mail ?? ""}/>
                     <Link
                         variant={"primary-ghost"}
@@ -87,8 +87,8 @@ const AccountSettings = () => {
                         <Icon icon={"external-link"}/>
                     </Link>
                 </Block>
-                <Block id={"monthly-summary-block"} className={"rounded-t-md rounded-b-none"}>
-                    <BlockHeader title={__("Monthly summary", "metricool")}/>
+                <Block id={"monthly-summary"} className={"rounded-t-md rounded-b-none"}>
+                    <BlockHeader id={"monthly-summary-header"} title={__("Monthly summary", "metricool")}/>
                     {!settingsData ? (
                         <EmptyDataState
                             id={"account-settings-empty-data-state"}
@@ -103,6 +103,7 @@ const AccountSettings = () => {
                     ) : (
                         <FlexContainer direction={"column"}>
                             <FieldWrapper
+                                id={"send-to-alternative-email-field"}
                                 flexDirection={"row"}
                                 className={"justify-between"}
                                 label={__("Receive monthly summary", "metricool")}
@@ -130,6 +131,7 @@ const AccountSettings = () => {
                             {getValues().sendToAlternativeEmail && (
                                 <FlexContainer direction={"column"} className={"gap-1!"}>
                                     <FieldWrapper
+                                        id={"alternative-email-field"}
                                         label={__("Custom e-mail for the monthly summary", "metricool")}
                                         control={control}
                                         name={"alternativeEmail"}

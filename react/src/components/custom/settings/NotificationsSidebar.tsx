@@ -19,7 +19,7 @@ const NotificationsSidebar = () => {
 
     return (
         <Block id={"notifications-sidebar"} variant={"transparent"} className={"px-0"}>
-            <BlockHeader title={__("Notifications", "metricool")} separator={true}/>
+            <BlockHeader id={"notifications-sidebar-header"} title={__("Notifications", "metricool")} separator={true}/>
             {(!noticeData || isEmptyArray(noticeData.visibleNotifications)) ? (
                 <EmptyDataState
                     id={"notifications-sidebar-empty-data-state"}
@@ -36,7 +36,7 @@ const NotificationsSidebar = () => {
                 />
             ) : (noticeData.visibleNotifications && noticeData.visibleNotifications?.length > 0) && (
                 noticeData.visibleNotifications.map((notice) => (
-                    <Notification key={notice.id} title={notice.title} variant={notice.type}>
+                    <Notification key={notice.id} id={`notification-${notice.id}`} title={notice.title} variant={notice.type}>
                         <FlexContainer direction={"column"} className={"gap-2!"}>
                             <div>{notice.text}</div>
                             {notice.action && (

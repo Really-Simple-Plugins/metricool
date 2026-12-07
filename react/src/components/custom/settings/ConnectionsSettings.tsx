@@ -28,8 +28,9 @@ const ConnectionsSettings = () => {
     return (
         <div id={"connections-settings"} className={"flex flex-col min-w-full md:min-w-[50%]"}>
             <FlexContainer direction={"column"}>
-                <Block className={"justify-between min-h-58"}>
+                <Block id={"connections"} className={"justify-between min-h-58"}>
                     <BlockHeader
+                        id={"connections-header"}
                         title={__("Connections", "metricool")}
                         description={__("The accounts that are connected to Metricool", "metricool")}
                     />
