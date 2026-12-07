@@ -17,3 +17,40 @@ phpunit:unit:
   script:
     - vendor/bin/phpunit --testsuite unit
 # --- End of phpunit:unit
+
+phpunit:integration:
+  stage: test
+  extends:
+    - .setup_php
+    - .manual_mr_rules
+  services:
+    - name: mariadb:11
+      alias: mariadb
+  variables:
+    MARIADB_ROOT_PASSWORD: root
+    MARIADB_DATABASE: wordpress_test
+    DB_HOST: mariadb
+    WP_VERSION: latest
+    WP_CORE_DIR: /tmp/wordpress
+  script:
+    # Project and group CI/CD variables override job variables, so set the connection here
+    - export DB_NAME="$MARIADB_DATABASE" DB_USER=root DB_PASSWORD="$MARIADB_ROOT_PASSWORD"
+    - docker-php-ext-install -j"$(nproc)" mysqli > /dev/null
+    - |
+      if [ "$WP_VERSION" = latest ]; then
+        WP_VERSION=$(curl -sSf https://api.wordpress.org/core/version-check/1.7/ | php -r 'echo json_decode(stream_get_contents(STDIN))->offers[0]->version;')
+      fi
+      # wordpress.org publishes x.y.0 as x.y; wp-phpunit tags it as x.y.0
+      case "$WP_VERSION" in
+        *.*.0) WP_ARCHIVE="wordpress-${WP_VERSION%.0}" ;;
+        *) WP_ARCHIVE="wordpress-$WP_VERSION" ;;
+      esac
+      mkdir -p "$WP_CORE_DIR"
+      curl -sSfL "https://wordpress.org/$WP_ARCHIVE.tar.gz" | tar xz --strip-components=1 -C "$WP_CORE_DIR"
+    # The WordPress test library must match the WordPress version
+    - |
+      case "$WP_VERSION" in
+        *.*.*) composer require --dev --no-interaction --no-progress --quiet -W "wp-phpunit/wp-phpunit:$WP_VERSION" ;;
+        *) composer require --dev --no-interaction --no-progress --quiet -W "wp-phpunit/wp-phpunit:$WP_VERSION.0" ;;
+      esac
+    - vendor/bin/phpunit -c phpunit-integration.xml.dist
