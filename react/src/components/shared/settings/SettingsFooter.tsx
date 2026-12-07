@@ -61,7 +61,7 @@ const ScrollProgressBar = () => {
  *
  * @version 1.0.0
  */
-const SettingsFooter = ({ children }: React.ComponentProps<"div">) => {
+const SettingsFooter = ({ children, id = "settings-footer" }: React.ComponentProps<"div">) => {
     const [isFormFooterSticky, setIsFormFooterSticky] = useState<boolean>(false);
     const [isPageScrollable, setIsPageScrollable] = useState<boolean>(document.documentElement.scrollHeight > window.innerHeight);
 
@@ -78,16 +78,16 @@ const SettingsFooter = ({ children }: React.ComponentProps<"div">) => {
         const roundedCornersObserver = new IntersectionObserver(([entry]) => {
             setIsFormFooterSticky(entry.intersectionRatio < 1);
         }, { threshold: [1], rootMargin: "0px 0px -1px 0px" });
-        const form = document.getElementById("form-footer");
+        const form = document.getElementById(id);
         if (form) {
             roundedCornersObserver.observe(form);
         }
         return () => roundedCornersObserver.disconnect();
-    }, []);
+    }, [id]);
 
     return (
         <div
-            id={"form-footer"}
+            id={id}
             className={cn(
                 "sticky min-h-12.5 bottom-0 inset-s-0 z-10 shadow-lg bg-gray-50 w-full transition-all ease-in-out duration-200 rounded-none",
                 {
