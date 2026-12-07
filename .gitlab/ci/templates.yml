@@ -1,15 +1,19 @@
+##
 # Runs a job only in merge request pipelines, not in branch or tag pipelines.
+##
 .mr_rules:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - when: never
 # --- End of .mr_rules
 
+##
 # Installs Composer in /usr/local/bin.
 #
 # The installer must match its published SHA-384 signature, else the job
 # stops. A job copies these lines into its own script or before_script with
 # `!reference [.install_composer, script]`.
+##
 .install_composer:
   script:
     - curl -sSL https://composer.github.io/installer.sig -o installer.sig
@@ -19,11 +23,13 @@
     - rm -f composer-setup.php installer.sig
 # --- End of .install_composer
 
+##
 # PHP 8.2 image with the zip extension, Composer and the project dependencies.
 #
 # The vendor/ folder is cached for each branch.
 #
 # @uses .install_composer Installs Composer.
+##
 .setup_php:
   image: php:8.2-cli
   before_script:
@@ -44,6 +50,7 @@
       - vendor/
 # --- End of .setup_php
 
+##
 # Base for a static check that posts its findings as inline MR comments.
 #
 # The job sets REVIEWDOG_NAME (the label on the comments) and
@@ -54,6 +61,7 @@
 # @uses .setup_php PHP, Composer and the project dependencies.
 # @uses .mr_rules Merge request pipelines only.
 # @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Posts the comments.
+##
 .reviewdog:
   extends:
     - .setup_php
@@ -68,10 +76,12 @@
     REVIEWDOG_GITLAB_API_TOKEN: "$MR_REVIEW_GITLAB_API_TOKEN"
 # --- End of .reviewdog
 
+##
 # Posts the findings in $CHECKSTYLE_REPORT as inline MR comments.
 #
 # Installs reviewdog first. The job fails when reviewdog reports a finding of
 # level warning or error.
+##
 .post_reviewdog:
   script:
     - |

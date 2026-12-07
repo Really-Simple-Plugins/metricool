@@ -1,3 +1,4 @@
+##
 # Builds the plugin folder that ships to users, with a POT file.
 #
 # The folder has the React build, the scoped dependencies without dev
@@ -8,6 +9,7 @@
 # @uses .install_composer (.gitlab/ci/templates.yml) Installs Composer. The
 #       `!reference` in before_script copies its script lines.
 # @artifacts $PLUGIN_SLUG/ The plugin folder, kept 30 days.
+##
 create_release:
   stage: package
   image: node:22-bookworm
@@ -69,6 +71,7 @@ create_release:
     expire_in: 30 days
 # --- End of create_release
 
+##
 # Deploys the plugin folder to the translations server over SSH.
 #
 # The current plugin folder on the server moves to
@@ -80,6 +83,7 @@ create_release:
 # @variable TRANSLATIONS_SSH_HOST Server host name.
 # @variable TRANSLATIONS_SSH_USER SSH user.
 # @variable TRANSLATIONS_SSH_DIR WordPress root folder on the server.
+##
 upload_translations:
   stage: package
   image: alpine:3.20
