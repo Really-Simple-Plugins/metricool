@@ -66,6 +66,11 @@ interface TaskInterface
     public function isHidden(): bool;
 
     /**
+     * Reads if the task is dismissed
+     */
+    public function isDismissed(): bool;
+
+    /**
      * Sets the status of the task from another task.
      */
     public function setStatusFromTask(TaskInterface $task): self;
