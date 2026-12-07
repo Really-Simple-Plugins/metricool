@@ -1,3 +1,6 @@
+# Builds the plugin zip: the React build, the scoped Composer dependencies
+# without dev packages, only the files that ship, and the POT file.
+# Manual and optional, on merge requests and on the default branch.
 create_release:
   stage: package
   image: node:22-bookworm
@@ -57,7 +60,11 @@ create_release:
     paths:
       - $PLUGIN_SLUG/
     expire_in: 30 days
+# End of create_release
 
+# Uploads the create_release artifact to the translations server over SSH.
+# It keeps a backup of the current plugin and then activates the new version.
+# Manual and optional, on merge requests and on the default branch.
 upload_translations:
   stage: package
   image: alpine:3.20
@@ -105,3 +112,4 @@ upload_translations:
         mv '$STAGING_DIR' '$PLUGINS_DIR/$PLUGIN_SLUG'"
 
       echo "Done: ${PLUGIN_SLUG} deployed to ${PLUGINS_DIR}/${PLUGIN_SLUG} (backup: ${PLUGIN_SLUG}-${TIMESTAMP})"
+# End of upload_translations
