@@ -154,7 +154,7 @@ const AnalyticsTab = () => {
     });
 
     return (
-        <FlexContainer direction={"column"} className={"justify-between grow gap-0!"}>
+        <FlexContainer id={"analytics-tab"} direction={"column"} className={"justify-between grow gap-0!"}>
             <FlexContainer direction={"column"} className={"relative rounded-md bg-gray-50 gap-2! p-2"}>
                 <FlexContainer direction={"row"} className={"w-full min-h-14 justify-end gap-2!"}>
                     {analyticsData && (
@@ -170,6 +170,7 @@ const AnalyticsTab = () => {
                     {(!analyticsData || isEmptyArray(analyticsData.timelineData)) ? (
                         <FlexContainer direction={"column"} className={"grow justify-center items-center"}>
                             <EmptyDataState
+                                id={"analytics-tab-empty-data-state"}
                                 error={error}
                                 isLoading={isFetching}
                                 errorUpdateCount={errorUpdateCount}

@@ -26,9 +26,10 @@ const RealtimeTab = () => {
     };
 
     return (
-        <FlexContainer direction={"column"} className={"justify-between grow gap-0!"}>
+        <FlexContainer id={"realtime-tab"} direction={"column"} className={"justify-between grow gap-0!"}>
             {(!realTimeData || isEmptyArray(realTimeData.timelineData)) ? (
                 <EmptyDataState
+                    id={"realtime-tab-empty-data-state"}
                     error={error}
                     isLoading={isLoading}
                     errorUpdateCount={errorUpdateCount}

@@ -46,9 +46,10 @@ const TrafficTab = () => {
     } = useTrafficAnalyticsData();
 
     return (
-        <FlexContainer direction={"column"} className={"justify-between grow gap-2!"}>
+        <FlexContainer id={"traffic-tab"} direction={"column"} className={"justify-between grow gap-2!"}>
             {(!trafficData || isEmptyArray(trafficData.tableData)) ? (
                 <EmptyDataState
+                    id={"traffic-tab-empty-data-state"}
                     error={error}
                     isLoading={isLoading}
                     errorUpdateCount={errorUpdateCount}

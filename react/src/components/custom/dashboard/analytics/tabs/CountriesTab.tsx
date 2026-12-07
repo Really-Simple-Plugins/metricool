@@ -55,9 +55,10 @@ const CountriesTab = () => {
     };
 
     return (
-        <FlexContainer direction={"column"} className={"justify-between grow gap-2!"}>
+        <FlexContainer id={"countries-tab"} direction={"column"} className={"justify-between grow gap-2!"}>
             {(!countryData || isEmptyArray(countryData.tableData)) ? (
                 <EmptyDataState
+                    id={"countries-tab-empty-data-state"}
                     error={error}
                     isLoading={isLoading}
                     errorUpdateCount={errorUpdateCount}

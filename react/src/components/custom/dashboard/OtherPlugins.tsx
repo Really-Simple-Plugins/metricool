@@ -32,7 +32,7 @@ const OtherPlugins = () => {
     } = useOtherPluginsData();
 
     return (
-        <Block variant={"transparent"} className={"xl:min-h-58 xl:max-h-58"}>
+        <Block id={"other-plugins"} variant={"transparent"} className={"xl:min-h-58 xl:max-h-58"}>
             <BlockHeader
                 title={__("Other Plugins", "metricool")}
                 action={(
@@ -46,6 +46,7 @@ const OtherPlugins = () => {
             <FlexContainer direction={"column"} className={"w-full h-full justify-between"}>
                 {(!otherPluginsData || isEmptyObject(otherPluginsData)) ? (
                     <EmptyDataState
+                        id={"other-plugins-empty-data-state"}
                         error={error}
                         isLoading={isLoading}
                         errorUpdateCount={errorUpdateCount}
