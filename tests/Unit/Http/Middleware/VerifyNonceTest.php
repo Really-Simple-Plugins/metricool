@@ -26,7 +26,7 @@ class VerifyNonceTest extends AbstractTestCase
     {
         Functions\expect('wp_verify_nonce')->never();
 
-        $response = (new VerifyNonce())->handle($this->request('GET', null), $this->next());
+        $response = (new VerifyNonce())->handle($this->mockRequest('GET', null), $this->makeNextHandler());
 
         $this->assertSame(self::NEXT_HANDLER_RESULT, $response);
     }
@@ -36,7 +36,7 @@ class VerifyNonceTest extends AbstractTestCase
         $nonce = 'valid';
         Functions\expect('wp_verify_nonce')->once()->with($nonce, 'metricool_nonce')->andReturn(self::NONCE_VALID_IN_CURRENT_TICK);
 
-        $response = (new VerifyNonce())->handle($this->request('POST', $nonce), $this->next());
+        $response = (new VerifyNonce())->handle($this->mockRequest('POST', $nonce), $this->makeNextHandler());
 
         $this->assertSame(self::NEXT_HANDLER_RESULT, $response);
     }
@@ -53,7 +53,7 @@ class VerifyNonceTest extends AbstractTestCase
             $this->fail('The middleware must not call the next handler.');
         };
 
-        $response = (new VerifyNonce())->handle($this->request($method, $nonce), $next);
+        $response = (new VerifyNonce())->handle($this->mockRequest($method, $nonce), $next);
 
         $this->assertInstanceOf(\WP_REST_Response::class, $response);
         $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
@@ -74,7 +74,7 @@ class VerifyNonceTest extends AbstractTestCase
     /**
      * @param mixed $nonce
      */
-    private function request(string $method, $nonce): \WP_REST_Request
+    private function mockRequest(string $method, $nonce): \WP_REST_Request
     {
         $request = Mockery::mock(\WP_REST_Request::class);
         $request->shouldReceive('get_method')->andReturn($method);
@@ -83,7 +83,7 @@ class VerifyNonceTest extends AbstractTestCase
         return $request;
     }
 
-    private function next(): callable
+    private function makeNextHandler(): callable
     {
         return function (): string {
             return self::NEXT_HANDLER_RESULT;
