@@ -136,7 +136,7 @@ Need a hand? The [Metricool help center](https://help.metricool.com) has guides 
 
 == Changelog ==
 
-= 2.3.0 - 2026-12-01 =
+= 2.3.0 - 2026-12-07 =
 * Security: All REST API routes now explicitly check user permissions.
 * Security: Hardened the Metricool tracking script output on your site.
 * Fixed: The brand selection step loads correctly on sites that use React 19.
