@@ -29,8 +29,8 @@ export type TaskProps = {
 };
 
 const Task = ({
-    id = "task",
     task: {
+        id,
         status,
         text,
         action,
@@ -42,7 +42,6 @@ const Task = ({
     badgeClass,
     onDismiss
 }: {
-    id?: string,
     task: TaskProps,
     badgeClass?: string,
     onDismiss?: () => void

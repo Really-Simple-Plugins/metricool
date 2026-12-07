@@ -116,7 +116,6 @@ const Progress = () => {
                             .map((task) => (
                                 <Task
                                     key={task.id}
-                                    id={`task-${task.id}`}
                                     task={task}
                                     onDismiss={() => dismissTask({ taskId: task.id })}
                                     {...((task.premium && !(task.status === "completed" || task.status === "dismissed")) && { badgeClass: "bg-[image:var(--gradient-brand)] border-transparent [background-origin:border-box]" })}
