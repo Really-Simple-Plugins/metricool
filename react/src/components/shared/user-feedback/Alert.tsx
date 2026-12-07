@@ -24,6 +24,7 @@ type AlertProps = {
  * @version 1.0.0
  */
 const Alert = ({
+    id = "alert",
     action,
     children,
     variant,
@@ -34,6 +35,7 @@ const Alert = ({
 
     return (
         <PrimitiveAlert
+            id={id}
             className={cn(alertVariants({ variant, className }))}
             {...props}
         >
