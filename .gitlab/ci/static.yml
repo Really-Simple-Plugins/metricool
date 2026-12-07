@@ -183,6 +183,14 @@ phpmd:reviewdog:
       - $CHECKSTYLE_REPORT
 # --- End of phpmd:reviewdog
 
+##
+# Fails when the React app in react/ does not build (`tsc -b && vite build`).
+#
+# Without this job, a TypeScript or build error shows only in the manual
+# release job.
+#
+# @uses .mr_rules Merge request pipelines only.
+##
 react:build:
   stage: static
   extends: .mr_rules
@@ -191,3 +199,4 @@ react:build:
     - cd react
     - npm ci
     - npm run build
+# --- End of react:build
