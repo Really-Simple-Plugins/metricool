@@ -97,7 +97,7 @@ const DataTableColumnHeader = <TData, TValue>({
 
 
 interface DataTableProps<TData> {
-    id?: string,
+    id: string,
     columns: ColumnDef<TData, TData[keyof TData]>[],
     data: TData[],
     isLoading?: boolean,
@@ -121,7 +121,7 @@ interface DataTableProps<TData> {
  * @version 1.0.0
  */
 const DataTable = <TData, >({
-    id = "data-table",
+    id,
     data,
     columns,
     isLoading,

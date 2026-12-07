@@ -2,13 +2,13 @@ import { Button, FlexContainer } from "@/components/shared";
 import { __ } from "@wordpress/i18n";
 
 type FormFooterStateProps = {
-    id?: string,
+    id: string,
     formHasUnsavedChanges: boolean,
     formIsSubmitting: boolean,
     formHasErrors: boolean,
 };
 
-const FormFooterState = ({ formHasUnsavedChanges, formIsSubmitting, formHasErrors = false, id = "form-footer-state" }: FormFooterStateProps) => {
+const FormFooterState = ({ formHasUnsavedChanges, formIsSubmitting, formHasErrors = false, id }: FormFooterStateProps) => {
 
     // Form states for Design page
     const settingsStates = [

@@ -61,7 +61,7 @@ const ScrollProgressBar = () => {
  *
  * @version 1.0.0
  */
-const SettingsFooter = ({ children, id = "settings-footer" }: React.ComponentProps<"div">) => {
+const SettingsFooter = ({ children, id }: React.ComponentProps<"div"> & { id: string }) => {
     const [isFormFooterSticky, setIsFormFooterSticky] = useState<boolean>(false);
     const [isPageScrollable, setIsPageScrollable] = useState<boolean>(document.documentElement.scrollHeight > window.innerHeight);
 

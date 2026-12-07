@@ -7,6 +7,7 @@ import { notificationVariants } from "@/support/helpers/Variants";
 type NotificationVariantsProps = VariantProps<typeof notificationVariants>;
 
 type NotificationProps = {
+    id: string,
     title: string,
 }
 
@@ -26,7 +27,7 @@ type NotificationProps = {
  * @version 1.0.0
  */
 const Notification = ({
-    id = "notification",
+    id,
     className,
     title,
     variant,

@@ -6,7 +6,7 @@ import { Alert } from "@/components/shared/user-feedback/Alert";
 import { __ } from "@wordpress/i18n";
 
 type EmptyDataStateProps = Pick<UseQueryResult, "isLoading" | "error" | "errorUpdateCount" | "refetch"> & {
-    id?: string,
+    id: string,
     supportTicketLink: string,
 } & ({
     customEmptyState?: React.ReactNode | React.ReactNode[],
@@ -19,7 +19,7 @@ type EmptyDataStateProps = Pick<UseQueryResult, "isLoading" | "error" | "errorUp
 });
 
 const EmptyDataState = ({
-    id = "empty-data-state",
+    id,
     isLoading,
     error,
     errorUpdateCount,

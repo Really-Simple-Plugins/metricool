@@ -7,6 +7,7 @@ import {
 import { cn } from "cn";
 
 type AccordionProps = {
+    id: string,
     title: string,
 };
 
@@ -18,7 +19,7 @@ type AccordionProps = {
  *
  * @version 1.0.0
  */
-const SingleAccordion = ({ children, className, title, id = "single-accordion" }: React.ComponentProps<"div"> & AccordionProps) => {
+const SingleAccordion = ({ children, className, title, id }: React.ComponentProps<"div"> & AccordionProps) => {
     return (
         <PrimitiveAccordion id={id} type={"single"} collapsible defaultValue={"single-item"} className={"w-full"}>
             <PrimitiveAccordionItem value={"single-item"} className={cn("[&>h3]:my-0 flex flex-col gap-2", className)}>

@@ -9,11 +9,11 @@ const copyError = (error: Error) => {
 };
 
 type ErrorBoundaryProps = {
-    id?: string,
+    id: string,
     error: Error | unknown,
     supportTicketLink: string,
 };
-const ErrorBoundary = ({ error, supportTicketLink, id = "error-boundary" }: ErrorBoundaryProps) => {
+const ErrorBoundary = ({ error, supportTicketLink, id }: ErrorBoundaryProps) => {
     let baseError = error as Error;
 
     if (!(error instanceof Error)) {

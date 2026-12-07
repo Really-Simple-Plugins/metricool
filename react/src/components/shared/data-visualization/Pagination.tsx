@@ -3,7 +3,7 @@ import { Button } from "@/components/shared/forms/Button";
 import { Icon } from "@/components/shared/user-feedback/Icon";
 
 type PaginationProps = {
-    id?: string,
+    id: string,
     currentPage: number,
     totalPages?: number | null,
     onPrevious: () => void,
@@ -12,7 +12,7 @@ type PaginationProps = {
     isPreviousDisabled: boolean,
 };
 
-const Pagination = ({ currentPage, totalPages, onNext, onPrevious, isNextDisabled, isPreviousDisabled, id = "pagination" }: PaginationProps) => {
+const Pagination = ({ currentPage, totalPages, onNext, onPrevious, isNextDisabled, isPreviousDisabled, id }: PaginationProps) => {
     return (
         <div id={id} className={"flex items-center justify-end gap-2"}>
             <div className={"flex items-center justify-center text-sm font-semibold"}>

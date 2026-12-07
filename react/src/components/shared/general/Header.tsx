@@ -42,12 +42,13 @@ const HeaderTab = ({ route, href, children, className, badge }: HeaderTabProps) 
 };
 
 type HeaderProps = {
+    id: string,
     tabs?: React.ReactNode | React.ReactNode[],
     actions: React.ReactNode | React.ReactNode[],
     logo: React.ReactNode,
 } & VariantProps<typeof headerVariants>
 
-const Header = ({ tabs, actions, logo, variant, className, id = "header" }: React.ComponentProps<"div"> & HeaderProps) => {
+const Header = ({ tabs, actions, logo, variant, className, id }: React.ComponentProps<"div"> & HeaderProps) => {
     return (
         <div id={id} className={headerVariants({ variant })}>
             <FlexContainer direction={"row"} className={cn("max-w-8xl mx-auto justify-between items-stretch flex-wrap max-[700px]:gap-3! gap-8!", className)}>

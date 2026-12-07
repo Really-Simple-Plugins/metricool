@@ -13,6 +13,7 @@ type LinkOrOnClick = ({
 });
 
 type ListItemProps = {
+    id: string,
     action?: React.ReactNode,
     iconProps?: {
         icon: IconProps["icon"],
@@ -23,7 +24,7 @@ type ListItemProps = {
 } & LinkOrOnClick;
 
 const ListItem = ({
-    id = "list-item",
+    id,
     iconProps,
     link,
     action,

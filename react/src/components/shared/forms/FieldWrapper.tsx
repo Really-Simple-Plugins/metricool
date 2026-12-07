@@ -48,6 +48,7 @@ type FieldComponentProps = {
 
 
 type FieldWrapperProps<T extends FieldValues> = {
+    id: string,
     label: string | ReactNode,
     hideLabel?: boolean,
     flexDirection?: "row" | "column" | "row-reverse" | "column-reverse",
@@ -62,7 +63,7 @@ type FieldWrapperProps<T extends FieldValues> = {
  * @version 1.0.0
  */
 const FieldWrapper = <T extends FieldValues>({
-    id = "field-wrapper",
+    id,
     required,
     flexDirection,
     name,

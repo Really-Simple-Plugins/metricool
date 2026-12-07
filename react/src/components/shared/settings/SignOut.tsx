@@ -6,14 +6,14 @@ import { FieldLabel as PrimitiveFieldLabel } from "@/components/shared/primitive
 import { __ } from "@wordpress/i18n";
 
 type SignOutProps = {
-    id?: string,
+    id: string,
     onSignOut: () => void,
     currentUserEmail: string,
     isPending?: boolean,
 };
 
 const SignOut = ({
-    id = "sign-out",
+    id,
     onSignOut,
     currentUserEmail,
     isPending = false,

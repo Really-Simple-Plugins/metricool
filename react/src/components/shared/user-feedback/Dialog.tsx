@@ -40,6 +40,7 @@ const Overlay = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(fu
 });
 
 type DialogProps = {
+    id: string,
     renderRadixDialogOverlayForce?: boolean,
 } & VariantProps<typeof dialogVariants>
 
@@ -55,7 +56,7 @@ type DialogProps = {
  * @version 1.0.0
  */
 const Dialog = ({
-    id = "dialog",
+    id,
     open,
     onOpenChange,
     className,
