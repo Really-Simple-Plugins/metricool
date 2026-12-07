@@ -70,7 +70,7 @@ phpcs:reviewdog:
       vendor/bin/phpcs -q \
       --standard=phpcs.xml.dist \
       --report=full --report-file=phpcs-report.txt \
-      --report-checkstyle=phpcs-checkstyle.xml
+      --report-checkstyle="$CHECKSTYLE_REPORT"
 
       # Remember the PHPCS result
       PHPCS_EXIT=$?
@@ -85,11 +85,11 @@ phpcs:reviewdog:
       echo "PHPCS: issues found -> posting the findings with reviewdog."
 
       # Add line and column to the message in the checkstyle report
-      sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*column="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4\5\6 (line:\2:\4)"|g' phpcs-checkstyle.xml || true
+      sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*column="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4\5\6 (line:\2:\4)"|g' "$CHECKSTYLE_REPORT" || true
     - !reference [.post_reviewdog, script]
   artifacts:
     paths:
-      - phpcs-checkstyle.xml
+      - $CHECKSTYLE_REPORT
       - phpcs-report.txt
 # --- End of phpcs:reviewdog
 
@@ -117,7 +117,7 @@ phpstan:reviewdog:
       vendor/bin/phpstan analyse --configuration=phpstan.neon.dist \
       --memory-limit=2048M \
       --error-format=checkstyle \
-      --no-progress > phpstan-checkstyle.xml
+      --no-progress > "$CHECKSTYLE_REPORT"
       
       # Remember the PHPStan result
       PHPSTAN_EXIT=$?
@@ -132,11 +132,11 @@ phpstan:reviewdog:
       echo "PHPStan: issues found -> posting the findings with reviewdog."
 
       # Add line to the message in the checkstyle report (no column, that is always "1" for phpstan)
-      sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4 (line:\2)"|g' phpstan-checkstyle.xml || true
+      sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4 (line:\2)"|g' "$CHECKSTYLE_REPORT" || true
     - !reference [.post_reviewdog, script]
   artifacts:
     paths:
-      - phpstan-checkstyle.xml
+      - $CHECKSTYLE_REPORT
 # --- End of phpstan:reviewdog
 
 ##
@@ -161,7 +161,7 @@ phpmd:reviewdog:
 
       # Create checkstyle report with PHPMD for reviewdog
       vendor/bin/phpmd app,bootstrap,metricool.php checkstyle phpmd.xml.dist \
-      --report-file phpmd-checkstyle.xml
+      --report-file "$CHECKSTYLE_REPORT"
 
       # Remember the PHPMD result
       PHPMD_EXIT=$?
@@ -176,9 +176,9 @@ phpmd:reviewdog:
       echo "PHPMD: issues found -> posting the findings with reviewdog."
 
       # Add line to the message in the checkstyle report (no column for PHPMD)
-      sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4 (line:\2)"|g' phpmd-checkstyle.xml || true
+      sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4 (line:\2)"|g' "$CHECKSTYLE_REPORT" || true
     - !reference [.post_reviewdog, script]
   artifacts:
     paths:
-      - phpmd-checkstyle.xml
+      - $CHECKSTYLE_REPORT
 # --- End of phpmd:reviewdog
