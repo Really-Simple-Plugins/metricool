@@ -42,7 +42,7 @@ composer:scope:
         > /dev/null || true
 
       exit 1
-# End of composer:scope
+# --- End of composer:scope
 
 # Checks the coding standard in phpcs.xml.dist with PHPCS.
 #
@@ -87,7 +87,7 @@ phpcs:reviewdog:
     paths:
       - phpcs-checkstyle.xml
       - phpcs-report.txt
-# End of phpcs:reviewdog
+# --- End of phpcs:reviewdog
 
 # Runs the static analysis in phpstan.neon.dist with PHPStan.
 #
@@ -131,7 +131,7 @@ phpstan:reviewdog:
   artifacts:
     paths:
       - phpstan-checkstyle.xml
-# End of phpstan:reviewdog
+# --- End of phpstan:reviewdog
 
 # Checks app/, bootstrap/ and metricool.php with PHPMD (phpmd.xml.dist).
 #
@@ -173,4 +173,4 @@ phpmd:reviewdog:
   artifacts:
     paths:
       - phpmd-checkstyle.xml
-# End of phpmd:reviewdog
+# --- End of phpmd:reviewdog

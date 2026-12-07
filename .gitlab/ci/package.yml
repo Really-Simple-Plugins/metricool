@@ -67,7 +67,7 @@ create_release:
     paths:
       - $PLUGIN_SLUG/
     expire_in: 30 days
-# End of create_release
+# --- End of create_release
 
 # Deploys the plugin folder to the translations server over SSH.
 #
@@ -127,4 +127,4 @@ upload_translations:
         mv '$STAGING_DIR' '$PLUGINS_DIR/$PLUGIN_SLUG'"
 
       echo "Done: ${PLUGIN_SLUG} deployed to ${PLUGINS_DIR}/${PLUGIN_SLUG} (backup: ${PLUGIN_SLUG}-${TIMESTAMP})"
-# End of upload_translations
+# --- End of upload_translations
