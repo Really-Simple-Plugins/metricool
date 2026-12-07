@@ -46,9 +46,9 @@ const EmptyDataState = ({
 
     if (customEmptyState) {
         return (
-            <>
+            <div id={id}>
                 {customEmptyState}
-            </>
+            </div>
         );
     }
 
