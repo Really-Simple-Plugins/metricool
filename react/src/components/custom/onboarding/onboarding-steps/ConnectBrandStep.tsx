@@ -80,6 +80,7 @@ const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
                     {__("Choose the brand that you want to connect to this website", "metricool")}
                 </div>
                 <Alert
+                    id={"connect-brand-info-alert"}
                     variant={"info"}
                     className={"text-left"}
                 >
@@ -101,7 +102,7 @@ const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
                 </Alert>
             </FlexContainer>
             {submitError && (
-                <Alert variant={"error"}>
+                <Alert id={"connect-brand-error-alert"} variant={"error"}>
                     <div
                         dangerouslySetInnerHTML={{
                             __html: DOMPurify.sanitize(submitError.message, { ADD_ATTR: ["target"] })
@@ -123,6 +124,7 @@ const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
                     />
                 ) : (
                     <FieldWrapper
+                        id={"brand-field"}
                         label={__("Choose your brand", "metricool")}
                         control={control}
                         name={"id"}

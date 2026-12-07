@@ -27,12 +27,12 @@ const SignInStep = () => {
                 </FlexContainer>
 
                 {pluginData.onboarding.mode.lost_connection &&
-                    (<Alert variant={"warning"}>
+                    (<Alert id={"lost-connection-alert"} variant={"warning"}>
                         {__("We've lost connection to your Metricool account, please sign in again.", "metricool")}
                     </Alert>)
                 }
 
-                {error && (<Alert variant={"error"}>{error.message}</Alert>)}
+                {error && (<Alert id={"sign-in-error-alert"} variant={"error"}>{error.message}</Alert>)}
                 <Button
                     variant={"black"}
                     onClick={() => getRedirectUrl()}
