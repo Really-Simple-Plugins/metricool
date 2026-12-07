@@ -5,8 +5,9 @@ import { useAppContext } from "@/context/AppContext.tsx";
 const AuthorizedLayout = ({ children }: React.ComponentProps<"div">) => {
     const { pluginData, dynamicPluginUrl } = useAppContext();
     return (
-        <FlexContainer direction={"column"} className={"h-full w-full min-[125rem]:items-center"}>
+        <FlexContainer id={"authorized-layout"} direction={"column"} className={"h-full w-full min-[125rem]:items-center"}>
             <Header
+               
                 className={"px-4"}
                 tabs={[
                     (<HeaderTab route={"/"}>

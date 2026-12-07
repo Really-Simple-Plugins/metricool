@@ -16,7 +16,7 @@ export const DashboardLayout = () => {
     const { pluginData, dispatch } = useAppContext();
     return (
         <>
-            <FlexContainer direction={"column"} className={"px-4 w-full max-w-8xl"}>
+            <FlexContainer id={"dashboard-layout"} direction={"column"} className={"px-4 w-full max-w-8xl"}>
                 <FlexContainer direction={"column"} className={"w-full h-full justify-around xl:flex-row"}>
                     <Progress/>
                     <WebsiteAnalytics/>
@@ -33,7 +33,7 @@ export const DashboardLayout = () => {
                 onOpenChange={() => dispatch({ dispatchType: "setDashboardModalClosed" })}
                 className={"flex flex-col justify-center items-center"}
             >
-                <FlexContainer direction={"column"} className={"justify-center items-center !gap-6"}>
+                <FlexContainer id={"onboarding-completed-content"} direction={"column"} className={"justify-center items-center !gap-6"}>
                     <img src={`${pluginData.assets_url}img/onboarding-completed.svg`} alt={__("Checkmark icon", "metricool")}/>
                     <FlexContainer direction={"column"} className={"!gap-2"}>
                         <DialogHeader className={"justify-center items-center"}>

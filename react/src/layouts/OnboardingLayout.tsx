@@ -105,10 +105,11 @@ export const OnboardingLayout = () => {
     }, []);
 
     return (
-        <FlexContainer direction={"column"} className={"w-full h-full px-20 py-12 gap-0! max-w-8xl mx-auto"}>
+        <FlexContainer id={"onboarding-layout"} direction={"column"} className={"w-full h-full px-20 py-12 gap-0! max-w-8xl mx-auto"}>
             {/* HeadContent adds the scripts defined in head in __root.tsx to the document's <head>. Only for recaptcha script, so only implemented here. */}
             <HeadContent/>
             <Header
+               
                 variant={"transparent"}
                 logo={(
                     <FlexContainer direction={"row"} className={"text-base font-bold font-nunito items-center"}>
