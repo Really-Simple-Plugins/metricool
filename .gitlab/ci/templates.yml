@@ -55,14 +55,14 @@
 #
 # The job sets REVIEWDOG_NAME (the label on the comments) and
 # CHECKSTYLE_REPORT (the report file). Its script ends with
-# `!reference [.post_reviewdog, script]`. The artifacts are kept also when the
+# `!reference [.reviewdog_submit, script]`. The artifacts are kept also when the
 # job fails.
 #
 # @uses .setup_php PHP, Composer and the project dependencies.
 # @uses .mr_rules Merge request pipelines only.
 # @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Posts the comments.
 ##
-.reviewdog:
+.reviewdog_setup:
   extends:
     - .setup_php
     - .mr_rules
@@ -74,7 +74,7 @@
     GIT_DEPTH: 100
     REVIEWDOG_GITLAB_API_SERVER: "$CI_SERVER_URL/api/v4"
     REVIEWDOG_GITLAB_API_TOKEN: "$MR_REVIEW_GITLAB_API_TOKEN"
-# --- End of .reviewdog
+# --- End of .reviewdog_setup
 
 ##
 # Posts the findings in $CHECKSTYLE_REPORT as inline MR comments.
@@ -82,7 +82,7 @@
 # Installs reviewdog first. The job fails when reviewdog reports a finding of
 # level warning or error.
 ##
-.post_reviewdog:
+.reviewdog_submit:
   script:
     - |
       # Install reviewdog
@@ -96,4 +96,4 @@
         -level=warning \
         -fail-level=any \
         < "$CHECKSTYLE_REPORT" >/dev/null
-# --- End of .post_reviewdog
+# --- End of .reviewdog_submit

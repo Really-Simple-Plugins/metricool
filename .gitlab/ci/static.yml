@@ -49,13 +49,13 @@ composer:scope:
 ##
 # Checks the coding standard in phpcs.xml.dist with PHPCS.
 #
-# @uses .reviewdog Base setup for the MR comments.
-# @uses .post_reviewdog Posts the findings and fails the job.
+# @uses .reviewdog_setup Base setup for the MR comments.
+# @uses .reviewdog_submit Posts the findings and fails the job.
 # @artifacts phpcs-checkstyle.xml for reviewdog, phpcs-report.txt to read.
 ##
 phpcs:reviewdog:
   stage: static
-  extends: .reviewdog
+  extends: .reviewdog_setup
   variables:
     REVIEWDOG_NAME: "PHPCS"
     CHECKSTYLE_REPORT: "phpcs-checkstyle.xml"
@@ -86,7 +86,7 @@ phpcs:reviewdog:
 
       # Add line and column to the message in the checkstyle report
       sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*column="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4\5\6 (line:\2:\4)"|g' "$CHECKSTYLE_REPORT" || true
-    - !reference [.post_reviewdog, script]
+    - !reference [.reviewdog_submit, script]
   artifacts:
     paths:
       - $CHECKSTYLE_REPORT
@@ -96,13 +96,13 @@ phpcs:reviewdog:
 ##
 # Runs the static analysis in phpstan.neon.dist with PHPStan.
 #
-# @uses .reviewdog Base setup for the MR comments.
-# @uses .post_reviewdog Posts the findings and fails the job.
+# @uses .reviewdog_setup Base setup for the MR comments.
+# @uses .reviewdog_submit Posts the findings and fails the job.
 # @artifacts phpstan-checkstyle.xml for reviewdog.
 ##
 phpstan:reviewdog:
   stage: static
-  extends: .reviewdog
+  extends: .reviewdog_setup
   variables:
     REVIEWDOG_NAME: "PHPStan"
     CHECKSTYLE_REPORT: "phpstan-checkstyle.xml"
@@ -133,7 +133,7 @@ phpstan:reviewdog:
 
       # Add line to the message in the checkstyle report (no column, that is always "1" for phpstan)
       sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4 (line:\2)"|g' "$CHECKSTYLE_REPORT" || true
-    - !reference [.post_reviewdog, script]
+    - !reference [.reviewdog_submit, script]
   artifacts:
     paths:
       - $CHECKSTYLE_REPORT
@@ -142,13 +142,13 @@ phpstan:reviewdog:
 ##
 # Checks app/, bootstrap/ and metricool.php with PHPMD (phpmd.xml.dist).
 #
-# @uses .reviewdog Base setup for the MR comments.
-# @uses .post_reviewdog Posts the findings and fails the job.
+# @uses .reviewdog_setup Base setup for the MR comments.
+# @uses .reviewdog_submit Posts the findings and fails the job.
 # @artifacts phpmd-checkstyle.xml for reviewdog.
 ##
 phpmd:reviewdog:
   stage: static
-  extends: .reviewdog
+  extends: .reviewdog_setup
   variables:
     REVIEWDOG_NAME: "PHPMD"
     CHECKSTYLE_REPORT: "phpmd-checkstyle.xml"
@@ -177,7 +177,7 @@ phpmd:reviewdog:
 
       # Add line to the message in the checkstyle report (no column for PHPMD)
       sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4 (line:\2)"|g' "$CHECKSTYLE_REPORT" || true
-    - !reference [.post_reviewdog, script]
+    - !reference [.reviewdog_submit, script]
   artifacts:
     paths:
       - $CHECKSTYLE_REPORT
