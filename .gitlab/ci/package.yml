@@ -1,6 +1,13 @@
-# Builds the plugin zip: the React build, the scoped Composer dependencies
-# without dev packages, only the files that ship, and the POT file.
-# Manual and optional, on merge requests and on the default branch.
+# Builds the plugin folder that ships to users, with a POT file.
+#
+# The folder has the React build, the scoped dependencies without dev
+# packages and only the files that ship. The job fails when react/src has a
+# {{TEXT_DOMAIN}} placeholder. It is manual and optional. With `needs: []` it
+# does not wait for the earlier stages.
+#
+# @uses .install_composer (.gitlab/ci/templates.yml) Installs Composer. The
+#       `!reference` in before_script copies its script lines.
+# @artifacts $PLUGIN_SLUG/ The plugin folder, kept 30 days.
 create_release:
   stage: package
   image: node:22-bookworm
@@ -17,8 +24,7 @@ create_release:
     - apt-get update -qq
     - apt-get install -yqq --no-install-recommends unzip zip rsync php-cli php-zip php-xml php-mbstring php-curl > /dev/null
 
-    # Install Composer. !reference copies the script lines of the hidden job
-    # .install_composer (.gitlab/ci/templates.yml, included in .gitlab-ci.yml) here.
+    # Install Composer
     - !reference [.install_composer, script]
 
     # Install WP-CLI
@@ -63,9 +69,17 @@ create_release:
     expire_in: 30 days
 # End of create_release
 
-# Uploads the create_release artifact to the translations server over SSH.
-# It keeps a backup of the current plugin and then activates the new version.
-# Manual and optional, on merge requests and on the default branch.
+# Deploys the plugin folder to the translations server over SSH.
+#
+# The current plugin folder on the server moves to
+# wp-content/plugins-backup/$PLUGIN_SLUG/ first. The job fails when one of the
+# CI/CD variables below is not set. It is manual and optional.
+#
+# @needs create_release Gives the plugin folder as an artifact.
+# @variable SSH_PRIVATE_KEY Base64-encoded private SSH key.
+# @variable TRANSLATIONS_SSH_HOST Server host name.
+# @variable TRANSLATIONS_SSH_USER SSH user.
+# @variable TRANSLATIONS_SSH_DIR WordPress root folder on the server.
 upload_translations:
   stage: package
   image: alpine:3.20
