@@ -23,6 +23,7 @@ type ListItemProps = {
 } & LinkOrOnClick;
 
 const ListItem = ({
+    id = "list-item",
     iconProps,
     link,
     action,
@@ -32,7 +33,7 @@ const ListItem = ({
     disabled,
 }: React.ComponentProps<"div"> & ListItemProps) => {
     return (
-        <FlexContainer direction={"row"} className={cn(className, "items-center justify-between group text-md")}>
+        <FlexContainer id={id} direction={"row"} className={cn(className, "items-center justify-between group text-md")}>
             <FlexContainer direction={iconProps?.iconPosition === "right" ? "row-reverse" : "row"} className={cn("items-center gap-2!")}>
                 {iconProps && (
                     <Icon
