@@ -250,6 +250,7 @@ const DataTable = <TData, >({
             </div>
             {!tableSettings?.hidePagination && (
                 <Pagination
+                    id={`${id}-pagination`}
                     currentPage={table.getPageCount() === 0 ? 0 : table.getState().pagination.pageIndex + 1}
                     totalPages={table.getPageCount()}
                     onNext={() => table.nextPage()}

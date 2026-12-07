@@ -19,6 +19,7 @@ const FetchingErrorAlert = ({ errorUpdateCount, refetch, supportTicketLink, id =
     return (
         <FlexContainer id={id} direction={"column"} className={"justify-center items-center w-full grow"}>
             <Alert
+                id={`${id}-alert`}
                 variant={"error"}
                 action={(
                     <>

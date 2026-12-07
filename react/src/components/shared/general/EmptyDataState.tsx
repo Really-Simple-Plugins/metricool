@@ -54,7 +54,7 @@ const EmptyDataState = ({
 
     return (
         <FlexContainer id={id} direction={"row"} className={"justify-center items-end w-full grow"}>
-            <Alert variant={"warning"} title={emptyStateTitle ?? __("No data found", "metricool")}>
+            <Alert id={`${id}-alert`} variant={"warning"} title={emptyStateTitle ?? __("No data found", "metricool")}>
                 {emptyStateDescription ?? __("There appears to be no data available", "metricool")}
             </Alert>
         </FlexContainer>

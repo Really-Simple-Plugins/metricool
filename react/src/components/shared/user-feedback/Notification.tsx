@@ -40,7 +40,7 @@ const Notification = ({
             className={cn(notificationVariants({ variant, className }))}
             {...props}
         >
-            <SingleAccordion title={title}>
+            <SingleAccordion id={`${id}-accordion`} title={title}>
                 {children}
             </SingleAccordion>
         </PrimitiveAlert>
