@@ -1,3 +1,12 @@
+# Fails when composer.json requires a package (a name with "/") at runtime.
+#
+# Runtime packages must be in composer-scoped.json, so that wpify/scoper
+# prefixes them into vendor/_scoped/. Unscoped packages ship to users and can
+# conflict with other plugins. Platform requirements (php, ext-*, lib-*,
+# composer-*) are allowed. On a failure the job posts an MR comment.
+#
+# @uses .mr_rules Merge request pipelines only.
+# @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Posts the MR comment.
 composer:scope:
   stage: static
   extends: .mr_rules
@@ -33,7 +42,13 @@ composer:scope:
         > /dev/null || true
 
       exit 1
+# End of composer:scope
 
+# Checks the coding standard in phpcs.xml.dist with PHPCS.
+#
+# @uses .reviewdog Base setup for the MR comments.
+# @uses .post_reviewdog Posts the findings and fails the job.
+# @artifacts phpcs-checkstyle.xml for reviewdog, phpcs-report.txt to read.
 phpcs:reviewdog:
   stage: static
   extends: .reviewdog
@@ -72,7 +87,13 @@ phpcs:reviewdog:
     paths:
       - phpcs-checkstyle.xml
       - phpcs-report.txt
+# End of phpcs:reviewdog
 
+# Runs the static analysis in phpstan.neon.dist with PHPStan.
+#
+# @uses .reviewdog Base setup for the MR comments.
+# @uses .post_reviewdog Posts the findings and fails the job.
+# @artifacts phpstan-checkstyle.xml for reviewdog.
 phpstan:reviewdog:
   stage: static
   extends: .reviewdog
@@ -110,7 +131,13 @@ phpstan:reviewdog:
   artifacts:
     paths:
       - phpstan-checkstyle.xml
+# End of phpstan:reviewdog
 
+# Checks app/, bootstrap/ and metricool.php with PHPMD (phpmd.xml.dist).
+#
+# @uses .reviewdog Base setup for the MR comments.
+# @uses .post_reviewdog Posts the findings and fails the job.
+# @artifacts phpmd-checkstyle.xml for reviewdog.
 phpmd:reviewdog:
   stage: static
   extends: .reviewdog
@@ -146,3 +173,4 @@ phpmd:reviewdog:
   artifacts:
     paths:
       - phpmd-checkstyle.xml
+# End of phpmd:reviewdog
