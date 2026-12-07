@@ -28,7 +28,7 @@ class RestPermissionsTest extends \WP_UnitTestCase
         App::getInstance()->get(CapabilityService::class)->addSiteCapability(self::CAPABILITY);
     }
 
-    public function testOnlyAdministratorGetsTheManageCapability(): void
+    public function testAdministratorGetsTheManageCapabilityAndEditorDoesNot(): void
     {
         $this->assertTrue(get_role('administrator')->has_cap(self::CAPABILITY));
         $this->assertFalse(get_role('editor')->has_cap(self::CAPABILITY));
