@@ -13,13 +13,14 @@ class StatsTimelineBuilderTest extends AbstractTestCase
 {
     private const FIRST_DAY_MS = 1767225600000; // 2026-01-01 00:00 UTC
     private const SECOND_DAY_MS = 1767312000000; // 2026-01-02 00:00 UTC
+    private const DATE_FORMAT = 'YYYY-MM-DD';
 
     public function testBuildCombinesMetricsPerTimestamp(): void
     {
         Functions\when('wp_timezone')->justReturn(new \DateTimeZone('UTC'));
 
         $timeline = (new StatsTimelineBuilder())
-            ->setDateFormat('YYYY-MM-DD')
+            ->setDateFormat(self::DATE_FORMAT)
             ->setMetrics([
                 'visits' => [
                     'name' => 'visits',
@@ -62,7 +63,7 @@ class StatsTimelineBuilderTest extends AbstractTestCase
         Functions\when('wp_timezone')->justReturn(new \DateTimeZone('America/New_York'));
 
         $timeline = (new StatsTimelineBuilder())
-            ->setDateFormat('YYYY-MM-DD')
+            ->setDateFormat(self::DATE_FORMAT)
             ->setMetrics([
                 'visits' => [
                     'name' => 'visits',
