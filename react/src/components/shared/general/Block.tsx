@@ -65,6 +65,7 @@ type BlockHeaderProps = {
  * @version 1.0.0
  */
 const BlockHeader = ({
+    id = "block-header",
     className,
     title,
     description,
@@ -73,6 +74,7 @@ const BlockHeader = ({
 }: React.ComponentProps<"div"> & BlockHeaderProps) => {
     return (
         <PrimitiveCardHeader
+            id={id}
             className={cn(
                 className,
                 "p-0 pb-0.5 gap-1! w-full",
@@ -103,6 +105,7 @@ const BlockHeader = ({
  * @version 1.0.0
  */
 const Block = ({
+    id = "block",
     className,
     variant,
     children,
@@ -110,6 +113,7 @@ const Block = ({
 }: React.ComponentProps<"div"> & VariantProps<typeof blockVariants>) => {
     return (
         <PrimitiveCard
+            id={id}
             className={cn(blockVariants({ variant, className }))}
             {...props}
         >
