@@ -1,0 +1,62 @@
+# Runs the job on merge request pipelines only
+.mr_rules:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - when: never
+
+# Composer (verified install)
+.install_composer:
+  script:
+    - curl -sSL https://composer.github.io/installer.sig -o installer.sig
+    - php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+    - php -r "if (hash_file('SHA384', 'composer-setup.php') !== trim(file_get_contents('installer.sig'))) { echo 'Invalid composer installer'.PHP_EOL; unlink('composer-setup.php'); exit(1); }"
+    - php composer-setup.php --install-dir=/usr/local/bin --filename=composer
+    - rm -f composer-setup.php installer.sig
+
+# Setup PHP + Composer template
+.setup_php:
+  image: php:8.2-cli
+  before_script:
+    # OS deps for Composer (needed for dist/source installs)
+    - apt-get update -qq
+    - apt-get install -yqq --no-install-recommends git unzip libzip-dev > /dev/null
+    - docker-php-ext-configure zip >/dev/null
+    - docker-php-ext-install -j"$(nproc)" zip >/dev/null
+
+    # Composer (verified install)
+    - !reference [.install_composer, script]
+
+    # Install PHP deps (fast & deterministic with lock file from repo)
+    - composer install --no-interaction --no-progress --prefer-dist --quiet
+  cache:
+    key: "$CI_COMMIT_REF_SLUG-composer"
+    paths:
+      - vendor/
+
+# Posts the findings in $CHECKSTYLE_REPORT as inline MR comments.
+# The job sets REVIEWDOG_NAME and CHECKSTYLE_REPORT.
+.reviewdog:
+  extends:
+    - .setup_php
+    - .mr_rules
+  artifacts:
+    when: always
+    expire_in: 1 week
+  variables:
+    REVIEWDOG_GITLAB_API_SERVER: "$CI_SERVER_URL/api/v4"
+    REVIEWDOG_GITLAB_API_TOKEN: "$MR_REVIEW_GITLAB_API_TOKEN"
+
+.post_reviewdog:
+  script:
+    - |
+      # Install reviewdog
+      curl -sSfL https://raw.githubusercontent.com/reviewdog/reviewdog/master/install.sh | sh -s -- -b /usr/local/bin >/dev/null
+
+      # Post inline MR comments; FAIL if any finding (warnings or errors) exists
+      reviewdog -f=checkstyle \
+        -name="$REVIEWDOG_NAME" \
+        -reporter=gitlab-mr-discussion \
+        -filter-mode=diff_context \
+        -level=warning \
+        -fail-level=any \
+        < "$CHECKSTYLE_REPORT" >/dev/null
