@@ -29,12 +29,11 @@ phpunit:integration:
   variables:
     MARIADB_ROOT_PASSWORD: root
     MARIADB_DATABASE: wordpress_test
-    DB_HOST: mariadb
     WP_VERSION: latest
     WP_CORE_DIR: /tmp/wordpress
   script:
     # Project and group CI/CD variables override job variables, so set the connection here
-    - export DB_NAME="$MARIADB_DATABASE" DB_USER=root DB_PASSWORD="$MARIADB_ROOT_PASSWORD"
+    - export DB_HOST=mariadb DB_NAME="$MARIADB_DATABASE" DB_USER=root DB_PASSWORD="$MARIADB_ROOT_PASSWORD"
     - docker-php-ext-install -j"$(nproc)" mysqli > /dev/null
     - |
       if [ "$WP_VERSION" = latest ]; then
