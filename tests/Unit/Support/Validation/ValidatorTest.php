@@ -11,7 +11,7 @@ use Metricool\Tests\Unit\AbstractTestCase;
 
 class ValidatorTest extends AbstractTestCase
 {
-    public function testValidatedReturnsOnlyFieldsWithRules(): void
+    public function testValidateReturnsOnlyFieldsWithRules(): void
     {
         $validated = Validator::validate(
             ['name' => 'Wim', 'unknown' => 'dropped'],
