@@ -8,6 +8,49 @@ variables:
   PLUGIN_SLUG: "metricool"
   # PLUGIN_SLUG: $CI_PROJECT_NAME
 
+# Runs the job on merge request pipelines only
+.mr_rules:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - when: never
+
+# Composer (verified install)
+.install_composer:
+  script:
+    - curl -sSL https://composer.github.io/installer.sig -o installer.sig
+    - php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+    - php -r "if (hash_file('SHA384', 'composer-setup.php') !== trim(file_get_contents('installer.sig'))) { echo 'Invalid composer installer'.PHP_EOL; unlink('composer-setup.php'); exit(1); }"
+    - php composer-setup.php --install-dir=/usr/local/bin --filename=composer
+    - rm -f composer-setup.php installer.sig
+
+# Posts the findings in $CHECKSTYLE_REPORT as inline MR comments.
+# The job sets REVIEWDOG_NAME and CHECKSTYLE_REPORT.
+.reviewdog:
+  extends:
+    - .setup_php
+    - .mr_rules
+  artifacts:
+    when: always
+    expire_in: 1 week
+  variables:
+    REVIEWDOG_GITLAB_API_SERVER: "$CI_SERVER_URL/api/v4"
+    REVIEWDOG_GITLAB_API_TOKEN: "$MR_REVIEW_GITLAB_API_TOKEN"
+
+.post_reviewdog:
+  script:
+    - |
+      # Install reviewdog
+      curl -sSfL https://raw.githubusercontent.com/reviewdog/reviewdog/master/install.sh | sh -s -- -b /usr/local/bin >/dev/null
+
+      # Post inline MR comments; FAIL if any finding (warnings or errors) exists
+      reviewdog -f=checkstyle \
+        -name="$REVIEWDOG_NAME" \
+        -reporter=gitlab-mr-discussion \
+        -filter-mode=diff_context \
+        -level=warning \
+        -fail-level=any \
+        < "$CHECKSTYLE_REPORT" >/dev/null
+
 # Setup PHP + Composer template
 .setup_php:
   image: php:8.2-cli
@@ -19,11 +62,7 @@ variables:
     - docker-php-ext-install -j"$(nproc)" zip >/dev/null
 
     # Composer (verified install)
-    - curl -sSL https://composer.github.io/installer.sig -o installer.sig
-    - php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
-    - php -r "if (hash_file('SHA384', 'composer-setup.php') !== trim(file_get_contents('installer.sig'))) { echo 'Invalid composer installer'.PHP_EOL; unlink('composer-setup.php'); exit(1); }"
-    - php composer-setup.php --install-dir=/usr/local/bin --filename=composer
-    - rm -f composer-setup.php installer.sig
+    - !reference [.install_composer, script]
 
     # Install PHP deps (fast & deterministic with lock file from repo)
     - composer install --no-interaction --no-progress --prefer-dist --quiet
@@ -34,12 +73,10 @@ variables:
 
 composer:scope:
   stage: static
+  extends: .mr_rules
   image: php:8.2-cli
   before_script:
     - apt-get update -qq && apt-get install -yqq --no-install-recommends curl > /dev/null
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - when: never
   script:
     - |
       # Flag remote packages (contain "/") in `require`; 
@@ -72,10 +109,10 @@ composer:scope:
 
 phpcs:reviewdog:
   stage: static
-  extends: .setup_php
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - when: never
+  extends: .reviewdog
+  variables:
+    REVIEWDOG_NAME: "PHPCS"
+    CHECKSTYLE_REPORT: "phpcs-checkstyle.xml"
   script:
     - |
       echo "PHPCS: Starting.."
@@ -99,38 +136,22 @@ phpcs:reviewdog:
         exit 0
       fi
 
-      echo "PHPCS: issues found -> creating automatic code review with reviewdog."
-
-      # Install reviewdog
-      curl -sSfL https://raw.githubusercontent.com/reviewdog/reviewdog/master/install.sh | sh -s -- -b /usr/local/bin >/dev/null
+      echo "PHPCS: issues found -> posting the findings with reviewdog."
 
       # Add line and column to the message in the checkstyle report
       sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*column="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4\5\6 (line:\2:\4)"|g' phpcs-checkstyle.xml || true
-
-      # Post inline MR comments; FAIL if any finding (warnings or errors) exists
-      reviewdog -f=checkstyle \
-        -name="PHPCS" \
-        -reporter=gitlab-mr-discussion \
-        -filter-mode=diff_context \
-        -level=warning \
-        -fail-level=any \
-        < phpcs-checkstyle.xml >/dev/null
+    - !reference [.post_reviewdog, script]
   artifacts:
-    when: always
     paths:
       - phpcs-checkstyle.xml
       - phpcs-report.txt
-    expire_in: 1 week
-  variables:
-    REVIEWDOG_GITLAB_API_SERVER: "$CI_SERVER_URL/api/v4"
-    REVIEWDOG_GITLAB_API_TOKEN: "$MR_REVIEW_GITLAB_API_TOKEN"
 
 phpstan:reviewdog:
   stage: static
-  extends: .setup_php
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - when: never
+  extends: .reviewdog
+  variables:
+    REVIEWDOG_NAME: "PHPStan"
+    CHECKSTYLE_REPORT: "phpstan-checkstyle.xml"
   script:
     - |
       echo "PHPStan: Starting.."
@@ -154,37 +175,21 @@ phpstan:reviewdog:
         exit 0
       fi
 
-      echo "PHPStan: issues found -> generating checkstyle report and posting with reviewdog."
-
-      # Install reviewdog
-      curl -sSfL https://raw.githubusercontent.com/reviewdog/reviewdog/master/install.sh | sh -s -- -b /usr/local/bin >/dev/null
+      echo "PHPStan: issues found -> posting the findings with reviewdog."
 
       # Add line to the message in the checkstyle report (no column, that is always "1" for phpstan)
       sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4 (line:\2)"|g' phpstan-checkstyle.xml || true
-
-      # Post inline MR comments; fail the job on any findings
-      reviewdog -f=checkstyle \
-        -name="PHPStan" \
-        -reporter=gitlab-mr-discussion \
-        -filter-mode=diff_context \
-        -level=warning \
-        -fail-level=any \
-        < phpstan-checkstyle.xml >/dev/null
+    - !reference [.post_reviewdog, script]
   artifacts:
-    when: always
     paths:
       - phpstan-checkstyle.xml
-    expire_in: 1 week
-  variables:
-    REVIEWDOG_GITLAB_API_SERVER: "$CI_SERVER_URL/api/v4"
-    REVIEWDOG_GITLAB_API_TOKEN: "$MR_REVIEW_GITLAB_API_TOKEN"
 
 phpmd:reviewdog:
   stage: static
-  extends: .setup_php
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - when: never
+  extends: .reviewdog
+  variables:
+    REVIEWDOG_NAME: "PHPMD"
+    CHECKSTYLE_REPORT: "phpmd-checkstyle.xml"
   script:
     - |
       echo "PHPMD: Starting.."
@@ -206,30 +211,14 @@ phpmd:reviewdog:
         exit 0
       fi
 
-      echo "PHPMD: issues found -> generating checkstyle report and posting with reviewdog."
-
-      # Install reviewdog
-      curl -sSfL https://raw.githubusercontent.com/reviewdog/reviewdog/master/install.sh | sh -s -- -b /usr/local/bin >/dev/null
+      echo "PHPMD: issues found -> posting the findings with reviewdog."
 
       # Add line to the message in the checkstyle report (no column for PHPMD)
       sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4 (line:\2)"|g' phpmd-checkstyle.xml || true
-
-      # Post inline MR comments; fail the job on any findings
-      reviewdog -f=checkstyle \
-        -name="PHPMD" \
-        -reporter=gitlab-mr-discussion \
-        -filter-mode=diff_context \
-        -level=warning \
-        -fail-level=any \
-        < phpmd-checkstyle.xml >/dev/null
+    - !reference [.post_reviewdog, script]
   artifacts:
-    when: always
     paths:
       - phpmd-checkstyle.xml
-    expire_in: 1 week
-  variables:
-    REVIEWDOG_GITLAB_API_SERVER: "$CI_SERVER_URL/api/v4"
-    REVIEWDOG_GITLAB_API_TOKEN: "$MR_REVIEW_GITLAB_API_TOKEN"
 
 create_release:
   stage: package
@@ -248,11 +237,7 @@ create_release:
     - apt-get install -yqq --no-install-recommends unzip zip rsync php-cli php-zip php-xml php-mbstring php-curl > /dev/null
 
     # Install Composer
-    - curl -sSL https://composer.github.io/installer.sig -o installer.sig
-    - php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
-    - php -r "if (hash_file('SHA384', 'composer-setup.php') !== trim(file_get_contents('installer.sig'))) { echo 'Invalid composer installer'.PHP_EOL; unlink('composer-setup.php'); exit(1); }"
-    - php composer-setup.php --install-dir=/usr/local/bin --filename=composer
-    - rm -f composer-setup.php installer.sig
+    - !reference [.install_composer, script]
 
     # Install WP-CLI
     - curl -sSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /usr/local/bin/wp
