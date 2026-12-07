@@ -17,7 +17,8 @@ create_release:
     - apt-get update -qq
     - apt-get install -yqq --no-install-recommends unzip zip rsync php-cli php-zip php-xml php-mbstring php-curl > /dev/null
 
-    # Install Composer
+    # Install Composer. !reference copies the script lines of the hidden job
+    # .install_composer (.gitlab/ci/templates.yml, included in .gitlab-ci.yml) here.
     - !reference [.install_composer, script]
 
     # Install WP-CLI
