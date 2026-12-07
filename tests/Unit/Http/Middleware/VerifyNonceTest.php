@@ -26,7 +26,7 @@ class VerifyNonceTest extends AbstractTestCase
     {
         Functions\expect('wp_verify_nonce')->never();
 
-        $response = (new VerifyNonce())->handle($this->mockRequest('GET', null), $this->makeNextHandler());
+        $response = (new VerifyNonce())->handle($this->mockRequest('GET', 'invalid'), $this->makeNextHandler());
 
         $this->assertSame(self::NEXT_HANDLER_RESULT, $response);
     }
