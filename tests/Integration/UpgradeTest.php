@@ -18,7 +18,7 @@ class UpgradeTest extends \WP_UnitTestCase
     private const LEGACY_HASH_OPTION = 'metricool_profile_id';
     private const CAPABILITY = 'metricool_manage';
 
-    public function testLegacyUpgradeMigratesTrackingScript(): void
+    public function testLegacyUpgradeMigratesTrackingSettings(): void
     {
         delete_option(self::VERSION_OPTION);
         update_option(self::LEGACY_HASH_OPTION, ' legacy-hash ', false);
