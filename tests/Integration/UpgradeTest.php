@@ -47,11 +47,11 @@ class UpgradeTest extends \WP_UnitTestCase
     public function testSameVersionDoesNotFireUpgrade(): void
     {
         update_option(self::VERSION_OPTION, $this->readPluginVersion(), false);
-        $upgrades = did_action(self::UPGRADE_ACTION);
+        $upgradeCount = did_action(self::UPGRADE_ACTION);
 
         $this->fireUpgradeCheck();
 
-        $this->assertSame($upgrades, did_action(self::UPGRADE_ACTION));
+        $this->assertSame($upgradeCount, did_action(self::UPGRADE_ACTION));
     }
 
     private function fireUpgradeCheck(): void
