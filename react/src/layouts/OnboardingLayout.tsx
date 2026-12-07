@@ -110,7 +110,6 @@ export const OnboardingLayout = () => {
             <HeadContent/>
             <Header
                 id={"onboarding-layout-header"}
-               
                 variant={"transparent"}
                 logo={(
                     <FlexContainer direction={"row"} className={"text-base font-bold font-nunito items-center"}>
