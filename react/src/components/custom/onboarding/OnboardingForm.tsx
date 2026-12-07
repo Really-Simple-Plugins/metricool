@@ -42,7 +42,7 @@ const OnboardingForm = ({ onSubmit, isSignUpPending, onSignInClick }: Onboarding
     });
 
     return (
-        <form onSubmit={handleSubmit((values) => onSubmit(values))} className={"flex flex-col gap-7.5"}>
+        <form id={"onboarding-form"} onSubmit={handleSubmit((values) => onSubmit(values))} className={"flex flex-col gap-7.5"}>
             <FlexContainer direction={"column"}>
                 <FieldWrapper
                     required

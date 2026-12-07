@@ -68,7 +68,7 @@ const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
     };
 
     return (
-        <FlexContainer direction={"column"} className={"justify-center gap-6! items-center"}>
+        <FlexContainer id={"connect-brand-step"} direction={"column"} className={"justify-center gap-6! items-center"}>
             <FlexContainer direction={"column"} className={"w-full gap-2!"}>
                 <DialogHeader className={"justify-center items-center"}>
                     <img src={`${pluginData.assets_url}img/onboarding-connect-brand.svg`} alt={__("Link icon", "metricool")}/>
@@ -112,6 +112,7 @@ const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
             <form onSubmit={handleSubmit((values) => onSubmit(values))} className={"flex flex-col items-center justify-center gap-6 w-full"}>
                 {!connectedBrands ? (
                     <EmptyDataState
+                        id={"connect-brand-step-empty-data-state"}
                         error={error}
                         isLoading={isLoading}
                         errorUpdateCount={errorUpdateCount}

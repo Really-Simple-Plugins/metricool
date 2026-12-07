@@ -11,7 +11,7 @@ const SignInStep = () => {
     } = useAuthenticationData();
 
     return (
-        <FlexContainer direction={"column"} className={"md:mx-8 mt-8 w-full"}>
+        <FlexContainer id={"sign-in-step"} direction={"column"} className={"md:mx-8 mt-8 w-full"}>
             <DialogHeader className={"gap-8! justify-center items-center"}>
                 <img src={`${pluginData.assets_url}img/logo.svg`} className={"h-11 w-auto"} alt={__("Metricool logo", "metricool")}/>
                 <FlexContainer direction={"column"} className={"justify-center items-center"}>
