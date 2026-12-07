@@ -182,3 +182,12 @@ phpmd:reviewdog:
     paths:
       - $CHECKSTYLE_REPORT
 # --- End of phpmd:reviewdog
+
+react:build:
+  stage: static
+  extends: .mr_rules
+  image: node:22-bookworm
+  script:
+    - cd react
+    - npm ci
+    - npm run build
