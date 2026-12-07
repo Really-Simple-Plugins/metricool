@@ -1,7 +1,7 @@
 phpunit:unit:
   stage: test
   extends:
-    - .setup_php
+    - .php_setup
     - .mr_rules
   script:
     - vendor/bin/phpunit --testsuite unit
