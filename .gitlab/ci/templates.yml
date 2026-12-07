@@ -12,25 +12,25 @@
 #
 # The installer must match its published SHA-384 signature, else the job
 # stops. A job copies these lines into its own script or before_script with
-# `!reference [.install_composer, script]`.
+# `!reference [.composer_install, script]`.
 ##
-.install_composer:
+.composer_install:
   script:
     - curl -sSL https://composer.github.io/installer.sig -o installer.sig
     - php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
     - php -r "if (hash_file('SHA384', 'composer-setup.php') !== trim(file_get_contents('installer.sig'))) { echo 'Invalid composer installer'.PHP_EOL; unlink('composer-setup.php'); exit(1); }"
     - php composer-setup.php --install-dir=/usr/local/bin --filename=composer
     - rm -f composer-setup.php installer.sig
-# --- End of .install_composer
+# --- End of .composer_install
 
 ##
 # PHP 8.2 image with the zip extension, Composer and the project dependencies.
 #
 # The vendor/ folder is cached for each branch.
 #
-# @uses .install_composer Installs Composer.
+# @uses .composer_install Installs Composer.
 ##
-.setup_php:
+.php_setup:
   image: php:8.2-cli
   before_script:
     # OS deps for Composer (needed for dist/source installs)
@@ -40,7 +40,7 @@
     - docker-php-ext-install -j"$(nproc)" zip >/dev/null
 
     # Composer (verified install)
-    - !reference [.install_composer, script]
+    - !reference [.composer_install, script]
 
     # Install PHP deps (fast & deterministic with lock file from repo)
     - composer install --no-interaction --no-progress --prefer-dist --quiet
@@ -48,7 +48,7 @@
     key: "$CI_COMMIT_REF_SLUG-composer"
     paths:
       - vendor/
-# --- End of .setup_php
+# --- End of .php_setup
 
 ##
 # Base for a static check that posts its findings as inline MR comments.
@@ -58,13 +58,13 @@
 # `!reference [.reviewdog_submit, script]`. The artifacts are kept also when the
 # job fails.
 #
-# @uses .setup_php PHP, Composer and the project dependencies.
+# @uses .php_setup PHP, Composer and the project dependencies.
 # @uses .mr_rules Merge request pipelines only.
 # @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Posts the comments.
 ##
 .reviewdog_setup:
   extends:
-    - .setup_php
+    - .php_setup
     - .mr_rules
   artifacts:
     when: always
