@@ -1,3 +1,13 @@
+##
+# Runs the PHPUnit unit suite (testsuite "unit" in phpunit.xml.dist).
+#
+# The tests mock the WordPress functions with Brain Monkey, so the job needs
+# no WordPress and no database. The job is required: a failed test fails the
+# pipeline.
+#
+# @uses .php_setup PHP, Composer and the project dependencies.
+# @uses .mr_rules Merge request pipelines only.
+##
 phpunit:unit:
   stage: test
   extends:
@@ -5,3 +15,4 @@ phpunit:unit:
     - .mr_rules
   script:
     - vendor/bin/phpunit --testsuite unit
+# --- End of phpunit:unit
