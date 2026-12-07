@@ -62,6 +62,7 @@ type FieldWrapperProps<T extends FieldValues> = {
  * @version 1.0.0
  */
 const FieldWrapper = <T extends FieldValues>({
+    id = "field-wrapper",
     required,
     flexDirection,
     name,
@@ -82,6 +83,7 @@ const FieldWrapper = <T extends FieldValues>({
             render={({ field, fieldState }) => {
                 return (
                     <PrimitiveField
+                        id={id}
                         data-invalid={fieldState.invalid}
                         className={cn(
                             "gap-0 transition-all ease-in-out duration-300 justify-center",

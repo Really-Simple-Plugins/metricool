@@ -2,12 +2,13 @@ import { Button, FlexContainer } from "@/components/shared";
 import { __ } from "@wordpress/i18n";
 
 type FormFooterStateProps = {
+    id?: string,
     formHasUnsavedChanges: boolean,
     formIsSubmitting: boolean,
     formHasErrors: boolean,
 };
 
-const FormFooterState = ({ formHasUnsavedChanges, formIsSubmitting, formHasErrors = false }: FormFooterStateProps) => {
+const FormFooterState = ({ formHasUnsavedChanges, formIsSubmitting, formHasErrors = false, id = "form-footer-state" }: FormFooterStateProps) => {
 
     // Form states for Design page
     const settingsStates = [
@@ -17,7 +18,7 @@ const FormFooterState = ({ formHasUnsavedChanges, formIsSubmitting, formHasError
     ];
 
     return (
-        <FlexContainer direction={"row"} className={"justify-end items-center p-2"}>
+        <FlexContainer id={id} direction={"row"} className={"justify-end items-center p-2"}>
             {settingsStates.find(state => state.condition)?.message}
             <Button disabled={(!formHasUnsavedChanges || formIsSubmitting)} type={"submit"} variant={"black"}>
                 {__("Save changes", "metricool")}
