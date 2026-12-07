@@ -1,9 +1,7 @@
 stages:
-  - lint
-  - quality
-  - mess-detection
+  - static
+  - test
   - package
-  - upload
 
 variables:
   # Manually set plugin slug, Metricool's repository name is different from plugin slug
@@ -35,7 +33,7 @@ variables:
       - vendor/
 
 composer:scope:
-  stage: lint
+  stage: static
   image: php:8.2-cli
   before_script:
     - apt-get update -qq && apt-get install -yqq --no-install-recommends curl > /dev/null
@@ -73,7 +71,7 @@ composer:scope:
       exit 1
 
 phpcs:reviewdog:
-  stage: lint
+  stage: static
   extends: .setup_php
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
@@ -128,7 +126,7 @@ phpcs:reviewdog:
     REVIEWDOG_GITLAB_API_TOKEN: "$MR_REVIEW_GITLAB_API_TOKEN"
 
 phpstan:reviewdog:
-  stage: quality
+  stage: static
   extends: .setup_php
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
@@ -182,7 +180,7 @@ phpstan:reviewdog:
     REVIEWDOG_GITLAB_API_TOKEN: "$MR_REVIEW_GITLAB_API_TOKEN"
 
 phpmd:reviewdog:
-  stage: mess-detection
+  stage: static
   extends: .setup_php
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
