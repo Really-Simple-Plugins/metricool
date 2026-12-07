@@ -34,6 +34,7 @@ const OtherPlugins = () => {
     return (
         <Block id={"other-plugins"} variant={"transparent"} className={"xl:min-h-58 xl:max-h-58"}>
             <BlockHeader
+                id={"other-plugins-header"}
                 title={__("Other Plugins", "metricool")}
                 action={(
                     <img
@@ -59,6 +60,7 @@ const OtherPlugins = () => {
                     <FlexContainer direction={"column"} className={"gap-2!"}>
                         {Object.entries(otherPluginsData).map(([pluginKey, pluginData]) => (
                             <ListItem
+                                id={`other-plugins-${pluginKey}`}
                                 iconProps={{
                                     icon: "circle",
                                     iconColor: pluginData.options_prefix.split("_")[0],

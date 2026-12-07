@@ -37,7 +37,7 @@ const ConnectedAccounts = () => {
 
     return (
         <Block id={"connected-accounts"} className={"xl:min-h-58 xl:max-h-58"}>
-            <BlockHeader title={__("Connected Accounts", "metricool")}/>
+            <BlockHeader id={"connected-accounts-header"} title={__("Connected Accounts", "metricool")}/>
             <FlexContainer direction={"column"} className={"w-full h-full justify-between"}>
                 {(!connectedAccountsData || isEmptyArray(connectedAccountsData)) ? (
                     <EmptyDataState

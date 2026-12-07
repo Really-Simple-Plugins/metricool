@@ -61,6 +61,7 @@ const TrafficTab = () => {
             ) : (
                 <FlexContainer direction={"column"} className={"gap-2! grow"}>
                     <DataTable
+                        id={"traffic-table"}
                         data={trafficData.tableData}
                         columns={columns}
                         tableSettings={{

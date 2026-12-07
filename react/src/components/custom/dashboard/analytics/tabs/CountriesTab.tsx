@@ -78,6 +78,7 @@ const CountriesTab = () => {
                         </div>
                     </FlexContainer>
                     <DataTable
+                        id={"countries-table"}
                         columns={columns}
                         data={countryData.tableData}
                         tableSettings={{
