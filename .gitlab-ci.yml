@@ -12,4 +12,5 @@ variables:
 include:
   - local: .gitlab/ci/templates.yml
   - local: .gitlab/ci/static.yml
+  - local: .gitlab/ci/test.yml
   - local: .gitlab/ci/package.yml
