@@ -21,7 +21,7 @@ phpunit:unit:
 phpunit:integration:
   stage: test
   extends:
-    - .setup_php
+    - .php_setup
     - .manual_mr_rules
   services:
     - name: mariadb:11
