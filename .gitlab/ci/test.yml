@@ -18,6 +18,19 @@ phpunit:unit:
     - vendor/bin/phpunit --testsuite unit
 # --- End of phpunit:unit
 
+##
+# Runs the integration tests with wp-phpunit, WordPress core and MariaDB.
+#
+# The job downloads the WordPress core version in WP_VERSION and installs the
+# matching wp-phpunit version. The script sets the database connection,
+# because project and group CI/CD variables override job variables. The job is
+# manual and optional, so it does not block the merge.
+#
+# @uses .php_setup PHP, Composer and the project dependencies.
+# @uses .manual_mr_rules Manual job in merge request pipelines only.
+# @variable WP_VERSION WordPress core version, for example 6.6 or 6.6.2. The
+#           default is latest.
+##
 phpunit:integration:
   stage: test
   extends:
@@ -53,3 +66,4 @@ phpunit:integration:
         *) composer require --dev --no-interaction --no-progress --quiet -W "wp-phpunit/wp-phpunit:$WP_VERSION.0" ;;
       esac
     - vendor/bin/phpunit -c phpunit-integration.xml.dist
+# --- End of phpunit:integration
