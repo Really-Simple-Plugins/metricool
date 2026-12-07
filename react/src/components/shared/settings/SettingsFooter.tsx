@@ -78,9 +78,9 @@ const SettingsFooter = ({ children, id }: React.ComponentProps<"div"> & { id: st
         const roundedCornersObserver = new IntersectionObserver(([entry]) => {
             setIsFormFooterSticky(entry.intersectionRatio < 1);
         }, { threshold: [1], rootMargin: "0px 0px -1px 0px" });
-        const form = document.getElementById(id);
-        if (form) {
-            roundedCornersObserver.observe(form);
+        const footer = document.getElementById(id);
+        if (footer) {
+            roundedCornersObserver.observe(footer);
         }
         return () => roundedCornersObserver.disconnect();
     }, [id]);
