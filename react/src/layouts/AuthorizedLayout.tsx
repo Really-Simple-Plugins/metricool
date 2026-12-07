@@ -7,6 +7,7 @@ const AuthorizedLayout = ({ children }: React.ComponentProps<"div">) => {
     return (
         <FlexContainer id={"authorized-layout"} direction={"column"} className={"h-full w-full min-[125rem]:items-center"}>
             <Header
+                id={"authorized-layout-header"}
                
                 className={"px-4"}
                 tabs={[

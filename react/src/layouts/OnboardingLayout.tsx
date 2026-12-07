@@ -109,6 +109,7 @@ export const OnboardingLayout = () => {
             {/* HeadContent adds the scripts defined in head in __root.tsx to the document's <head>. Only for recaptcha script, so only implemented here. */}
             <HeadContent/>
             <Header
+                id={"onboarding-layout-header"}
                
                 variant={"transparent"}
                 logo={(

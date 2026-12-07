@@ -78,7 +78,7 @@ const AccountSettings = () => {
             <FlexContainer direction={"column"}>
                 <Block id={"account"} className={"rounded-md"}>
                     <BlockHeader id={"account-header"} title={__("Account settings", "metricool")}/>
-                    <SignOut onSignOut={() => logoutUser()} currentUserEmail={pluginData.account?.user.mail ?? ""}/>
+                    <SignOut id={"sign-out"} onSignOut={() => logoutUser()} currentUserEmail={pluginData.account?.user.mail ?? ""}/>
                     <Link
                         variant={"primary-ghost"}
                         href={dynamicPluginUrl.withPath("user-settings/access")}
@@ -156,8 +156,8 @@ const AccountSettings = () => {
                     )}
                 </Block>
             </FlexContainer>
-            <SettingsFooter>
-                <FormFooterState formHasUnsavedChanges={isDirty} formIsSubmitting={isPending} formHasErrors={Object.keys(formValidationErrors).length > 0}/>
+            <SettingsFooter id={"account-settings-footer"}>
+                <FormFooterState id={"account-settings-form-state"} formHasUnsavedChanges={isDirty} formIsSubmitting={isPending} formHasErrors={Object.keys(formValidationErrors).length > 0}/>
             </SettingsFooter>
         </form>
     );
