@@ -21,14 +21,14 @@ class HasAllowlistControlTest extends AbstractTestCase
      */
     public function testUserCanManageChecksMetricoolCapability(): void
     {
-        $classWithTrait = new class {
-            use HasAllowlistControl;
-        };
         Functions\expect('current_user_can')
             ->once()
             ->with(self::MANAGE_CAPABILITY)
             ->andReturn(false);
 
+        $classWithTrait = new class {
+            use HasAllowlistControl;
+        };
         $userCanManage = $classWithTrait->userCanManage();
 
         $this->assertFalse($userCanManage);

@@ -76,9 +76,11 @@ class ValidatorTest extends AbstractTestCase
      */
     public function testEmailRuleUsesWordPressCheck(): void
     {
-        $email = 'not-an-email';
-        Functions\expect('is_email')->once()->with($email)->andReturn(false);
-        $validator = Validator::make(['email' => $email], ['email' => 'email']);
+        $mockInvalidEmail = 'not-an-email';
+
+        Functions\expect('is_email')->once()->with($mockInvalidEmail)->andReturn(false);
+
+        $validator = Validator::make(['email' => $mockInvalidEmail], ['email' => 'email']);
 
         $errors = $validator->errors();
 
@@ -145,7 +147,7 @@ class ValidatorTest extends AbstractTestCase
      * 0 are values.
      *
      * @dataProvider emptyValueProvider
-     * @param mixed $value
+     * @param mixed $value The value that the validator checks
      */
     public function testIsEmptyValue($value, bool $expectedEmpty): void
     {

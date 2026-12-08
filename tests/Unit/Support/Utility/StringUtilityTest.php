@@ -19,12 +19,14 @@ class StringUtilityTest extends AbstractTestCase
      */
     public function testConvertUrlToTitleStripsSiteUrl(): void
     {
-        $siteUrl = 'https://example.com';
-        Functions\when('get_site_url')->justReturn($siteUrl);
+        $mockSiteUrl = 'https://example.com';
+
+        Functions\when('get_site_url')->justReturn($mockSiteUrl);
         Functions\when('trailingslashit')->alias(function (string $value): string {
             return rtrim($value, '/') . '/';
         });
-        $pageUrl = $siteUrl . '/about-us';
+
+        $pageUrl = $mockSiteUrl . '/about-us';
 
         $title = StringUtility::convertUrlToTitle($pageUrl);
 

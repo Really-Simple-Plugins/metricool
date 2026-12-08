@@ -36,6 +36,7 @@ class StatsTimelineBuilderTest extends AbstractTestCase
     public function testBuildCombinesMetricsPerTimestamp(): void
     {
         Functions\when('wp_timezone')->justReturn(new DateTimeZone('UTC'));
+
         $metrics = [
             'visits' => [
                 'name' => 'visits',
@@ -85,6 +86,7 @@ class StatsTimelineBuilderTest extends AbstractTestCase
     public function testLabelUsesSiteTimezone(): void
     {
         Functions\when('wp_timezone')->justReturn(new DateTimeZone('America/New_York'));
+
         $metrics = [
             'visits' => [
                 'name' => 'visits',
