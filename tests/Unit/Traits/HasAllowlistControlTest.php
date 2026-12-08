@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Metricool\Tests\Unit\Traits;
 
 use Brain\Monkey\Functions;
-use Metricool\Tests\Unit\AbstractTestCase;
 use Metricool\Traits\HasAllowlistControl;
+use Metricool\Tests\Unit\AbstractTestCase;
 
 /**
  * Tests the capability check of {@see HasAllowlistControl}.

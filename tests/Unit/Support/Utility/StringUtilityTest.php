@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Metricool\Tests\Unit\Support\Utility;
 
 use Brain\Monkey\Functions;
-use Metricool\Support\Utility\StringUtility;
 use Metricool\Tests\Unit\AbstractTestCase;
+use Metricool\Support\Utility\StringUtility;
 
 /**
  * Tests the text conversions of {@see StringUtility}.

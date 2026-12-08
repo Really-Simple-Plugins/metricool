@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Metricool\Tests\Unit\Support\Validation;
 
 use Brain\Monkey\Functions;
-use Metricool\Exceptions\ValidationException;
-use Metricool\Support\Validation\Validator;
 use Metricool\Tests\Unit\AbstractTestCase;
+use Metricool\Support\Validation\Validator;
+use Metricool\Exceptions\ValidationException;
 
 /**
  * Tests how {@see Validator} applies the rules to the request data and which
