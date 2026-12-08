@@ -20,6 +20,7 @@ class VerifyNonceTest extends AbstractTestCase
      * made in the last 12 hours.
      */
     private const NONCE_VALID_IN_CURRENT_TICK = 1;
+
     private const NONCE_ACTION = 'metricool_nonce';
     private const NEXT_HANDLER_RESULT = 'next';
     private const HTTP_FORBIDDEN = 403;

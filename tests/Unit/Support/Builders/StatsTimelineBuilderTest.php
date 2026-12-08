@@ -24,6 +24,7 @@ class StatsTimelineBuilderTest extends AbstractTestCase
      * 2026-01-02 00:00 UTC, in milliseconds.
      */
     private const SECOND_DAY_MS = 1767312000000;
+
     private const DATE_FORMAT = 'YYYY-MM-DD';
 
     /**
