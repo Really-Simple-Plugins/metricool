@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Metricool\Tests\Unit;
 
 use Brain\Monkey;
-use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use PHPUnit\Framework\TestCase as PHPUnitTestCase;
+use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 
 /**
  * Base class for the unit tests. WordPress does not run in a unit test, so
