@@ -38,73 +38,113 @@ class RestPermissionsTest extends WP_UnitTestCase
         App::getInstance()->get(CapabilityService::class)->addSiteCapability(self::CAPABILITY);
     }
 
+    /**
+     * The plugin gives the manage capability to the administrator role only.
+     */
     public function testAdministratorGetsTheManageCapabilityAndEditorDoesNot(): void
     {
         $this->assertTrue(get_role('administrator')->has_cap(self::CAPABILITY));
         $this->assertFalse(get_role('editor')->has_cap(self::CAPABILITY));
     }
 
+    /**
+     * An administrator can read the plugin data with a GET request.
+     */
     public function testAdministratorCanReadRoute(): void
     {
-        wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
+        $administratorId = self::factory()->user->create(['role' => 'administrator']);
+        wp_set_current_user($administratorId);
 
         $response = rest_do_request(new WP_REST_Request('GET', self::READ_ROUTE));
 
         $this->assertSame(self::HTTP_OK, $response->get_status());
     }
 
+    /**
+     * An editor gets a 403 response, because the editor role does not have the
+     * manage capability.
+     */
     public function testEditorCannotReadRoute(): void
     {
-        wp_set_current_user(self::factory()->user->create(['role' => 'editor']));
+        $editorId = self::factory()->user->create(['role' => 'editor']);
+        wp_set_current_user($editorId);
 
         $response = rest_do_request(new WP_REST_Request('GET', self::READ_ROUTE));
 
         $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
     }
 
+    /**
+     * A visitor who is not logged in gets a 401 response. WordPress uses the
+     * user ID 0 for a visitor.
+     */
     public function testVisitorCannotReadRoute(): void
     {
-        wp_set_current_user(0);
+        $visitorId = 0;
+        wp_set_current_user($visitorId);
 
         $response = rest_do_request(new WP_REST_Request('GET', self::READ_ROUTE));
 
         $this->assertSame(self::HTTP_UNAUTHORIZED, $response->get_status());
     }
 
+    /**
+     * A POST request without a nonce gets a 403 response, also for an
+     * administrator.
+     */
     public function testPostWithoutNonceIsForbidden(): void
     {
-        wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
+        $administratorId = self::factory()->user->create(['role' => 'administrator']);
+        wp_set_current_user($administratorId);
+        $expectedMessage = 'Forbidden';
 
         $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, []));
 
         $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
-        $this->assertSame('Forbidden', $response->get_data()['message']);
+        $this->assertSame($expectedMessage, $response->get_data()['message']);
     }
 
+    /**
+     * A nonce for a different action does not pass the nonce check.
+     */
     public function testPostWithNonceForOtherActionIsForbidden(): void
     {
-        wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
+        $administratorId = self::factory()->user->create(['role' => 'administrator']);
+        wp_set_current_user($administratorId);
+        $otherNonceAction = 'other_action';
 
         $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, [
-            'nonce' => wp_create_nonce('other_action'),
+            'nonce' => wp_create_nonce($otherNonceAction),
         ]));
 
         $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
     }
 
+    /**
+     * A valid nonce passes the nonce check. The request then gets to the
+     * endpoint, which reports that it does not know the plugin slug.
+     */
     public function testPostWithValidNoncePassesNonceCheck(): void
     {
-        wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
+        $administratorId = self::factory()->user->create(['role' => 'administrator']);
+        wp_set_current_user($administratorId);
+        $unknownPluginSlug = 'not-an-other-plugin';
+        $expectedMessage = 'Plugin not found';
 
         $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, [
             'nonce' => wp_create_nonce(self::NONCE_ACTION),
-            'slug' => 'not-an-other-plugin',
+            'slug' => $unknownPluginSlug,
         ]));
 
         $this->assertNotSame(self::HTTP_FORBIDDEN, $response->get_status());
-        $this->assertSame('Plugin not found', $response->get_data()['message']);
+        $this->assertSame($expectedMessage, $response->get_data()['message']);
     }
 
+    /**
+     * Makes a POST request with a JSON body, as the plugin dashboard sends it.
+     *
+     * @param array<string, string> $body
+     */
     private function postJsonRequest(string $route, array $body): WP_REST_Request
     {
         $request = new WP_REST_Request('POST', $route);

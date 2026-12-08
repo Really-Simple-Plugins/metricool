@@ -19,32 +19,50 @@ class UpgradeTest extends WP_UnitTestCase
     private const LEGACY_HASH_OPTION = 'metricool_profile_id';
     private const CAPABILITY = 'metricool_manage';
 
+    /**
+     * A site without a saved plugin version runs the legacy upgrade. The
+     * upgrade moves the legacy profile hash without spaces to the tracking
+     * settings and activates tracking. It also gives the administrator role
+     * the manage capability and saves the current plugin version.
+     */
     public function testLegacyUpgradeMigratesTrackingSettings(): void
     {
+        $legacyHash = 'legacy-hash';
+        $legacyHashWithSpaces = ' ' . $legacyHash . ' ';
         delete_option(self::VERSION_OPTION);
-        update_option(self::LEGACY_HASH_OPTION, ' legacy-hash ', false);
+        update_option(self::LEGACY_HASH_OPTION, $legacyHashWithSpaces, false);
         get_role('administrator')->remove_cap(self::CAPABILITY);
 
         $this->fireUpgradeCheck();
 
-        $this->assertSame('legacy-hash', get_option(TrackingScriptService::OPTION_TRACKING_HASH));
+        $this->assertSame($legacyHash, get_option(TrackingScriptService::OPTION_TRACKING_HASH));
         $this->assertTrue((bool) get_option(TrackingScriptService::OPTION_TRACKING_ACTIVE));
         $this->assertFalse(get_option(self::LEGACY_HASH_OPTION));
         $this->assertTrue(get_role('administrator')->has_cap(self::CAPABILITY));
         $this->assertSame($this->readPluginVersion(), get_option(self::VERSION_OPTION));
     }
 
+    /**
+     * The migration does not replace a tracking hash that the site already
+     * has with the legacy profile hash.
+     */
     public function testMigrationKeepsExistingTrackingHash(): void
     {
+        $legacyHash = 'legacy-hash';
+        $currentHash = 'current-hash';
         delete_option(self::VERSION_OPTION);
-        update_option(self::LEGACY_HASH_OPTION, 'legacy-hash', false);
-        update_option(TrackingScriptService::OPTION_TRACKING_HASH, 'current-hash', true);
+        update_option(self::LEGACY_HASH_OPTION, $legacyHash, false);
+        update_option(TrackingScriptService::OPTION_TRACKING_HASH, $currentHash, true);
 
         $this->fireUpgradeCheck();
 
-        $this->assertSame('current-hash', get_option(TrackingScriptService::OPTION_TRACKING_HASH));
+        $this->assertSame($currentHash, get_option(TrackingScriptService::OPTION_TRACKING_HASH));
     }
 
+    /**
+     * When the saved version is the current plugin version, the upgrade
+     * action does not fire.
+     */
     public function testSameVersionDoesNotFireUpgrade(): void
     {
         update_option(self::VERSION_OPTION, $this->readPluginVersion(), false);
@@ -55,6 +73,11 @@ class UpgradeTest extends WP_UnitTestCase
         $this->assertSame($upgradeCount, did_action(self::UPGRADE_ACTION));
     }
 
+    /**
+     * Fires the hook on which
+     * {@see \Metricool\Controllers\UpgradeController::checkForUpgrades()}
+     * runs, as the plugin does after it loads the controllers.
+     */
     private function fireUpgradeCheck(): void
     {
         do_action('metricool_plugin_controllers_loaded');
