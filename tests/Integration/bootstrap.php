@@ -1,12 +1,12 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * Bootstrap for the integration suite. Loads the WordPress test library
  * (wp-phpunit) with a real database and loads the plugin as a must-use
  * plugin. Set WP_CORE_DIR and the DB_* variables, see wp-tests-config.php.
  */
+
+declare(strict_types=1);
 
 $pluginDir = dirname(__DIR__, 2);
 
