@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Metricool\Tests\Integration;
 
-use Metricool\Bootstrap\App;
-use Metricool\Services\CapabilityService;
 use WP_REST_Request;
 use WP_UnitTestCase;
+use Metricool\Bootstrap\App;
+use Metricool\Services\CapabilityService;
 
 /**
  * Checks the REST permission and nonce rules against real WordPress. Unit

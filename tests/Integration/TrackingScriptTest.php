@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Metricool\Tests\Integration;
 
-use Metricool\Services\TrackingScriptService;
 use WP_UnitTestCase;
+use Metricool\Services\TrackingScriptService;
 
 /**
  * Checks the tracking script output on the frontend.

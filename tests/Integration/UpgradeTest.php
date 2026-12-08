@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Metricool\Tests\Integration;
 
+use WP_UnitTestCase;
 use Metricool\Bootstrap\App;
 use Metricool\Services\TrackingScriptService;
 use Metricool\Support\Helpers\Storages\EnvironmentConfig;
-use WP_UnitTestCase;
 
 /**
  * Runs the upgrade flow and the migrations against the real options table.
