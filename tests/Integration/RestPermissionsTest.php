@@ -53,6 +53,7 @@ class RestPermissionsTest extends WP_UnitTestCase
     public function testAdministratorCanReadRoute(): void
     {
         $administratorId = self::factory()->user->create(['role' => 'administrator']);
+
         wp_set_current_user($administratorId);
 
         $response = rest_do_request(new WP_REST_Request('GET', self::READ_ROUTE));
@@ -67,6 +68,7 @@ class RestPermissionsTest extends WP_UnitTestCase
     public function testEditorCannotReadRoute(): void
     {
         $editorId = self::factory()->user->create(['role' => 'editor']);
+
         wp_set_current_user($editorId);
 
         $response = rest_do_request(new WP_REST_Request('GET', self::READ_ROUTE));
@@ -81,6 +83,7 @@ class RestPermissionsTest extends WP_UnitTestCase
     public function testVisitorCannotReadRoute(): void
     {
         $visitorId = 0;
+
         wp_set_current_user($visitorId);
 
         $response = rest_do_request(new WP_REST_Request('GET', self::READ_ROUTE));
@@ -95,8 +98,9 @@ class RestPermissionsTest extends WP_UnitTestCase
     public function testPostWithoutNonceIsForbidden(): void
     {
         $administratorId = self::factory()->user->create(['role' => 'administrator']);
-        wp_set_current_user($administratorId);
         $expectedMessage = 'Forbidden';
+
+        wp_set_current_user($administratorId);
 
         $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, []));
 
@@ -110,8 +114,9 @@ class RestPermissionsTest extends WP_UnitTestCase
     public function testPostWithNonceForOtherActionIsForbidden(): void
     {
         $administratorId = self::factory()->user->create(['role' => 'administrator']);
-        wp_set_current_user($administratorId);
         $otherNonceAction = 'other_action';
+
+        wp_set_current_user($administratorId);
 
         $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, [
             'nonce' => wp_create_nonce($otherNonceAction),
@@ -127,9 +132,10 @@ class RestPermissionsTest extends WP_UnitTestCase
     public function testPostWithValidNoncePassesNonceCheck(): void
     {
         $administratorId = self::factory()->user->create(['role' => 'administrator']);
-        wp_set_current_user($administratorId);
         $unknownPluginSlug = 'not-an-other-plugin';
         $expectedMessage = 'Plugin not found';
+
+        wp_set_current_user($administratorId);
 
         $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, [
             'nonce' => wp_create_nonce(self::NONCE_ACTION),

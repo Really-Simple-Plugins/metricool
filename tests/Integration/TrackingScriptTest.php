@@ -35,9 +35,10 @@ class TrackingScriptTest extends WP_UnitTestCase
      */
     public function testActiveWidgetEnqueuesScriptWithTrackingHash(): void
     {
+        $expectedConfiguration = '{"hash":"' . self::TRACKING_HASH . '"}';
+
         update_option(TrackingScriptService::OPTION_TRACKING_HASH, self::TRACKING_HASH, true);
         update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, true, true);
-        $expectedConfiguration = '{"hash":"' . self::TRACKING_HASH . '"}';
 
         do_action('wp_enqueue_scripts');
 
@@ -68,6 +69,7 @@ class TrackingScriptTest extends WP_UnitTestCase
     public function testHashIsEscapedForScriptContext(): void
     {
         $hashWithScriptTag = '</script><script>alert(1)</script>';
+
         update_option(TrackingScriptService::OPTION_TRACKING_HASH, $hashWithScriptTag, true);
         update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, true, true);
 

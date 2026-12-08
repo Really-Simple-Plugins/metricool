@@ -29,6 +29,7 @@ class UpgradeTest extends WP_UnitTestCase
     {
         $legacyHash = 'legacy-hash';
         $legacyHashWithSpaces = ' ' . $legacyHash . ' ';
+
         delete_option(self::VERSION_OPTION);
         update_option(self::LEGACY_HASH_OPTION, $legacyHashWithSpaces, false);
         get_role('administrator')->remove_cap(self::CAPABILITY);
@@ -50,6 +51,7 @@ class UpgradeTest extends WP_UnitTestCase
     {
         $legacyHash = 'legacy-hash';
         $currentHash = 'current-hash';
+
         delete_option(self::VERSION_OPTION);
         update_option(self::LEGACY_HASH_OPTION, $legacyHash, false);
         update_option(TrackingScriptService::OPTION_TRACKING_HASH, $currentHash, true);
@@ -65,8 +67,9 @@ class UpgradeTest extends WP_UnitTestCase
      */
     public function testSameVersionDoesNotFireUpgrade(): void
     {
-        update_option(self::VERSION_OPTION, $this->readPluginVersion(), false);
         $upgradeCount = did_action(self::UPGRADE_ACTION);
+
+        update_option(self::VERSION_OPTION, $this->readPluginVersion(), false);
 
         $this->fireUpgradeCheck();
 
