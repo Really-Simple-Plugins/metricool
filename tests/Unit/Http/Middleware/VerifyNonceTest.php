@@ -15,9 +15,13 @@ class VerifyNonceTest extends AbstractTestCase
     private const NEXT_HANDLER_RESULT = 'next';
     private const HTTP_FORBIDDEN = 403;
 
-    protected function setUp(): void
+    /**
+     * The middleware sanitizes and unslashes the nonce before the check. Both
+     * functions return the nonce unchanged, so a test can expect the nonce
+     * that it sends.
+     */
+    protected function setUpFunctionStubs(): void
     {
-        parent::setUp();
         Functions\when('sanitize_text_field')->returnArg();
         Functions\when('wp_unslash')->returnArg();
     }
