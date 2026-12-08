@@ -6,6 +6,7 @@
     <file>app</file>
     <file>bootstrap</file>
     <file>metricool.php</file>
+    <file>tests</file>
 
     <!-- Ignore third-party / generated -->
     <exclude-pattern>vendor/*</exclude-pattern>
@@ -37,6 +38,7 @@
       <property name="rootNamespaces" type="array">
         <element key="app" value="Metricool"/>
         <element key="bootstrap" value="Metricool\Bootstrap"/>
+        <element key="tests" value="Metricool\Tests"/>
       </property>
     </properties>
     </rule>
