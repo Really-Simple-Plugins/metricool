@@ -9,40 +9,50 @@ use Metricool\Http\Metricool\DTOs\TimelineDTO;
 use Metricool\Support\Builders\StatsTimelineBuilder;
 use Metricool\Tests\Unit\AbstractTestCase;
 
+/**
+ * Tests how {@see StatsTimelineBuilder} combines the results of more metrics
+ * into one timeline.
+ */
 class StatsTimelineBuilderTest extends AbstractTestCase
 {
-    private const FIRST_DAY_MS = 1767225600000; // 2026-01-01 00:00 UTC
-    private const SECOND_DAY_MS = 1767312000000; // 2026-01-02 00:00 UTC
+    /**
+     * 2026-01-01 00:00 UTC, in milliseconds.
+     */
+    private const FIRST_DAY_MS = 1767225600000;
+
+    /**
+     * 2026-01-02 00:00 UTC, in milliseconds.
+     */
+    private const SECOND_DAY_MS = 1767312000000;
     private const DATE_FORMAT = 'YYYY-MM-DD';
 
+    /**
+     * The timeline has one entry for each timestamp, with the value of each
+     * metric. A metric without a result for a timestamp gets 0.
+     */
     public function testBuildCombinesMetricsPerTimestamp(): void
     {
         Functions\when('wp_timezone')->justReturn(new \DateTimeZone('UTC'));
-
-        $timeline = (new StatsTimelineBuilder())
-            ->setDateFormat(self::DATE_FORMAT)
-            ->setMetrics([
-                'visits' => [
-                    'name' => 'visits',
-                    'label' => 'Visits',
-                    'results' => [
-                        new TimelineDTO(self::FIRST_DAY_MS, 10),
-                        new TimelineDTO(self::SECOND_DAY_MS, 12),
-                    ],
-                    'useInTimeline' => true,
+        $metrics = [
+            'visits' => [
+                'name' => 'visits',
+                'label' => 'Visits',
+                'results' => [
+                    new TimelineDTO(self::FIRST_DAY_MS, 10),
+                    new TimelineDTO(self::SECOND_DAY_MS, 12),
                 ],
-                'pageViews' => [
-                    'name' => 'pageViews',
-                    'label' => 'Page views',
-                    'results' => [
-                        new TimelineDTO(self::SECOND_DAY_MS, 30),
-                    ],
-                    'useInTimeline' => true,
+                'useInTimeline' => true,
+            ],
+            'pageViews' => [
+                'name' => 'pageViews',
+                'label' => 'Page views',
+                'results' => [
+                    new TimelineDTO(self::SECOND_DAY_MS, 30),
                 ],
-            ])
-            ->build();
-
-        $this->assertSame([
+                'useInTimeline' => true,
+            ],
+        ];
+        $expectedTimeline = [
             [
                 'timestamp' => self::FIRST_DAY_MS,
                 'label' => '2026-01-01',
@@ -55,24 +65,36 @@ class StatsTimelineBuilderTest extends AbstractTestCase
                 'visits' => 12.0,
                 'pageViews' => 30.0,
             ],
-        ], $timeline);
+        ];
+        $builder = (new StatsTimelineBuilder())
+            ->setDateFormat(self::DATE_FORMAT)
+            ->setMetrics($metrics);
+
+        $timeline = $builder->build();
+
+        $this->assertSame($expectedTimeline, $timeline);
     }
 
+    /**
+     * The label shows the date in the timezone of the site, not in UTC.
+     * Midnight UTC on 1 January is 31 December in New York.
+     */
     public function testLabelUsesSiteTimezone(): void
     {
         Functions\when('wp_timezone')->justReturn(new \DateTimeZone('America/New_York'));
-
-        $timeline = (new StatsTimelineBuilder())
+        $metrics = [
+            'visits' => [
+                'name' => 'visits',
+                'label' => 'Visits',
+                'results' => [new TimelineDTO(self::FIRST_DAY_MS, 1)],
+                'useInTimeline' => true,
+            ],
+        ];
+        $builder = (new StatsTimelineBuilder())
             ->setDateFormat(self::DATE_FORMAT)
-            ->setMetrics([
-                'visits' => [
-                    'name' => 'visits',
-                    'label' => 'Visits',
-                    'results' => [new TimelineDTO(self::FIRST_DAY_MS, 1)],
-                    'useInTimeline' => true,
-                ],
-            ])
-            ->build();
+            ->setMetrics($metrics);
+
+        $timeline = $builder->build();
 
         $this->assertSame('2025-12-31', $timeline[0]['label']);
     }
