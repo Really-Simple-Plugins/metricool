@@ -15,6 +15,8 @@ require_once dirname(__DIR__, 2) . '/vendor/_scoped/scoper-autoload.php';
 /**
  * Loads a WordPress class from tests/Unit/Stubs when the code under test uses
  * it. The file name is the class name, so a new stub needs no change here.
+ * Only the unit suite registers this autoloader. The integration suite loads
+ * WordPress, which has the real classes.
  */
 spl_autoload_register(static function (string $className): void {
     $stubFile = __DIR__ . '/Stubs/' . $className . '.php';

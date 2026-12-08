@@ -5,10 +5,23 @@ declare(strict_types=1);
 // phpcs:ignoreFile -- Mirrors the WordPress class name and method names.
 
 /**
- * Minimal copy of the WordPress REST response class, for code under test that
- * creates a response with `new`. Mockery cannot replace a class that the code
- * creates with `new`. The class in the wordpress-stubs package has no method
- * bodies, so `get_data()` and `get_status()` return nothing there.
+ * Stub of the WordPress class `WP_REST_Response`, only for the unit suite.
+ *
+ * {@see \Metricool\Traits\HasRestAccess::sendHttpResponse()} creates the
+ * REST response with `new \WP_REST_Response()`. WordPress is not loaded in a
+ * unit test, so this class does not exist. Without this stub, a unit test of
+ * a class that uses the trait, for example
+ * {@see \Metricool\Http\Middleware\VerifyNonce}, stops with the error
+ * `Class "WP_REST_Response" not found`.
+ *
+ * Other solutions do not work:
+ * - Mockery cannot replace an object that the code creates with `new`.
+ * - The class in the php-stubs/wordpress-stubs package has no method bodies,
+ *   so `get_data()` and `get_status()` return null. That file also defines
+ *   all WordPress functions, so Brain Monkey cannot mock them.
+ *
+ * The stub has only the methods that the unit tests use. The integration
+ * suite loads WordPress and uses the real class.
  */
 class WP_REST_Response
 {
