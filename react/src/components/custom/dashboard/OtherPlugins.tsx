@@ -50,7 +50,7 @@ const OtherPlugins = () => {
                         isLoading={isLoading}
                         errorUpdateCount={errorUpdateCount}
                         refetch={refetch}
-                        supportTicketLink={pluginData.trusted_urls.new_support_ticket}
+                        supportTicketLink={pluginData.links.new_support_ticket}
                         emptyStateTitle={__("No Other Plugins", "metricool")}
                         emptyStateDescription={__("There appear to be no Other Plugins available.", "metricool")}
                     />

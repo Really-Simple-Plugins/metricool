@@ -24,11 +24,9 @@ export type PluginData = {
     site_url: string,
     assets_url: string,
     json_translations: string[],
-    trusted_urls: {
+    links: {
         legal_terms: string,
         new_support_ticket: string,
-        google_privacy_policy_url: string,
-        google_terms_url: string,
         base_url: string,
     },
     onboarding: Onboarding,

@@ -62,7 +62,7 @@ const CountriesTab = () => {
                     isLoading={isLoading}
                     errorUpdateCount={errorUpdateCount}
                     refetch={refetch}
-                    supportTicketLink={pluginData.trusted_urls.new_support_ticket}
+                    supportTicketLink={pluginData.links.new_support_ticket}
                     emptyStateTitle={__("No Countries data", "metricool")}
                     emptyStateDescription={__("There appears to be no Countries data available.", "metricool")}
                 />

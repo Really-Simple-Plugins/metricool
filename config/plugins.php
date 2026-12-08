@@ -52,5 +52,6 @@ return [
         'settings_url' => admin_url('admin.php?page=terms-conditions/'),
         'title' => 'Complianz - ' . __("Terms & Conditions", "metricool"),
         'color' => '#000000',
+        'redirect_transient' => 'cmplz_tc_redirect_to_settings',
     ],
 ];

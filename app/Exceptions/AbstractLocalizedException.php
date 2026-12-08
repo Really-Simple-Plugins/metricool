@@ -7,7 +7,7 @@ namespace Metricool\Exceptions;
 use Exception;
 use Metricool\Bootstrap\App;
 use Metricool\Support\Utility\SanitizeUtility;
-use Metricool\Support\Helpers\Storages\EnvironmentConfig;
+use Metricool\Support\Helpers\Storages\LinksConfig;
 
 /**
  * Base class for exceptions that expose a localized message for the client.
@@ -60,12 +60,12 @@ abstract class AbstractLocalizedException extends Exception
      */
     final protected function defaultMessage(): string
     {
-        $env = App::getInstance()->get(EnvironmentConfig::class);
+        $links = App::getInstance()->get(LinksConfig::class);
 
         return sprintf(
             /* translators: %1$s is opening link and %2$s is closing link */
             __('Something went wrong. Please try again or %1$sleave a support message%2$s.', 'metricool'),
-            '<a href="' . $env->get('frontend.trusted_urls.new_support_ticket') . '" target="_blank" rel="noopener noreferrer">',
+            '<a href="' . $links->get('new_support_ticket') . '" target="_blank" rel="noopener noreferrer">',
             '</a>',
         );
     }

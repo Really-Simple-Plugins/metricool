@@ -53,7 +53,7 @@ const TrafficTab = () => {
                     isLoading={isLoading}
                     errorUpdateCount={errorUpdateCount}
                     refetch={refetch}
-                    supportTicketLink={pluginData.trusted_urls.new_support_ticket}
+                    supportTicketLink={pluginData.links.new_support_ticket}
                     emptyStateTitle={__("No Traffic data", "metricool")}
                     emptyStateDescription={__("There appears to be no Traffic data available right now.", "metricool")}
                 />

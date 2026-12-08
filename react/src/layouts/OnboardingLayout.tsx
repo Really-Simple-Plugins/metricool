@@ -88,7 +88,6 @@ export const OnboardingLayout = () => {
         ),
         (
             <ConnectBrandStep
-                setModalOpen={setSignInModalOpen}
                 resetSignInSteps={() => setActiveSignInStep(0)}
             />
         ),

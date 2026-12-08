@@ -35,7 +35,7 @@ const AuthorizedLayout = ({ children }: React.ComponentProps<"div">) => {
                             className={"gap-2! items-center"}
                         >
                             <Icon icon={"upsell"} className={"text-white"}/>
-                            {__("Upgrade", "metricool")}
+                            {__("View plans", "metricool")}
                         </Link>
                         )
                     )

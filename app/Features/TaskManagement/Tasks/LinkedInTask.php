@@ -14,7 +14,7 @@ class LinkedInTask extends AbstractTask
     /**
      * @inheritDoc
      */
-    protected bool $required = true;
+    protected bool $required = false;
 
     /**
      * @inheritDoc
@@ -23,9 +23,16 @@ class LinkedInTask extends AbstractTask
 
     private EnvironmentConfig $env;
 
+    /**
+     * Set the version here, not as a property default. A property default also
+     * applies to stored tasks.
+     *
+     * @version 1.0.1 The task is now dismissable.
+     */
     public function __construct(EnvironmentConfig $env)
     {
         $this->env = $env;
+        $this->version = '1.0.1';
     }
 
     /**
