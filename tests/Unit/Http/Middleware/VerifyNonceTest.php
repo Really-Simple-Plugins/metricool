@@ -30,7 +30,7 @@ class VerifyNonceTest extends AbstractTestCase
      * functions return the nonce unchanged, so a test can expect the nonce
      * that it sends.
      */
-    protected function setUpFunctionStubs(): void
+    protected function prepareTest(): void
     {
         Functions\when('sanitize_text_field')->returnArg();
         Functions\when('wp_unslash')->returnArg();

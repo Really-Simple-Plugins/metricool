@@ -21,9 +21,8 @@ abstract class AbstractTestCase extends PHPUnitTestCase
         parent::setUp();
         Monkey\setUp();
 
-        $this->stubTranslationFunctions();
-        $this->stubEscapeFunctions();
-        $this->setUpFunctionStubs();
+        $this->prepareTestsGlobally();
+        $this->prepareTest();
     }
 
     protected function tearDown(): void
@@ -33,30 +32,25 @@ abstract class AbstractTestCase extends PHPUnitTestCase
     }
 
     /**
-     * Override this method to stub the WordPress functions that each test of
-     * the child class needs, for example with `Functions\when()`. The method
-     * runs before each test. A test can replace a stub with its own
-     * `Functions\expect()`.
+     * Override this method to prepare each test of the child class, for
+     * example to stub WordPress functions with `Functions\when()`, to make
+     * Mockery objects or to make test data. The method runs before each test,
+     * after the global preparation, so it can replace a global stub. A test
+     * can also replace a stub with its own `Functions\expect()`.
      */
-    protected function setUpFunctionStubs(): void
+    protected function prepareTest(): void
     {
     }
 
     /**
-     * Makes the translation functions, such as `__()`, return the English
-     * text, so a test can compare a message with plain text.
-     */
-    private function stubTranslationFunctions(): void
-    {
-        Monkey\Functions\stubTranslationFunctions();
-    }
-
-    /**
-     * Makes the escape functions, such as `esc_html()`, escape the text with
+     * Prepares all unit tests. The translation functions, such as `__()`,
+     * return the English text, so a test can compare a message with plain
+     * text. The escape functions, such as `esc_html()`, escape the text with
      * plain PHP, so code that escapes text runs without WordPress.
      */
-    private function stubEscapeFunctions(): void
+    private function prepareTestsGlobally(): void
     {
+        Monkey\Functions\stubTranslationFunctions();
         Monkey\Functions\stubEscapeFunctions();
     }
 }
