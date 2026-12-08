@@ -80,8 +80,8 @@
         "quality": "vendor/bin/phpstan analyse --memory-limit=2048M",
         "quality:report": "vendor/bin/phpstan analyse --memory-limit=2048M > phpstan-report.txt",
         "quality:diagnose": "vendor/bin/phpstan diagnose --memory-limit=2048M",
-        "mess": "vendor/bin/phpmd app,bootstrap,metricool.php ansi phpmd.xml.dist",
-        "mess:report": "vendor/bin/phpmd app,bootstrap,metricool.php checkstyle phpmd.xml.dist --reportfile phpmd-checkstyle.xml",
+        "mess": "vendor/bin/phpmd app,bootstrap,metricool.php,tests ansi phpmd.xml.dist",
+        "mess:report": "vendor/bin/phpmd app,bootstrap,metricool.php,tests checkstyle phpmd.xml.dist --reportfile phpmd-checkstyle.xml",
         "test": "vendor/bin/phpunit --testsuite unit"
     },
     "minimum-stability": "alpha",
