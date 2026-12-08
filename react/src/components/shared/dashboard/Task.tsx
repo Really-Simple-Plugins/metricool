@@ -49,7 +49,7 @@ const Task = ({
     const taskIsDismissable = type === "optional" && ["open", "urgent"].includes(status);
 
     return (
-        <FlexContainer id={id} direction={"row"} className={"justify-between"}>
+        <FlexContainer id={`task-${id}`} direction={"row"} className={"justify-between"}>
             <FlexContainer direction={"row"} className={"items-center"}>
                 <TaskStatusBadge
                     status={status}
