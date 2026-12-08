@@ -78,6 +78,8 @@ Run these commands from the plugin root. All checks must pass before you open a 
 | - | - |
 | `composer lint` | PHP_CodeSniffer |
 | `composer quality` | PHPStan |
+| `composer mess` | PHP Mess Detector |
+| `composer test` | PHPUnit unit tests |
 
 ## Contribute
 
