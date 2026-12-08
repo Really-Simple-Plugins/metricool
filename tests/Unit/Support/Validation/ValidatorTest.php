@@ -9,68 +9,114 @@ use Metricool\Exceptions\ValidationException;
 use Metricool\Support\Validation\Validator;
 use Metricool\Tests\Unit\AbstractTestCase;
 
+/**
+ * Tests how {@see Validator} applies the rules to the request data and which
+ * errors it gives.
+ */
 class ValidatorTest extends AbstractTestCase
 {
+    /**
+     * `validate()` returns only the fields that have a rule. It removes the
+     * other fields, so unknown request data does not get to the code.
+     */
     public function testValidateReturnsOnlyFieldsWithRules(): void
     {
-        $validated = Validator::validate(
-            ['name' => 'Wim', 'unknown' => 'dropped'],
-            ['name' => 'required|string']
-        );
+        $data = ['name' => 'Wim', 'unknown' => 'dropped'];
+        $rules = ['name' => 'required|string'];
+
+        $validated = Validator::validate($data, $rules);
 
         $this->assertSame(['name' => 'Wim'], $validated);
     }
 
+    /**
+     * When the `required` rule fails, the validator does not check the other
+     * rules of the field. The field gets only the "required" error.
+     */
     public function testFailedRequiredRuleStopsOtherRules(): void
     {
         $validator = Validator::make(['password' => ''], ['password' => 'required|min:8']);
 
-        $this->assertSame(['password' => ['password is required.']], $validator->errors());
+        $errors = $validator->errors();
+
+        $this->assertSame(['password' => ['password is required.']], $errors);
     }
 
+    /**
+     * A field without the `required` rule can be empty. The validator does
+     * not check its other rules.
+     */
     public function testOptionalRulesSkipEmptyValues(): void
     {
         $validator = Validator::make(['website' => ''], ['website' => 'url|min:8']);
 
-        $this->assertTrue($validator->passes());
+        $passes = $validator->passes();
+
+        $this->assertTrue($passes);
     }
 
+    /**
+     * When more rules of a field fail, the field gets one error for each
+     * failed rule.
+     */
     public function testAllFailedOptionalRulesAreReported(): void
     {
         $validator = Validator::make(['code' => 'abc'], ['code' => 'min:5|in:countries,referers']);
+        $expectedErrors = [
+            'code' => ['code must be at least 5.', 'code is invalid.'],
+        ];
 
-        $this->assertSame(
-            ['code' => ['code must be at least 5.', 'code is invalid.']],
-            $validator->errors()
-        );
+        $errors = $validator->errors();
+
+        $this->assertSame($expectedErrors, $errors);
     }
 
+    /**
+     * The `email` rule uses the WordPress function `is_email()` for the check.
+     */
     public function testEmailRuleUsesWordPressCheck(): void
     {
         $email = 'not-an-email';
         Functions\expect('is_email')->once()->with($email)->andReturn(false);
-
         $validator = Validator::make(['email' => $email], ['email' => 'email']);
 
-        $this->assertSame(['email' => ['email must be a valid email address.']], $validator->errors());
+        $errors = $validator->errors();
+
+        $this->assertSame(['email' => ['email must be a valid email address.']], $errors);
     }
 
+    /**
+     * `requiredIf` makes a field required only when the other field has the
+     * given value.
+     */
     public function testRequiredIfOnlyAppliesWhenOtherFieldMatches(): void
     {
         $rules = ['alternativeEmail' => 'requiredIf:sendToAlternativeEmail,true'];
+        $withoutAlternativeEmail = Validator::make(['sendToAlternativeEmail' => false], $rules);
+        $withAlternativeEmail = Validator::make(['sendToAlternativeEmail' => true], $rules);
 
-        $this->assertTrue(Validator::make(['sendToAlternativeEmail' => false], $rules)->passes());
-        $this->assertTrue(Validator::make(['sendToAlternativeEmail' => true], $rules)->fails());
+        $this->assertTrue($withoutAlternativeEmail->passes());
+        $this->assertTrue($withAlternativeEmail->fails());
     }
 
+    /**
+     * The `matches` rule passes only when the field has the same value as the
+     * other field.
+     */
     public function testMatchesRuleComparesWithOtherField(): void
     {
         $rules = ['passwordConfirmation' => 'matches:password'];
+        $samePasswords = ['password' => 'secret', 'passwordConfirmation' => 'secret'];
+        $differentPasswords = ['password' => 'secret', 'passwordConfirmation' => 'other'];
 
-        $this->assertTrue(Validator::make(['password' => 'secret', 'passwordConfirmation' => 'secret'], $rules)->passes());
-        $this->assertTrue(Validator::make(['password' => 'secret', 'passwordConfirmation' => 'other'], $rules)->fails());
+        $this->assertTrue(Validator::make($samePasswords, $rules)->passes());
+        $this->assertTrue(Validator::make($differentPasswords, $rules)->fails());
     }
 
+    /**
+     * When the data is not valid, `validate()` throws a
+     * {@see ValidationException} that contains the errors.
+     */
     public function testValidateThrowsExceptionWithErrors(): void
     {
         try {
@@ -81,22 +127,37 @@ class ValidatorTest extends AbstractTestCase
         }
     }
 
+    /**
+     * A rule name without a rule class is a developer error. The validator
+     * throws an exception and does not skip the rule.
+     */
     public function testUnknownRuleThrowsException(): void
     {
+        $validator = Validator::make(['name' => 'Wim'], ['name' => 'doesNotExist']);
+
         $this->expectException(\InvalidArgumentException::class);
 
-        Validator::make(['name' => 'Wim'], ['name' => 'doesNotExist'])->passes();
+        $validator->passes();
     }
 
     /**
+     * Null, a whitespace string and an empty array are empty. False, '0' and
+     * 0 are values.
+     *
      * @dataProvider emptyValueProvider
      * @param mixed $value
      */
     public function testIsEmptyValue($value, bool $expectedEmpty): void
     {
-        $this->assertSame($expectedEmpty, Validator::isEmptyValue($value));
+        $isEmpty = Validator::isEmptyValue($value);
+
+        $this->assertSame($expectedEmpty, $isEmpty);
     }
 
+    /**
+     * @return array<string, array{mixed, bool}> The value and whether the
+     * validator must see it as empty.
+     */
     public function emptyValueProvider(): array
     {
         return [
