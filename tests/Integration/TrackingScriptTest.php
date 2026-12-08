@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Metricool\Tests\Integration;
 
 use Metricool\Services\TrackingScriptService;
+use WP_UnitTestCase;
 
 /**
  * Checks the tracking script output on the frontend.
  */
-class TrackingScriptTest extends \WP_UnitTestCase
+class TrackingScriptTest extends WP_UnitTestCase
 {
     private const HANDLE = 'metricool_tracking_script';
     private const TRACKING_HASH = 'abc123';

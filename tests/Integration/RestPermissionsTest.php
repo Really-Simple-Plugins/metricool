@@ -6,13 +6,15 @@ namespace Metricool\Tests\Integration;
 
 use Metricool\Bootstrap\App;
 use Metricool\Services\CapabilityService;
+use WP_REST_Request;
+use WP_UnitTestCase;
 
 /**
  * Checks the REST permission and nonce rules against real WordPress. Unit
  * tests mock current_user_can() and wp_verify_nonce(), so they cannot prove
  * this behaviour.
  */
-class RestPermissionsTest extends \WP_UnitTestCase
+class RestPermissionsTest extends WP_UnitTestCase
 {
     private const HTTP_OK = 200;
     private const HTTP_UNAUTHORIZED = 401;
@@ -38,7 +40,7 @@ class RestPermissionsTest extends \WP_UnitTestCase
     {
         wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
 
-        $response = rest_do_request(new \WP_REST_Request('GET', self::READ_ROUTE));
+        $response = rest_do_request(new WP_REST_Request('GET', self::READ_ROUTE));
 
         $this->assertSame(self::HTTP_OK, $response->get_status());
     }
@@ -47,7 +49,7 @@ class RestPermissionsTest extends \WP_UnitTestCase
     {
         wp_set_current_user(self::factory()->user->create(['role' => 'editor']));
 
-        $response = rest_do_request(new \WP_REST_Request('GET', self::READ_ROUTE));
+        $response = rest_do_request(new WP_REST_Request('GET', self::READ_ROUTE));
 
         $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
     }
@@ -56,7 +58,7 @@ class RestPermissionsTest extends \WP_UnitTestCase
     {
         wp_set_current_user(0);
 
-        $response = rest_do_request(new \WP_REST_Request('GET', self::READ_ROUTE));
+        $response = rest_do_request(new WP_REST_Request('GET', self::READ_ROUTE));
 
         $this->assertSame(self::HTTP_UNAUTHORIZED, $response->get_status());
     }
@@ -95,9 +97,9 @@ class RestPermissionsTest extends \WP_UnitTestCase
         $this->assertSame('Plugin not found', $response->get_data()['message']);
     }
 
-    private function postJsonRequest(string $route, array $body): \WP_REST_Request
+    private function postJsonRequest(string $route, array $body): WP_REST_Request
     {
-        $request = new \WP_REST_Request('POST', $route);
+        $request = new WP_REST_Request('POST', $route);
         $request->set_header('Content-Type', 'application/json');
         $request->set_body(wp_json_encode($body));
 
