@@ -9,9 +9,18 @@ use Metricool\Http\Middleware\VerifyNonce;
 use Metricool\Tests\Unit\AbstractTestCase;
 use Mockery;
 
+/**
+ * Tests that {@see VerifyNonce} checks the nonce only for requests that
+ * change data.
+ */
 class VerifyNonceTest extends AbstractTestCase
 {
+    /**
+     * The value that `wp_verify_nonce()` returns for a nonce that the site
+     * made in the last 12 hours.
+     */
     private const NONCE_VALID_IN_CURRENT_TICK = 1;
+    private const NONCE_ACTION = 'metricool_nonce';
     private const NEXT_HANDLER_RESULT = 'next';
     private const HTTP_FORBIDDEN = 403;
 
@@ -26,44 +35,67 @@ class VerifyNonceTest extends AbstractTestCase
         Functions\when('wp_unslash')->returnArg();
     }
 
+    /**
+     * A GET request goes to the next handler without a nonce check. The
+     * request has a string nonce, because the nonce check also rejects a
+     * nonce that is not a string.
+     */
     public function testGetRequestSkipsNonceCheck(): void
     {
         Functions\expect('wp_verify_nonce')->never();
+        $middleware = new VerifyNonce();
+        $request = $this->mockRequest('GET', 'invalid');
 
-        $response = (new VerifyNonce())->handle($this->mockRequest('GET', 'invalid'), $this->makeNextHandler());
-
-        $this->assertSame(self::NEXT_HANDLER_RESULT, $response);
-    }
-
-    public function testPostWithValidNonceCallsNext(): void
-    {
-        $nonce = 'valid';
-        Functions\expect('wp_verify_nonce')->once()->with($nonce, 'metricool_nonce')->andReturn(self::NONCE_VALID_IN_CURRENT_TICK);
-
-        $response = (new VerifyNonce())->handle($this->mockRequest('POST', $nonce), $this->makeNextHandler());
+        $response = $middleware->handle($request, $this->makeNextHandler());
 
         $this->assertSame(self::NEXT_HANDLER_RESULT, $response);
     }
 
     /**
+     * A POST request with a valid nonce goes to the next handler.
+     */
+    public function testPostWithValidNonceCallsNext(): void
+    {
+        $nonce = 'valid';
+        Functions\expect('wp_verify_nonce')
+            ->once()
+            ->with($nonce, self::NONCE_ACTION)
+            ->andReturn(self::NONCE_VALID_IN_CURRENT_TICK);
+        $middleware = new VerifyNonce();
+        $request = $this->mockRequest('POST', $nonce);
+
+        $response = $middleware->handle($request, $this->makeNextHandler());
+
+        $this->assertSame(self::NEXT_HANDLER_RESULT, $response);
+    }
+
+    /**
+     * A request that changes data and has no valid nonce gets a 403 response.
+     * The next handler does not run.
+     *
      * @dataProvider rejectedRequestProvider
      * @param mixed $nonce
      */
     public function testModifyingRequestWithoutValidNonceIsForbidden(string $method, $nonce): void
     {
         Functions\when('wp_verify_nonce')->justReturn(false);
-
+        $middleware = new VerifyNonce();
+        $request = $this->mockRequest($method, $nonce);
         $next = function (): void {
             $this->fail('The middleware must not call the next handler.');
         };
 
-        $response = (new VerifyNonce())->handle($this->mockRequest($method, $nonce), $next);
+        $response = $middleware->handle($request, $next);
 
         $this->assertInstanceOf(\WP_REST_Response::class, $response);
         $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
         $this->assertSame('Forbidden', $response->get_data()['message']);
     }
 
+    /**
+     * @return array<string, array{string, mixed}> The HTTP method and the
+     * nonce of each request that the middleware must reject.
+     */
     public function rejectedRequestProvider(): array
     {
         return [
@@ -87,6 +119,10 @@ class VerifyNonceTest extends AbstractTestCase
         return $request;
     }
 
+    /**
+     * Makes a next handler that returns {@see NEXT_HANDLER_RESULT}, so a test
+     * can see that the middleware called it.
+     */
     private function makeNextHandler(): callable
     {
         return function (): string {
