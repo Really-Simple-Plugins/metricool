@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Metricool\Tests\Unit\Support\Builders;
 
 use Brain\Monkey\Functions;
+use DateTimeZone;
 use Metricool\Http\Metricool\DTOs\TimelineDTO;
 use Metricool\Support\Builders\StatsTimelineBuilder;
+use Metricool\Support\Helpers\Collection;
 use Metricool\Tests\Unit\AbstractTestCase;
 
 /**
@@ -33,23 +35,23 @@ class StatsTimelineBuilderTest extends AbstractTestCase
      */
     public function testBuildCombinesMetricsPerTimestamp(): void
     {
-        Functions\when('wp_timezone')->justReturn(new \DateTimeZone('UTC'));
+        Functions\when('wp_timezone')->justReturn(new DateTimeZone('UTC'));
         $metrics = [
             'visits' => [
                 'name' => 'visits',
                 'label' => 'Visits',
-                'results' => [
+                'results' => new Collection([
                     new TimelineDTO(self::FIRST_DAY_MS, 10),
                     new TimelineDTO(self::SECOND_DAY_MS, 12),
-                ],
+                ]),
                 'useInTimeline' => true,
             ],
             'pageViews' => [
                 'name' => 'pageViews',
                 'label' => 'Page views',
-                'results' => [
+                'results' => new Collection([
                     new TimelineDTO(self::SECOND_DAY_MS, 30),
-                ],
+                ]),
                 'useInTimeline' => true,
             ],
         ];
@@ -82,12 +84,12 @@ class StatsTimelineBuilderTest extends AbstractTestCase
      */
     public function testLabelUsesSiteTimezone(): void
     {
-        Functions\when('wp_timezone')->justReturn(new \DateTimeZone('America/New_York'));
+        Functions\when('wp_timezone')->justReturn(new DateTimeZone('America/New_York'));
         $metrics = [
             'visits' => [
                 'name' => 'visits',
                 'label' => 'Visits',
-                'results' => [new TimelineDTO(self::FIRST_DAY_MS, 1)],
+                'results' => new Collection([new TimelineDTO(self::FIRST_DAY_MS, 1)]),
                 'useInTimeline' => true,
             ],
         ];
