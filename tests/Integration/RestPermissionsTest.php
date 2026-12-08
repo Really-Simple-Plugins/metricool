@@ -24,7 +24,15 @@ class RestPermissionsTest extends WP_UnitTestCase
     private const WRITE_ROUTE = '/metricool/v1/do_plugin_action';
     private const CAPABILITY = 'metricool_manage';
 
-    public function set_up(): void
+    /**
+     * WP_UnitTestCase runs this method before each test. It gives the default
+     * roles the manage capability, as the plugin activation does. The method
+     * name must be the same as in WordPress, so the camelCase rules do not
+     * apply.
+     *
+     * @SuppressWarnings("PHPMD.CamelCaseMethodName")
+     */
+    public function set_up(): void // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- WordPress method name.
     {
         parent::set_up();
         App::getInstance()->get(CapabilityService::class)->addSiteCapability(self::CAPABILITY);

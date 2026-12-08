@@ -15,7 +15,15 @@ class TrackingScriptTest extends WP_UnitTestCase
     private const HANDLE = 'metricool_tracking_script';
     private const TRACKING_HASH = 'abc123';
 
-    public function set_up(): void
+    /**
+     * WP_UnitTestCase runs this method before each test. It removes the
+     * registered scripts, so each test starts without the tracking script. The
+     * method name must be the same as in WordPress, so the camelCase rules do
+     * not apply.
+     *
+     * @SuppressWarnings("PHPMD.CamelCaseMethodName")
+     */
+    public function set_up(): void // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- WordPress method name.
     {
         parent::set_up();
         $GLOBALS['wp_scripts'] = null;
