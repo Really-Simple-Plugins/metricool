@@ -7,26 +7,53 @@ namespace Metricool\Tests\Unit\Support\Helpers;
 use Metricool\Support\Helpers\Collection;
 use Metricool\Tests\Unit\AbstractTestCase;
 
+/**
+ * Tests the {@see Collection} methods that the plugin uses to sort and filter
+ * statistics.
+ */
 class CollectionTest extends AbstractTestCase
 {
+    /**
+     * An empty collection has no first item, so `first()` returns null.
+     */
     public function testFirstReturnsNullForEmptyCollection(): void
     {
-        $this->assertNull((new Collection())->first());
+        $collection = new Collection();
+
+        $firstItem = $collection->first();
+
+        $this->assertNull($firstItem);
     }
 
+    /**
+     * `first()` returns the item at the start of the collection.
+     */
     public function testFirstReturnsFirstItem(): void
     {
-        $this->assertSame('a', (new Collection(['a', 'b']))->first());
+        $collection = new Collection(['a', 'b']);
+
+        $firstItem = $collection->first();
+
+        $this->assertSame('a', $firstItem);
     }
 
+    /**
+     * `take()` returns a new collection and does not change the original
+     * collection.
+     */
     public function testTakeReturnsNewCollection(): void
     {
         $collection = new Collection([1, 2, 3]);
 
-        $this->assertSame([1, 2], $collection->take(2)->all());
+        $firstTwoItems = $collection->take(2);
+
+        $this->assertSame([1, 2], $firstTwoItems->all());
         $this->assertSame(3, $collection->count());
     }
 
+    /**
+     * `sortByDesc()` puts the item with the highest value of the field first.
+     */
     public function testSortByDescOrdersItemsByFieldValue(): void
     {
         $collection = new Collection([
@@ -40,18 +67,30 @@ class CollectionTest extends AbstractTestCase
         $this->assertSame(['b', 'c', 'a'], array_column($sorted->all(), 'name'));
     }
 
+    /**
+     * Without a callback, `filter()` removes the falsy items and keeps the
+     * keys of the other items.
+     */
     public function testFilterWithoutCallbackRemovesFalsyItems(): void
     {
-        $this->assertSame([0 => 'a', 2 => 'b'], (new Collection(['a', '', 'b', null]))->filter()->all());
+        $collection = new Collection(['a', '', 'b', null]);
+
+        $filtered = $collection->filter();
+
+        $this->assertSame([0 => 'a', 2 => 'b'], $filtered->all());
     }
 
+    /**
+     * `filter()` gives the value and the key of each item to the callback.
+     */
     public function testFilterPassesValueAndKey(): void
     {
         $collection = new Collection(['keep' => 1, 'drop' => 2, 'other' => 1]);
-
-        $filtered = $collection->filter(function (int $value, string $key): bool {
+        $keepOnlyKeyWithValueOne = function (int $value, string $key): bool {
             return $key === 'keep' && $value === 1;
-        });
+        };
+
+        $filtered = $collection->filter($keepOnlyKeyWithValueOne);
 
         $this->assertSame(['keep' => 1], $filtered->all());
     }
