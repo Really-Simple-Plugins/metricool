@@ -22,20 +22,36 @@ declare(strict_types=1);
  *
  * The stub has only the methods that the unit tests use. The integration
  * suite loads WordPress and uses the real class.
+ *
+ * The class and method names must be the same as in WordPress, so the
+ * PHPMD naming rules do not apply.
+ *
+ * @SuppressWarnings("PHPMD.CamelCaseClassName")
+ * @SuppressWarnings("PHPMD.CamelCaseMethodName")
  */
 class WP_REST_Response
 {
     private const HTTP_OK = 200;
 
+    /**
+     * @var mixed
+     */
     private $data;
+
     private int $status;
 
+    /**
+     * @param mixed $data
+     */
     public function __construct($data = null, int $status = self::HTTP_OK)
     {
         $this->data = $data;
         $this->status = $status;
     }
 
+    /**
+     * @return mixed
+     */
     public function get_data()
     {
         return $this->data;
