@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Metricool\Tests\Unit\Http\Middleware;
 
-use Brain\Monkey\Functions;
-use Metricool\Http\Middleware\VerifyNonce;
-use Metricool\Tests\Unit\AbstractTestCase;
 use Mockery;
+use Brain\Monkey\Functions;
+use Metricool\Tests\Unit\AbstractTestCase;
+use Metricool\Http\Middleware\VerifyNonce;
 
 /**
  * Tests that {@see VerifyNonce} checks the nonce only for requests that
@@ -44,6 +44,7 @@ class VerifyNonceTest extends AbstractTestCase
     public function testGetRequestSkipsNonceCheck(): void
     {
         Functions\expect('wp_verify_nonce')->never();
+
         $middleware = new VerifyNonce();
         $request = $this->mockRequest('GET', 'invalid');
 
@@ -57,15 +58,18 @@ class VerifyNonceTest extends AbstractTestCase
      */
     public function testPostWithValidNonceCallsNext(): void
     {
-        $nonce = 'valid';
+        $mockValidNonce = 'valid';
+
         Functions\expect('wp_verify_nonce')
             ->once()
-            ->with($nonce, self::NONCE_ACTION)
+            ->with($mockValidNonce, self::NONCE_ACTION)
             ->andReturn(self::NONCE_VALID_IN_CURRENT_TICK);
-        $middleware = new VerifyNonce();
-        $request = $this->mockRequest('POST', $nonce);
 
-        $response = $middleware->handle($request, $this->makeNextHandler());
+        $middleware = new VerifyNonce();
+        $response = $middleware->handle(
+            $this->mockRequest('POST', $mockValidNonce),
+            $this->makeNextHandler(),
+        );
 
         $this->assertSame(self::NEXT_HANDLER_RESULT, $response);
     }
@@ -75,17 +79,18 @@ class VerifyNonceTest extends AbstractTestCase
      * The next handler does not run.
      *
      * @dataProvider rejectedRequestProvider
-     * @param mixed $nonce
+     * @param mixed $mockNonceValue Has the value of the validity it mocks
      */
-    public function testModifyingRequestWithoutValidNonceIsForbidden(string $method, $nonce): void
+    public function testModifyingRequestWithoutValidNonceIsForbidden(string $method, $mockNonceValue): void
     {
         Functions\when('wp_verify_nonce')->justReturn(false);
-        $middleware = new VerifyNonce();
-        $request = $this->mockRequest($method, $nonce);
+
+        $request = $this->mockRequest($method, $mockNonceValue);
         $next = function (): void {
             $this->fail('The middleware must not call the next handler.');
         };
 
+        $middleware = new VerifyNonce();
         $response = $middleware->handle($request, $next);
 
         $this->assertInstanceOf(\WP_REST_Response::class, $response);
