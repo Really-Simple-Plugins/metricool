@@ -10,6 +10,9 @@ parameters:
         - tests
     bootstrapFiles:
         - vendor/_scoped/scoper-autoload.php
+    # The integration tests extend WP_UnitTestCase from the WordPress test library.
+    scanDirectories:
+        - vendor/wp-phpunit/wp-phpunit/includes
     reportUnmatchedIgnoredErrors: false
     ignoreErrors:
         # Ignore errors for add_action and add_filter callbacks that have a return type declared
