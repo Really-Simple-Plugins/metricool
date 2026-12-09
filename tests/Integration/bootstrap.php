@@ -11,8 +11,11 @@ declare(strict_types=1);
 // Composer autoloader must be loaded before WP_PHPUNIT__DIR will be available
 require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
 
+// Store the directory used by wp-phpunit during testing
+$testDir = getenv('WP_PHPUNIT__DIR');
+
 // Give access to tests_add_filter() function.
-require_once getenv('WP_PHPUNIT__DIR') . '/includes/functions.php';
+require_once $testDir . '/includes/functions.php';
 
 // Boot the plugin we're about to test
 tests_add_filter('muplugins_loaded', static function (): void {
@@ -20,4 +23,4 @@ tests_add_filter('muplugins_loaded', static function (): void {
 });
 
 // Start up the WP testing environment.
-require_once $testsDir . '/includes/bootstrap.php';
+require_once $testDir . '/includes/bootstrap.php';
