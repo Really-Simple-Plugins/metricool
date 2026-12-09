@@ -24,6 +24,6 @@ $table_prefix = 'wptests_';
 define('WP_TESTS_DOMAIN', 'example.org');
 define('WP_TESTS_EMAIL', 'admin@example.org');
 define('WP_TESTS_TITLE', 'Metricool tests');
-define('WP_PHP_BINARY', 'php');
+define('WP_PHP_BINARY', PHP_BINARY);
 define('WPLANG', '');
 define('WP_DEBUG', true);
