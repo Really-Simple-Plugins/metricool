@@ -46,24 +46,27 @@ phpunit:integration:
     WP_TESTS_DB_HOST: mariadb
     WP_VERSION: latest
     WP_CORE_DIR: /tmp/wordpress
-  script:
+  before_script:
+    - !reference [.php_setup, before_script]
+    # WordPress connects to MariaDB with mysqli
     - docker-php-ext-install -j"$(nproc)" mysqli > /dev/null
+  script:
+    # Change "latest" to a version number, for example 6.8 or 6.7.1
     - |
       if [ "$WP_VERSION" = latest ]; then
         WP_VERSION=$(curl -sSf https://api.wordpress.org/core/version-check/1.7/ | php -r 'echo json_decode(stream_get_contents(STDIN))->offers[0]->version;')
       fi
-      # wordpress.org publishes x.y.0 as x.y; wp-phpunit tags it as x.y.0
-      case "$WP_VERSION" in
-        *.*.0) WP_ARCHIVE="wordpress-${WP_VERSION%.0}" ;;
-        *) WP_ARCHIVE="wordpress-$WP_VERSION" ;;
-      esac
-      mkdir -p "$WP_CORE_DIR"
-      curl -sSfL "https://wordpress.org/$WP_ARCHIVE.tar.gz" | tar xz --strip-components=1 -C "$WP_CORE_DIR"
-    # The WordPress test library must match the WordPress version
+    # wordpress.org names a release x.y (no .0). wp-phpunit always uses x.y.z.
     - |
       case "$WP_VERSION" in
-        *.*.*) composer require --dev --no-interaction --no-progress --quiet -W "wp-phpunit/wp-phpunit:$WP_VERSION" ;;
-        *) composer require --dev --no-interaction --no-progress --quiet -W "wp-phpunit/wp-phpunit:$WP_VERSION.0" ;;
+        *.*.0) WP_ARCHIVE_VERSION="${WP_VERSION%.0}"; WP_PHPUNIT_VERSION="$WP_VERSION" ;;
+        *.*.*) WP_ARCHIVE_VERSION="$WP_VERSION"; WP_PHPUNIT_VERSION="$WP_VERSION" ;;
+        *) WP_ARCHIVE_VERSION="$WP_VERSION"; WP_PHPUNIT_VERSION="$WP_VERSION.0" ;;
       esac
+    # Install WordPress core in the ABSPATH of tests/Integration/wp-config.php
+    - mkdir -p "$WP_CORE_DIR"
+    - curl -sSfL "https://wordpress.org/wordpress-$WP_ARCHIVE_VERSION.tar.gz" | tar xz --strip-components=1 -C "$WP_CORE_DIR"
+    # Install the test library for the same WordPress version, then run the tests
+    - composer require --dev --no-interaction --no-progress --quiet -W "wp-phpunit/wp-phpunit:$WP_PHPUNIT_VERSION"
     - vendor/bin/phpunit -c phpunit-integration.xml.dist
 # --- End of phpunit:integration
