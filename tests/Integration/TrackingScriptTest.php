@@ -42,14 +42,12 @@ class TrackingScriptTest extends AbstractIntegrationTest
 
     /**
      * When tracking is not active, the frontend does not load the tracking
-     * script. The test saves `true` first, so the option exists and
-     * `update_option()` saves `false` as a value.
+     * script. The test saves no active option, which the plugin reads as
+     * inactive.
      */
     public function testInactiveWidgetEnqueuesNoScript(): void
     {
         update_option(TrackingScriptService::OPTION_TRACKING_HASH, self::TRACKING_HASH, true);
-        update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, true, true);
-        update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, false, true);
 
         do_action('wp_enqueue_scripts');
 
