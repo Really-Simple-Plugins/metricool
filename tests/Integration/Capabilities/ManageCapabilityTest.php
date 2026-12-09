@@ -24,4 +24,19 @@ class ManageCapabilityTest extends AbstractIntegrationTest
         $this->assertTrue(get_role('administrator')->has_cap(self::CAPABILITY));
         $this->assertFalse(get_role('editor')->has_cap(self::CAPABILITY));
     }
+
+    /**
+     * An upgrade from a version before 2.0 gives the manage capability to the
+     * administrator role.
+     */
+    public function testUpgradeFromVersionBeforeTwoGivesTheManageCapability(): void
+    {
+        $versionBeforeTwo = '1.9.0';
+
+        get_role('administrator')->remove_cap(self::CAPABILITY);
+
+        $this->upgradeFrom($versionBeforeTwo);
+
+        $this->assertTrue(get_role('administrator')->has_cap(self::CAPABILITY));
+    }
 }
