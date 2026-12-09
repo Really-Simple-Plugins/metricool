@@ -26,8 +26,9 @@ phpunit:unit:
 #
 # @uses .php_setup PHP, Composer and the project dependencies.
 # @uses .manual_mr_rules Manual job in merge request pipelines only.
-# @variable WP_VERSION WordPress core version, for example 6.6 or 6.6.2. The
-#           default is latest.
+# @variable WP_VERSION WordPress core version: minimum (the "Requires at least"
+#           value in metricool.php), latest, or a version number, for example
+#           6.6.2. The matrix runs the job for minimum and latest.
 ##
 phpunit:integration:
   stage: test
@@ -42,18 +43,21 @@ phpunit:integration:
     MARIADB_ROOT_PASSWORD: root
     MARIADB_DATABASE: wordpress_test
     WP_TESTS_DB_HOST: mariadb
-    WP_VERSION: latest
     WP_CORE_DIR: /tmp/wordpress
   before_script:
     - !reference [.php_setup, before_script]
     # WordPress connects to MariaDB with mysqli
     - docker-php-ext-install -j"$(nproc)" mysqli > /dev/null
+  parallel:
+    matrix:
+      - WP_VERSION: [minimum, latest]
   script:
-    # Change "latest" to a version number, for example 6.8 or 6.7.1
+    # Change "minimum" or "latest" to a version number, for example 6.6 or 6.7.1
     - |
-      if [ "$WP_VERSION" = latest ]; then
-        WP_VERSION=$(curl -sSf https://api.wordpress.org/core/version-check/1.7/ | php -r 'echo json_decode(stream_get_contents(STDIN))->offers[0]->version;')
-      fi
+      case "$WP_VERSION" in
+        minimum) WP_VERSION=$(sed -n 's/^ \* Requires at least: *//p' metricool.php) ;;
+        latest) WP_VERSION=$(curl -sSf https://api.wordpress.org/core/version-check/1.7/ | php -r 'echo json_decode(stream_get_contents(STDIN))->offers[0]->version;') ;;
+      esac
     # wordpress.org names a release x.y (no .0). wp-phpunit always uses x.y.z.
     - |
       case "$WP_VERSION" in
