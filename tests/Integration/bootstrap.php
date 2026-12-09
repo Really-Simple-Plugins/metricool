@@ -8,16 +8,16 @@
 
 declare(strict_types=1);
 
-// wp-phpunit needs the Composer autoloader before WordPress loads.
-// metricool.php loads the scoped autoloader when the plugin loads.
+// Composer autoloader must be loaded before WP_PHPUNIT__DIR will be available
 require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
 
-$testsDir = getenv('WP_PHPUNIT__DIR');
+// Give access to tests_add_filter() function.
+require_once getenv('WP_PHPUNIT__DIR') . '/includes/functions.php';
 
-require_once $testsDir . '/includes/functions.php';
-
+// Boot the plugin we're about to test
 tests_add_filter('muplugins_loaded', static function (): void {
     require dirname(__DIR__, 2) . '/metricool.php';
 });
 
+// Start up the WP testing environment.
 require_once $testsDir . '/includes/bootstrap.php';
