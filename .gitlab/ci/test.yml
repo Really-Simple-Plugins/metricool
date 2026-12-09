@@ -23,8 +23,8 @@ phpunit:unit:
 #
 # The job downloads the WordPress core version in WP_VERSION and installs the
 # matching wp-phpunit version. The job sets only the database host. The other
-# database values are the defaults in phpunit-integration.xml.dist. The job is
-# manual and optional, so it does not block the merge.
+# values are in tests/Integration/wp-config.php. The job is manual and
+# optional, so it does not block the merge.
 #
 # @uses .php_setup PHP, Composer and the project dependencies.
 # @uses .manual_mr_rules Manual job in merge request pipelines only.
@@ -40,7 +40,7 @@ phpunit:integration:
     - name: mariadb:11
       alias: mariadb
   variables:
-    # Same database and password as the defaults in phpunit-integration.xml.dist
+    # Same database, password and core directory as in tests/Integration/wp-config.php
     MARIADB_ROOT_PASSWORD: root
     MARIADB_DATABASE: wordpress_test
     WP_TESTS_DB_HOST: mariadb

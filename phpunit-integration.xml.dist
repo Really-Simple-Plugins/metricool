@@ -11,12 +11,6 @@
         </testsuite>
     </testsuites>
     <php>
-        <!-- Values for a local run. Environment variables with the same names override them. -->
         <env name="WP_PHPUNIT__TESTS_CONFIG" value="tests/Integration/wp-config.php"/>
-        <env name="WP_CORE_DIR" value="/tmp/wordpress"/>
-        <env name="WP_TESTS_DB_NAME" value="wordpress_test"/>
-        <env name="WP_TESTS_DB_USER" value="root"/>
-        <env name="WP_TESTS_DB_PASSWORD" value="root"/>
-        <env name="WP_TESTS_DB_HOST" value="127.0.0.1"/>
     </php>
 </phpunit>

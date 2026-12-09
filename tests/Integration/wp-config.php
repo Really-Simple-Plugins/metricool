@@ -4,16 +4,25 @@
 
 /**
  * The wp-config.php of the WordPress install that the integration tests
- * use. phpunit-integration.xml.dist gives the default values. Environment
- * variables with the same names override them.
+ * use. The values are for a local run. Only the values in the CI section
+ * below can change with an environment variable.
  */
 
-define('ABSPATH', getenv('WP_CORE_DIR') . '/');
+/*
+ * Values that the phpunit:integration job in .gitlab/ci/test.yml sets.
+ *
+ * WP_TESTS_DB_HOST: in CI, the database runs in the "mariadb" service
+ * container, not on 127.0.0.1.
+ */
+define('DB_HOST', getenv('WP_TESTS_DB_HOST') ?: '127.0.0.1');
 
-define('DB_NAME', getenv('WP_TESTS_DB_NAME'));
-define('DB_USER', getenv('WP_TESTS_DB_USER'));
-define('DB_PASSWORD', getenv('WP_TESTS_DB_PASSWORD'));
-define('DB_HOST', getenv('WP_TESTS_DB_HOST'));
+// The CI job downloads WordPress core to the same directory (WP_CORE_DIR).
+define('ABSPATH', '/tmp/wordpress/');
+
+// The CI job creates a MariaDB database with the same name and password.
+define('DB_NAME', 'wordpress_test');
+define('DB_USER', 'root');
+define('DB_PASSWORD', 'root');
 define('DB_CHARSET', 'utf8mb4');
 define('DB_COLLATE', '');
 
