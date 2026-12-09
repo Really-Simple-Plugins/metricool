@@ -46,11 +46,15 @@ class RestPermissionsTest extends AbstractIntegrationTest
      */
     public function testAdministratorCanReadRoute(): void
     {
-        $administratorId = self::factory()->user->create(['role' => 'administrator']);
+        $administratorId = self::factory()->user->create([
+            'role' => 'administrator',
+        ]);
 
         wp_set_current_user($administratorId);
 
-        $response = rest_do_request(new WP_REST_Request('GET', self::READ_ROUTE));
+        $response = rest_do_request(
+            new WP_REST_Request('GET', self::READ_ROUTE),
+        );
 
         $this->assertSame(self::HTTP_OK, $response->get_status());
     }
@@ -77,7 +81,6 @@ class RestPermissionsTest extends AbstractIntegrationTest
     public function testVisitorCannotReadRoute(): void
     {
         $visitorId = 0;
-
         wp_set_current_user($visitorId);
 
         $response = rest_do_request(new WP_REST_Request('GET', self::READ_ROUTE));
