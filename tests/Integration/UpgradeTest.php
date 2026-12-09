@@ -46,10 +46,11 @@ class UpgradeTest extends AbstractIntegrationTest
      */
     public function testMigrationKeepsExistingTrackingHash(): void
     {
+        $legacyHash = 'legacy-hash';
         $currentHash = 'current-hash';
 
         delete_option(self::VERSION_OPTION);
-        update_option(self::LEGACY_HASH_OPTION, 'legacy-hash', false);
+        update_option(self::LEGACY_HASH_OPTION, $legacyHash, false);
         update_option(TrackingScriptService::OPTION_TRACKING_HASH, $currentHash, true);
 
         $this->fireUpgradeCheck();

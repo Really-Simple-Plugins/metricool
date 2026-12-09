@@ -60,7 +60,9 @@ class TrackingScriptTest extends AbstractIntegrationTest
      */
     public function testHashIsEscapedForScriptContext(): void
     {
-        update_option(TrackingScriptService::OPTION_TRACKING_HASH, '</script><script>alert(1)</script>', true);
+        $hashWithScriptTag = '</script><script>alert(1)</script>';
+
+        update_option(TrackingScriptService::OPTION_TRACKING_HASH, $hashWithScriptTag, true);
         update_option(TrackingScriptService::OPTION_TRACKING_ACTIVE, true, true);
 
         do_action('wp_enqueue_scripts');
