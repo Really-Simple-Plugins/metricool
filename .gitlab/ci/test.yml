@@ -21,10 +21,8 @@ phpunit:unit:
 ##
 # Runs the integration tests with wp-phpunit, WordPress core and MariaDB.
 #
-# The job downloads the WordPress core version in WP_VERSION and installs the
-# matching wp-phpunit version. The job sets only the database host. The other
-# values are in tests/Integration/wp-config.php. The job is manual and
-# optional, so it does not block the merge.
+# The values of the test WordPress are in tests/Integration/wp-config.php. The
+# job is manual and optional, so it does not block the merge.
 #
 # @uses .php_setup PHP, Composer and the project dependencies.
 # @uses .manual_mr_rules Manual job in merge request pipelines only.
