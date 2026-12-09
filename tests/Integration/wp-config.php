@@ -17,6 +17,8 @@ define('DB_HOST', getenv('DB_HOST'));
 define('DB_CHARSET', 'utf8mb4');
 define('DB_COLLATE', '');
 
+// The test installer drops all tables with this prefix.
+// Use a database for tests only.
 $table_prefix = 'wptests_';
 
 define('WP_TESTS_DOMAIN', 'example.org');
