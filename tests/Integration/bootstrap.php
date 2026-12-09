@@ -8,6 +8,8 @@
 
 declare(strict_types=1);
 
+// wp-phpunit needs the Composer autoloader before WordPress loads.
+// metricool.php loads the scoped autoloader when the plugin loads.
 require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
 
 $testsDir = getenv('WP_PHPUNIT__DIR');
