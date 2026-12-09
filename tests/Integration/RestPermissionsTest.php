@@ -75,9 +75,7 @@ class RestPermissionsTest extends AbstractIntegrationTest
      */
     public function testVisitorCannotReadRoute(): void
     {
-        $visitorId = 0;
-
-        wp_set_current_user($visitorId);
+        wp_set_current_user(0);
 
         $response = rest_do_request(new WP_REST_Request('GET', self::READ_ROUTE));
 
@@ -123,18 +121,16 @@ class RestPermissionsTest extends AbstractIntegrationTest
     public function testPostWithValidNoncePassesNonceCheck(): void
     {
         $administratorId = self::factory()->user->create(['role' => 'administrator']);
-        $unknownPluginSlug = 'not-an-other-plugin';
-        $expectedMessage = 'Plugin not found';
 
         wp_set_current_user($administratorId);
 
         $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, [
             'nonce' => wp_create_nonce(self::NONCE_ACTION),
-            'slug' => $unknownPluginSlug,
+            'slug' => 'not-an-other-plugin',
         ]));
 
         $this->assertNotSame(self::HTTP_FORBIDDEN, $response->get_status());
-        $this->assertSame($expectedMessage, $response->get_data()['message']);
+        $this->assertSame('Plugin not found', $response->get_data()['message']);
     }
 
     /**
