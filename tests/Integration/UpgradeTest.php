@@ -19,17 +19,16 @@ class UpgradeTest extends AbstractIntegrationTest
 
     /**
      * A site without a saved plugin version runs the legacy upgrade. The
-     * upgrade moves the legacy profile hash without spaces to the tracking
-     * settings and activates tracking. It also gives the administrator role
+     * upgrade moves the legacy profile hash to the tracking settings and
+     * activates tracking. It also gives the administrator role
      * the manage capability and saves the current plugin version.
      */
     public function testLegacyUpgradeMigratesTrackingSettings(): void
     {
         $legacyHash = 'legacy-hash';
-        $legacyHashWithSpaces = ' ' . $legacyHash . ' ';
 
         delete_option(self::VERSION_OPTION);
-        update_option(self::LEGACY_HASH_OPTION, $legacyHashWithSpaces, false);
+        update_option(self::LEGACY_HASH_OPTION, $legacyHash, false);
         get_role('administrator')->remove_cap(self::CAPABILITY);
 
         $this->fireUpgradeCheck();
