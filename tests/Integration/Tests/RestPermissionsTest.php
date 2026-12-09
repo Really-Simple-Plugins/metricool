@@ -53,7 +53,7 @@ class RestPermissionsTest extends AbstractIntegrationTest
         wp_set_current_user($administratorId);
 
         $response = rest_do_request(
-            new WP_REST_Request('GET', self::READ_ROUTE),
+            new WP_REST_Request('GET', self::READ_ROUTE)
         );
 
         $this->assertSame(self::HTTP_OK, $response->get_status());
@@ -72,7 +72,7 @@ class RestPermissionsTest extends AbstractIntegrationTest
         wp_set_current_user($editorId);
 
         $response = rest_do_request(
-            new WP_REST_Request('GET', self::READ_ROUTE),
+            new WP_REST_Request('GET', self::READ_ROUTE)
         );
 
         $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
@@ -88,7 +88,7 @@ class RestPermissionsTest extends AbstractIntegrationTest
         wp_set_current_user($visitorId);
 
         $response = rest_do_request(
-            new WP_REST_Request('GET', self::READ_ROUTE),
+            new WP_REST_Request('GET', self::READ_ROUTE)
         );
 
         $this->assertSame(self::HTTP_UNAUTHORIZED, $response->get_status());
@@ -107,7 +107,7 @@ class RestPermissionsTest extends AbstractIntegrationTest
         wp_set_current_user($administratorId);
 
         $response = rest_do_request(
-            $this->postJsonRequest(self::WRITE_ROUTE, []),
+            $this->postJsonRequest(self::WRITE_ROUTE, [])
         );
 
         $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
@@ -128,7 +128,7 @@ class RestPermissionsTest extends AbstractIntegrationTest
         $response = rest_do_request(
             $this->postJsonRequest(self::WRITE_ROUTE, [
                 'nonce' => wp_create_nonce('other_action'),
-            ]),
+            ])
         );
 
         $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
@@ -152,7 +152,7 @@ class RestPermissionsTest extends AbstractIntegrationTest
             $this->postJsonRequest(self::WRITE_ROUTE, [
                 'nonce' => wp_create_nonce(self::NONCE_ACTION),
                 'slug' => $unknownPluginSlug,
-            ]),
+            ])
         );
 
         $this->assertNotSame(self::HTTP_FORBIDDEN, $response->get_status());
