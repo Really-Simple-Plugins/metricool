@@ -113,12 +113,11 @@ class RestPermissionsTest extends WP_UnitTestCase
     public function testPostWithNonceForOtherActionIsForbidden(): void
     {
         $administratorId = self::factory()->user->create(['role' => 'administrator']);
-        $otherNonceAction = 'other_action';
 
         wp_set_current_user($administratorId);
 
         $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, [
-            'nonce' => wp_create_nonce($otherNonceAction),
+            'nonce' => wp_create_nonce('other_action'),
         ]));
 
         $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
