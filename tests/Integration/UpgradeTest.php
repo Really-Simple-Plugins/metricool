@@ -74,11 +74,6 @@ class UpgradeTest extends AbstractIntegrationTest
         $this->assertSame($upgradeCount, did_action(self::UPGRADE_ACTION));
     }
 
-    /**
-     * Calls the controller directly, because the
-     * `metricool_plugin_controllers_loaded` hook also runs other callbacks of
-     * the plugin.
-     */
     private function fireUpgradeCheck(): void
     {
         App::getInstance()->get(UpgradeController::class)->checkForUpgrades();
@@ -86,7 +81,7 @@ class UpgradeTest extends AbstractIntegrationTest
 
     /**
      * Reads the plugin version from the plugin config (`plugin.version` in
-     * config/env.php), not from the plugin file header.
+     * config/env.php).
      */
     private function readPluginVersion(): string
     {
