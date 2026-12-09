@@ -7,7 +7,7 @@
          failOnWarning="true">
     <testsuites>
         <testsuite name="integration">
-            <directory>tests/Integration</directory>
+            <directory>tests/Integration/Tests</directory>
         </testsuite>
     </testsuites>
     <php>

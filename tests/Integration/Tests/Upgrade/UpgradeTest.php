@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Metricool\Tests\Integration\Upgrade;
+namespace Metricool\Tests\Integration\Tests\Upgrade;
 
 use Metricool\Bootstrap\App;
 use Metricool\Controllers\UpgradeController;
