@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Metricool\Tests\Integration;
+namespace Metricool\Tests\Integration\Tracking;
 
 use Metricool\Services\TrackingScriptService;
+use Metricool\Tests\Integration\AbstractIntegrationTest;
 
 /**
  * Checks the tracking script output on the frontend.

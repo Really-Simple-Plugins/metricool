@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Metricool\Tests\Integration;
+namespace Metricool\Tests\Integration\Upgrade;
 
 use Metricool\Bootstrap\App;
 use Metricool\Controllers\UpgradeController;
 use Metricool\Services\TrackingScriptService;
+use Metricool\Tests\Integration\AbstractIntegrationTest;
 use Metricool\Support\Helpers\Storages\EnvironmentConfig;
 
 /**
