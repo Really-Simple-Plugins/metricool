@@ -65,11 +65,15 @@ class RestPermissionsTest extends AbstractIntegrationTest
      */
     public function testEditorCannotReadRoute(): void
     {
-        $editorId = self::factory()->user->create(['role' => 'editor']);
+        $editorId = self::factory()->user->create([
+            'role' => 'editor',
+        ]);
 
         wp_set_current_user($editorId);
 
-        $response = rest_do_request(new WP_REST_Request('GET', self::READ_ROUTE));
+        $response = rest_do_request(
+            new WP_REST_Request('GET', self::READ_ROUTE),
+        );
 
         $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
     }
@@ -83,7 +87,9 @@ class RestPermissionsTest extends AbstractIntegrationTest
         $visitorId = 0;
         wp_set_current_user($visitorId);
 
-        $response = rest_do_request(new WP_REST_Request('GET', self::READ_ROUTE));
+        $response = rest_do_request(
+            new WP_REST_Request('GET', self::READ_ROUTE),
+        );
 
         $this->assertSame(self::HTTP_UNAUTHORIZED, $response->get_status());
     }
@@ -94,11 +100,15 @@ class RestPermissionsTest extends AbstractIntegrationTest
      */
     public function testPostWithoutNonceIsForbidden(): void
     {
-        $administratorId = self::factory()->user->create(['role' => 'administrator']);
+        $administratorId = self::factory()->user->create([
+            'role' => 'administrator',
+        ]);
 
         wp_set_current_user($administratorId);
 
-        $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, []));
+        $response = rest_do_request(
+            $this->postJsonRequest(self::WRITE_ROUTE, []),
+        );
 
         $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
         $this->assertSame('Forbidden', $response->get_data()['message']);
@@ -109,13 +119,17 @@ class RestPermissionsTest extends AbstractIntegrationTest
      */
     public function testPostWithNonceForOtherActionIsForbidden(): void
     {
-        $administratorId = self::factory()->user->create(['role' => 'administrator']);
+        $administratorId = self::factory()->user->create([
+            'role' => 'administrator',
+        ]);
 
         wp_set_current_user($administratorId);
 
-        $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, [
-            'nonce' => wp_create_nonce('other_action'),
-        ]));
+        $response = rest_do_request(
+            $this->postJsonRequest(self::WRITE_ROUTE, [
+                'nonce' => wp_create_nonce('other_action'),
+            ]),
+        );
 
         $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
     }
@@ -126,16 +140,20 @@ class RestPermissionsTest extends AbstractIntegrationTest
      */
     public function testPostWithValidNoncePassesNonceCheck(): void
     {
-        $administratorId = self::factory()->user->create(['role' => 'administrator']);
+        $administratorId = self::factory()->user->create([
+            'role' => 'administrator',
+        ]);
         $unknownPluginSlug = 'not-an-other-plugin';
         $expectedMessage = 'Plugin not found';
 
         wp_set_current_user($administratorId);
 
-        $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, [
-            'nonce' => wp_create_nonce(self::NONCE_ACTION),
-            'slug' => $unknownPluginSlug,
-        ]));
+        $response = rest_do_request(
+            $this->postJsonRequest(self::WRITE_ROUTE, [
+                'nonce' => wp_create_nonce(self::NONCE_ACTION),
+                'slug' => $unknownPluginSlug,
+            ]),
+        );
 
         $this->assertNotSame(self::HTTP_FORBIDDEN, $response->get_status());
         $this->assertSame($expectedMessage, $response->get_data()['message']);
