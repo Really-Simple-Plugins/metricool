@@ -56,12 +56,10 @@
 # The job sets REVIEWDOG_NAME (the label on the comments) and
 # CHECKSTYLE_REPORT (the report file). Its script ends with
 # `!reference [.reviewdog_submit, script]`. The artifacts are kept also when the
-# job fails. After the script, the job resolves the threads of the findings
-# that are fixed.
+# job fails.
 #
 # @uses .php_setup PHP, Composer and the project dependencies.
 # @uses .mr_rules Merge request pipelines only.
-# @uses .reviewdog_resolve Resolves the threads of fixed findings.
 # @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Posts the comments.
 ##
 .reviewdog_setup:
@@ -76,9 +74,6 @@
     GIT_DEPTH: 100
     REVIEWDOG_GITLAB_API_SERVER: "$CI_SERVER_URL/api/v4"
     REVIEWDOG_GITLAB_API_TOKEN: "$MR_REVIEW_GITLAB_API_TOKEN"
-  # after_script also runs when the script exits early because the check is clean.
-  after_script:
-    - !reference [.reviewdog_resolve, script]
 # --- End of .reviewdog_setup
 
 ##
@@ -102,109 +97,3 @@
         -fail-level=any \
         < "$CHECKSTYLE_REPORT" >/dev/null
 # --- End of .reviewdog_submit
-
-##
-# Resolves the open MR threads of a static check when the finding is fixed.
-#
-# reviewdog posts new findings only and does not resolve its old threads. This
-# script reads the open threads that the token user posted with the
-# `**[$REVIEWDOG_NAME]**` label. It resolves each thread whose file and message
-# are not in $CHECKSTYLE_REPORT any more. It does nothing when the job is
-# canceled, when the report is missing or not valid XML, or when an API call
-# fails, so a broken check never resolves a thread.
-#
-# @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Reads and resolves the
-#           threads.
-##
-.reviewdog_resolve:
-  script:
-    - |
-      php <<'PHP'
-      <?php
-      $report = (string) getenv('CHECKSTYLE_REPORT');
-      $toolName = (string) getenv('REVIEWDOG_NAME');
-      $label = '**[' . $toolName . ']**';
-
-      if (getenv('CI_JOB_STATUS') === 'canceled' || !is_file($report)) {
-          echo "$toolName: job canceled or no report, threads not resolved." . PHP_EOL;
-          exit(0);
-      }
-
-      libxml_use_internal_errors(true);
-      $checkstyle = simplexml_load_file($report);
-      if ($checkstyle === false) {
-          echo "$toolName: report is not valid XML, threads not resolved." . PHP_EOL;
-          exit(0);
-      }
-
-      // Each finding as "<path>\n<message>". reviewdog posts the same message.
-      $projectDir = rtrim((string) getenv('CI_PROJECT_DIR'), '/') . '/';
-      $findings = [];
-      foreach ($checkstyle->file as $file) {
-          $path = (string) $file['name'];
-          if (strpos($path, $projectDir) === 0) {
-              $path = substr($path, strlen($projectDir));
-          }
-          foreach ($file->error as $error) {
-              $findings[$path . "\n" . trim((string) $error['message'])] = true;
-          }
-      }
-
-      // Returns the decoded body and the next page number ('' on the last page).
-      function gitlabRequest(string $method, string $path): array
-      {
-          $nextPage = '';
-          $handle = curl_init(getenv('CI_SERVER_URL') . '/api/v4' . $path);
-          curl_setopt_array($handle, [
-              CURLOPT_CUSTOMREQUEST => $method,
-              CURLOPT_RETURNTRANSFER => true,
-              CURLOPT_HTTPHEADER => ['PRIVATE-TOKEN: ' . getenv('MR_REVIEW_GITLAB_API_TOKEN')],
-              CURLOPT_HEADERFUNCTION => function ($handle, string $header) use (&$nextPage): int {
-                  if (stripos($header, 'x-next-page:') === 0) {
-                      $nextPage = trim(substr($header, strlen('x-next-page:')));
-                  }
-                  return strlen($header);
-              },
-          ]);
-          $body = curl_exec($handle);
-          $status = curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
-          if ($body === false || $status >= 300) {
-              echo "$method $path returned HTTP $status, threads not resolved." . PHP_EOL;
-              exit(0);
-          }
-
-          return ['data' => json_decode($body, true), 'nextPage' => $nextPage];
-      }
-
-      $botUserId = gitlabRequest('GET', '/user')['data']['id'];
-      $mergeRequestPath = '/projects/' . getenv('CI_PROJECT_ID') . '/merge_requests/' . getenv('CI_MERGE_REQUEST_IID');
-      $resolvedCount = 0;
-      $page = '1';
-      while ($page !== '') {
-          $response = gitlabRequest('GET', $mergeRequestPath . '/discussions?per_page=100&page=' . $page);
-          $page = $response['nextPage'];
-          foreach ($response['data'] as $discussion) {
-              $note = $discussion['notes'][0];
-              $isOpenToolThread = $note['author']['id'] === $botUserId
-                  && !empty($note['resolvable'])
-                  && empty($note['resolved'])
-                  && strpos($note['body'], $label) !== false;
-              if (!$isOpenToolThread) {
-                  continue;
-              }
-
-              // The body is "<label> <rule> <sub>...</sub><br><message>\n<!-- __reviewdog__:... -->".
-              $message = trim(explode('<!--', explode('<br>', $note['body'], 2)[1] ?? '')[0]);
-              $finding = ($note['position']['new_path'] ?? '') . "\n" . $message;
-              if ($message === '' || isset($findings[$finding])) {
-                  continue;
-              }
-
-              gitlabRequest('PUT', $mergeRequestPath . '/discussions/' . $discussion['id'] . '?resolved=true');
-              $resolvedCount++;
-          }
-      }
-
-      echo "$toolName: resolved $resolvedCount thread(s) of fixed findings." . PHP_EOL;
-      PHP
-# --- End of .reviewdog_resolve
