@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Metricool\Tests\Integration\Tests\Permissions;
+namespace Metricool\Tests\Integration\Tests;
 
 use WP_REST_Request;
 use Metricool\Bootstrap\App;

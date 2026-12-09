@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Metricool\Tests\Integration\Tests\Tracking;
+namespace Metricool\Tests\Integration\Tests;
 
 use Metricool\Services\TrackingScriptService;
 use Metricool\Tests\Integration\AbstractIntegrationTest;
