@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Metricool\Tests\Integration;
 
 use Metricool\Bootstrap\App;
+use Metricool\Controllers\UpgradeController;
 use Metricool\Services\TrackingScriptService;
 use Metricool\Support\Helpers\Storages\EnvironmentConfig;
 
@@ -74,13 +75,13 @@ class UpgradeTest extends AbstractIntegrationTest
     }
 
     /**
-     * Fires the hook on which
-     * {@see \Metricool\Controllers\UpgradeController::checkForUpgrades()}
-     * runs, as the plugin does after it loads the controllers.
+     * Runs the upgrade check of the plugin controller directly. The
+     * controllers loaded hook also runs other callbacks, so the test does not
+     * fire that hook.
      */
     private function fireUpgradeCheck(): void
     {
-        do_action('metricool_plugin_controllers_loaded');
+        App::getInstance()->get(UpgradeController::class)->checkForUpgrades();
     }
 
     private function readPluginVersion(): string
