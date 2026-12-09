@@ -47,13 +47,13 @@ phpunit:integration:
     - docker-php-ext-install -j"$(nproc)" mysqli > /dev/null
   parallel:
     matrix:
-      - WP_VERSION: [minimum, latest]
+      - WP_VERSION: [minimum-wp, latest-wp]
   script:
-    # Change "minimum" or "latest" to a version number, for example 6.6 or 6.7.1
+    # Change "minimum-wp" or "latest-wp" to a version number, for example 6.6 or 6.7.1
     - |
       case "$WP_VERSION" in
-        minimum) WP_VERSION=$(sed -n 's/^ \* Requires at least: *//p' metricool.php) ;;
-        latest) WP_VERSION=$(curl -sSf https://api.wordpress.org/core/version-check/1.7/ | php -r 'echo json_decode(stream_get_contents(STDIN))->offers[0]->version;') ;;
+        minimum-wp) WP_VERSION=$(sed -n 's/^ \* Requires at least: *//p' metricool.php) ;;
+        latest-wp) WP_VERSION=$(curl -sSf https://api.wordpress.org/core/version-check/1.7/ | php -r 'echo json_decode(stream_get_contents(STDIN))->offers[0]->version;') ;;
       esac
     # wordpress.org names a release x.y (no .0). wp-phpunit always uses x.y.z.
     - |
