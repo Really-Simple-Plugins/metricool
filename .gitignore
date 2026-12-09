@@ -97,4 +97,5 @@ phpmd.xml
 
 # Ignore PHPUnit local config and cache
 phpunit.xml
+phpunit-integration.xml
 .phpunit.result.cache
