@@ -43,7 +43,7 @@ phpunit:integration:
     WP_CORE_DIR: /tmp/wordpress
   before_script:
     - !reference [.php_setup, before_script]
-    # WordPress connects to MariaDB with mysqli
+    # Install mysqli: the PHP image does not have it, and WordPress needs it for MariaDB
     - docker-php-ext-install -j"$(nproc)" mysqli > /dev/null
   parallel:
     matrix:
