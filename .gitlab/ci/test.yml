@@ -22,13 +22,15 @@ phpunit:unit:
 # Runs the integration tests with wp-phpunit, WordPress core and MariaDB.
 #
 # The values of the test WordPress are in tests/Integration/wp-config.php. The
-# job is manual and optional, so it does not block the merge.
+# job is manual and optional, so it does not block the merge. With `needs: []`
+# the job does not wait for the static stage.
 #
 # @uses .php_setup PHP, Composer and the project dependencies.
 # @uses .manual_mr_rules Manual job in merge request pipelines only.
 ##
 phpunit:integration:
   stage: test
+  needs: []
   extends:
     - .php_setup
     - .manual_mr_rules
