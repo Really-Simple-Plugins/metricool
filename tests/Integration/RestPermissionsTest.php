@@ -98,14 +98,13 @@ class RestPermissionsTest extends WP_UnitTestCase
     public function testPostWithoutNonceIsForbidden(): void
     {
         $administratorId = self::factory()->user->create(['role' => 'administrator']);
-        $expectedMessage = 'Forbidden';
 
         wp_set_current_user($administratorId);
 
         $response = rest_do_request($this->postJsonRequest(self::WRITE_ROUTE, []));
 
         $this->assertSame(self::HTTP_FORBIDDEN, $response->get_status());
-        $this->assertSame($expectedMessage, $response->get_data()['message']);
+        $this->assertSame('Forbidden', $response->get_data()['message']);
     }
 
     /**
