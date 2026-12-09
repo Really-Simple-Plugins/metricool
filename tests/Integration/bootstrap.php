@@ -3,7 +3,7 @@
 /**
  * Bootstrap for the integration suite. Loads the plugin in real WordPress
  * with the WordPress test library (wp-phpunit). phpunit-integration.xml.dist
- * gives the path to wp-tests-config.php.
+ * gives the path to wp-config.php.
  */
 
 declare(strict_types=1);

@@ -3,9 +3,9 @@
 // phpcs:ignoreFile -- WordPress test configuration, uses the WordPress names.
 
 /**
- * WordPress test configuration in the format of wp-tests-config-sample.php
- * of WordPress core. phpunit-integration.xml.dist gives the default values.
- * Environment variables with the same names override them.
+ * The wp-config.php of the WordPress install that the integration tests
+ * use. phpunit-integration.xml.dist gives the default values. Environment
+ * variables with the same names override them.
  */
 
 define('ABSPATH', getenv('WP_CORE_DIR') . '/');

@@ -11,7 +11,7 @@
         </testsuite>
     </testsuites>
     <php>
-        <env name="WP_PHPUNIT__TESTS_CONFIG" value="tests/Integration/wp-tests-config.php"/>
+        <env name="WP_PHPUNIT__TESTS_CONFIG" value="tests/Integration/wp-config.php"/>
         <env name="WP_CORE_DIR" value="/tmp/wordpress"/>
         <env name="DB_NAME" value="wordpress_test"/>
         <env name="DB_USER" value="root"/>
