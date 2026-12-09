@@ -21,7 +21,6 @@ class RestPermissionsTest extends AbstractIntegrationTest
     private const NONCE_ACTION = 'metricool_nonce';
     private const READ_ROUTE = '/metricool/v1/other_plugins_data';
     private const WRITE_ROUTE = '/metricool/v1/do_plugin_action';
-    private const CAPABILITY = 'metricool_manage';
 
     /**
      * Gives the default roles the manage capability, as the plugin activation

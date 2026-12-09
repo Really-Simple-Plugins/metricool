@@ -16,7 +16,6 @@ class UpgradeTest extends AbstractIntegrationTest
     private const UPGRADE_ACTION = 'metricool_plugin_version_upgrade';
     private const VERSION_OPTION = '_metricool_current_version';
     private const LEGACY_HASH_OPTION = 'metricool_profile_id';
-    private const CAPABILITY = 'metricool_manage';
 
     /**
      * A site without a saved plugin version runs the legacy upgrade. The

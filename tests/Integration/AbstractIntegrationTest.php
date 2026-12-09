@@ -13,6 +13,11 @@ use WP_UnitTestCase;
 abstract class AbstractIntegrationTest extends WP_UnitTestCase
 {
     /**
+     * The capability that the plugin gives to manage its settings.
+     */
+    protected const CAPABILITY = 'metricool_manage';
+
+    /**
      * WP_UnitTestCase runs this method before each test. The method name must
      * be the same as in WordPress, so the camelCase rules do not apply.
      *
