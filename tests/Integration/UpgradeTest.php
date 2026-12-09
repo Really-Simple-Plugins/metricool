@@ -75,9 +75,9 @@ class UpgradeTest extends AbstractIntegrationTest
     }
 
     /**
-     * Runs the upgrade check of the plugin controller directly. The
-     * controllers loaded hook also runs other callbacks, so the test does not
-     * fire that hook.
+     * Calls the controller directly, because the
+     * `metricool_plugin_controllers_loaded` hook also runs other callbacks of
+     * the plugin.
      */
     private function fireUpgradeCheck(): void
     {
