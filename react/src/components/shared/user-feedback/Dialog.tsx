@@ -8,10 +8,10 @@ import {
     DialogTrigger as PrimitiveDialogTrigger,
 } from "@/components/shared/primitives/dialog";
 import { RemoveScroll } from "react-remove-scroll";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 import * as React from "react";
 import { useEffect } from "react";
-import { Close as RadixDialogClose, Content as RadixDialogContent } from "@radix-ui/react-dialog";
+import { Dialog as RadixDialog } from "radix-ui";
 import { Icon } from "@/components/shared/user-feedback/Icon";
 import { type VariantProps } from "class-variance-authority";
 import { dialogVariants, calculatedWidthClass, rightPaddingClass } from "@/support/helpers/Variants";
@@ -90,7 +90,7 @@ const Dialog = ({
             <PrimitiveDialogPortal data-slot={"dialog-portal"} container={container}>
                 <Overlay data-state={open ? "open" : "closed"}/>
                 <RemoveScroll>
-                    <RadixDialogContent
+                    <RadixDialog.Content
                         data-slot={"dialog-content"}
                         className={cn(dialogVariants({ variant, className }))}
                         onOpenAutoFocus={(event: Event) => {
@@ -101,16 +101,16 @@ const Dialog = ({
                     >
                         {children}
                         {showCloseButton && (
-                            <RadixDialogClose
+                            <RadixDialog.Close
                                 data-slot={"dialog-close"}
                                 data-state={open ? "open" : "closed"}
                                 className={"data-[state=open]:text-muted-foreground absolute top-4 right-[calc(var(--spacing)*4+var(--removed-body-scroll-bar-size))] rounded-xs opacity-70 transition-opacity hover:opacity-100 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 hover:cursor-pointer"}
                             >
                                 <Icon icon={"close"} className={"text-black! size-8"}/>
                                 <span className={"sr-only"}>Close</span>
-                            </RadixDialogClose>
+                            </RadixDialog.Close>
                         )}
-                    </RadixDialogContent>
+                    </RadixDialog.Content>
                 </RemoveScroll>
             </PrimitiveDialogPortal>
             <PrimitiveDialogDescription/>

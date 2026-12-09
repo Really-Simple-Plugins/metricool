@@ -1,11 +1,11 @@
 import { Block, BlockHeader, EmptyDataState, FlexContainer, Notification } from "@/components/shared";
 import { __ } from "@wordpress/i18n";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { useNotificationData } from "@/hooks/useNotificationData.tsx";
 import { isEmptyArray } from "@/support/functions/utils.ts";
 
 const NotificationsSidebar = () => {
-    const { metricool } = useGlobalContext();
+    const { pluginData } = useAppContext();
 
     const {
         notificationsDataQuery: {
@@ -26,7 +26,7 @@ const NotificationsSidebar = () => {
                     isLoading={isLoading}
                     errorUpdateCount={errorUpdateCount}
                     refetch={refetch}
-                    supportTicketLink={metricool.links.new_support_ticket}
+                    supportTicketLink={pluginData.links.new_support_ticket}
                     customEmptyState={(
                         <div className={"text-gray-400 italic"}>
                             {__("You currently have no notifications.", "metricool")}

@@ -4,7 +4,7 @@ import { DataError } from "./DataError.tsx";
 type HttpClientSettings = {
     NONCE: string;
     X_WP_NONCE: string;
-    METRICOOL_API_URL: string;
+    PLUGIN_API_URL: string;
 }
 
 type HttpMethod = "GET" | "PUT" | "POST" | "DELETE";
@@ -20,13 +20,13 @@ class HttpClient {
     private readonly defaultHeaders: Record<string, string>;
 
     /**
-     * Constructor to initialize the HttpClient with the right settings.
-     * @param settings - Object with NONCE, X_WP_NONCE, and METRICOOL_API_URL
+     * Constructor to initialize the HttpClient with the right settings and optionally a route.
+     * @param settings - Object with NONCE, X_WP_NONCE, and PLUGIN_API_URL
      */
     constructor(settings: HttpClientSettings) {
         this.httpClientSettings = {
             NONCE: settings.NONCE,
-            METRICOOL_API_URL: settings.METRICOOL_API_URL,
+            PLUGIN_API_URL: settings.PLUGIN_API_URL,
             X_WP_NONCE: settings.X_WP_NONCE
         };
 
@@ -39,9 +39,6 @@ class HttpClient {
 
     /**
      * Performs a GET request.
-     * @param route - The route to send the request to.
-     * @param params - Search Parameters to be set - optional.
-     * @param headers - Headers to be sent - optional.
      * @returns The response data in JSON format.
      * @throws Error if the response is not ok or route is not set.
      */
@@ -99,7 +96,7 @@ class HttpClient {
      * @returns The HttpClient instance.
      */
     private buildRoute<T>(route: string, params?: GenericRecord<T>) {
-        const url = new URL(this.httpClientSettings.METRICOOL_API_URL + route);
+        const url = new URL(this.httpClientSettings.PLUGIN_API_URL + route);
         if (params) {
             Object.entries(params).forEach(([key, value]) => {
                 url.searchParams.set(key, String(value));

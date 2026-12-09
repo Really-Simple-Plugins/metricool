@@ -1,9 +1,9 @@
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
-import { type GlobalContext } from "@/context/GlobalContext.tsx";
+import { type AppContextState } from "@/context/AppContext.tsx";
 import type { QueryClient } from "@tanstack/react-query";
 
-// @ts-expect-error window.metricool is globally defined
-const GOOGLE_RECAPTCHA_URL = window.metricool.values.google_recaptcha_url;
+// @ts-expect-error window.rsp is globally defined
+const GOOGLE_RECAPTCHA_URL = window.rsp.plugin.google_recaptcha_url;
 
 /**
  * Tanstack Router's entry into the entire app, from which it generates
@@ -15,7 +15,7 @@ const GOOGLE_RECAPTCHA_URL = window.metricool.values.google_recaptcha_url;
  * as {@link Index} needs to immediately access the context data.
  *
  */
-export const Route = createRootRouteWithContext<GlobalContext & { queryClient: QueryClient }>()({
+export const Route = createRootRouteWithContext<Required<AppContextState> & { queryClient: QueryClient }>()({
     head: () => ({
         scripts: [
             {

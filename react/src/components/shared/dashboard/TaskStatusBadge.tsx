@@ -1,5 +1,5 @@
 import { Badge } from "@/components/shared/user-feedback/Badge";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 import { type TaskProps } from "@/components/shared/dashboard/Task";
 
 const TaskStatusBadgeVariantStyling = {

@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 
 /**
  * ======================================

@@ -1,4 +1,4 @@
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { showToast } from "@/components/shared";
 import { z } from "zod";
@@ -19,7 +19,7 @@ import UserSettingsSchema from "@/support/form-schemas/UserSettingsSchema.ts";
  * Contains a {@link useForm} which implements the {@link UserSettingsSchema}.
  */
 const useUserSettingsData = () => {
-    const { httpClient } = useGlobalContext();
+    const { httpClient } = useAppContext();
 
     const userSettingsDataQuery = useQuery({
         queryKey: ["user_settings"],

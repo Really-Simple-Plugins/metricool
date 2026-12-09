@@ -8,7 +8,7 @@ import {
     Link,
 } from "@/components/shared";
 import { GeoChart } from "@/components/custom";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { __ } from "@wordpress/i18n";
 import { useCountriesAnalyticsData } from "@/hooks/analytics/useCountriesAnalyticsData.tsx";
 import { isEmptyArray } from "@/support/functions/utils.ts";
@@ -34,7 +34,7 @@ const columns = [
 ];
 
 const CountriesTab = () => {
-    const { metricoolDynamicUrl, metricool } = useGlobalContext();
+    const { dynamicPluginUrl, pluginData } = useAppContext();
 
     const {
         countriesDataQuery: {
@@ -62,7 +62,7 @@ const CountriesTab = () => {
                     isLoading={isLoading}
                     errorUpdateCount={errorUpdateCount}
                     refetch={refetch}
-                    supportTicketLink={metricool.links.new_support_ticket}
+                    supportTicketLink={pluginData.links.new_support_ticket}
                     emptyStateTitle={__("No Countries data", "metricool")}
                     emptyStateDescription={__("There appears to be no Countries data available.", "metricool")}
                 />
@@ -89,7 +89,7 @@ const CountriesTab = () => {
             <FlexContainer direction={"row"} className={"w-full justify-end items-center"}>
                 <Link
                     variant={"primary-gradient-ghost"}
-                    href={metricoolDynamicUrl.withPath("evolution/web")}
+                    href={dynamicPluginUrl.withPath("evolution/web")}
                     className={"gap-2! items-center"}
                 >
                     {__("View Analytics", "metricool")}

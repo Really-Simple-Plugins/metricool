@@ -6,7 +6,7 @@ import {
     buttonVariants,
     defaultLinkStyling
 } from "@/support/helpers/Variants";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 import type { RequiredProperty } from "@/types/utility/RequiredProperty";
 
 export type RouteOrHref = (

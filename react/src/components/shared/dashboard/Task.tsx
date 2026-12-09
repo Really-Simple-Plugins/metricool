@@ -2,7 +2,7 @@ import { TaskStatusBadge } from "@/components/shared/dashboard/TaskStatusBadge";
 import { Button } from "@/components/shared/forms/Button";
 import { FlexContainer } from "@/components/shared/general/FlexContainer";
 import { Icon } from "@/components/shared/user-feedback/Icon";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 import { Link } from "@/components/shared/general/Link";
 import type { LinkProps as TanstackRouterLinkProps } from "@tanstack/react-router";
 import type { RequiredProperty } from "@/types/utility/RequiredProperty";

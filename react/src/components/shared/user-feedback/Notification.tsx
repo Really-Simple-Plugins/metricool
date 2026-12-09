@@ -1,7 +1,7 @@
 import { Alert as PrimitiveAlert } from "@/components/shared/primitives/alert";
 import { type VariantProps } from "class-variance-authority";
 import { SingleAccordion } from "@/components/shared/user-feedback/Accordion";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 import { notificationVariants } from "@/support/helpers/Variants";
 
 type NotificationVariantsProps = VariantProps<typeof notificationVariants>;

@@ -5,7 +5,7 @@ import {
     SelectTrigger as PrimitiveSelectTrigger,
     SelectValue as PrimitiveSelectValue,
 } from "@/components/shared/primitives/select";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 import * as React from "react";
 import { Icon, type IconProps } from "@/components/shared/user-feedback/Icon";
 import { FlexContainer } from "@/components/shared/general/FlexContainer";

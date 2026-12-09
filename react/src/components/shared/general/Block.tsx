@@ -5,7 +5,7 @@ import {
     CardTitle as PrimitiveCardTitle
 } from "@/components/shared/primitives/card";
 import { type VariantProps } from "class-variance-authority";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 import { blockVariants } from "@/support/helpers/Variants";
 
 /**

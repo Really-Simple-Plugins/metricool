@@ -202,8 +202,8 @@ class DashboardController implements ControllerInterface
 
         wp_localize_script(
             'metricool-main-script',
-            'metricool',
-            ['values' => $this->localizedReactSettings(['json_translations' => $json_translations])],
+            'rsp',
+            ['plugin' => $this->localizedReactSettings(['json_translations' => $json_translations])],
         );
     }
 

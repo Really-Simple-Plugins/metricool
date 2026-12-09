@@ -19,7 +19,7 @@ import {
 import { Icon } from "@/components/shared/user-feedback/Icon";
 import { Button } from "@/components/shared/forms/Button";
 import { type MouseEvent, useState } from "react";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 import { Pagination } from "@/components/shared/data-visualization/Pagination";
 import { __ } from "@wordpress/i18n";
 import { FlexContainer } from "@/components/shared/general/FlexContainer";

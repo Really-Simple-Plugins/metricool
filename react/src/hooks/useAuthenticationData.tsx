@@ -1,4 +1,5 @@
-import { type MetricoolData, useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
+import type { PluginData } from "@/types/PluginData.gen";
 import { useMutation } from "@tanstack/react-query";
 import { showToast } from "@/components/shared";
 import { z } from "zod";
@@ -10,7 +11,7 @@ type AuthenticationDataProps = {
     reloadOnLogout?: boolean,
     signUpCallbacks?: {
         beforeSignUpCallback: () => void,
-        onSignUpSuccessCallback: (onboarding: MetricoolData["onboarding"], account: Pick<Required<MetricoolData>, "account">["account"]) => void,
+        onSignUpSuccessCallback: (onboarding: PluginData["onboarding"], account: Pick<Required<PluginData>, "account">["account"]) => void,
         onSignUpErrorCallback: () => void,
     }
 }
@@ -21,7 +22,7 @@ type AuthenticationDataProps = {
  * Contains a {@link useMutation} to make the sign-up request.
  */
 const useAuthenticationData = ({ reloadOnLogout, signUpCallbacks }: AuthenticationDataProps = {}) => {
-    const { httpClient, dispatch, metricool } = useGlobalContext();
+    const { httpClient, dispatch, pluginData } = useAppContext();
 
     const signUpMutation = useMutation({
         onMutate: () => {
@@ -30,13 +31,13 @@ const useAuthenticationData = ({ reloadOnLogout, signUpCallbacks }: Authenticati
         mutationFn: async (formValues: Omit<z.infer<typeof OnboardingSchema>, "brand">) => {
             let token;
             try {
-                token = await generateRecaptchaToken(metricool.google_recaptcha_key, "signup");
+                token = await generateRecaptchaToken(pluginData.google_recaptcha_key, "signup");
             } catch (error) {
                 console.error(error);
                 throw new Error(sprintf(
                     /* translators: %1$s is opening link and %2$s is closing link */
                     __("Something went wrong. Please try again or %1$sleave a support message%2$s.", "metricool"),
-                    `<a href="${metricool.links.new_support_ticket}" target="_blank">`,
+                    `<a href="${pluginData.links.new_support_ticket}" target="_blank">`,
                     "</a>",
                 ));
             }
@@ -67,7 +68,7 @@ const useAuthenticationData = ({ reloadOnLogout, signUpCallbacks }: Authenticati
         onSuccess: (response) => {
             dispatch({
                 dispatchType: "setOnboardingState",
-                change: { metricool: { onboarding: { ...response.data.onboarding } } }
+                change: { pluginData: { onboarding: { ...response.data.onboarding } } }
             });
         },
         onError: (error) => {
@@ -99,7 +100,7 @@ const useAuthenticationData = ({ reloadOnLogout, signUpCallbacks }: Authenticati
             dispatch({
                 dispatchType: "setOnboardingState",
                 change: {
-                    metricool: {
+                    pluginData: {
                         onboarding: response.data
                     }
                 }

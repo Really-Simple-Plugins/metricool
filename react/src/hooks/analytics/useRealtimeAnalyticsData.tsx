@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import type { MetricData } from "@/hooks/analytics/useWebAnalyticsData.tsx";
 
 type TimelineData = {
@@ -13,7 +13,7 @@ type TimelineData = {
  *
  */
 const useRealtimeAnalyticsData = () => {
-    const { httpClient } = useGlobalContext();
+    const { httpClient } = useAppContext();
 
     const realtimeDataQuery = useQuery({
         queryKey: ["analytics", "realtime"],

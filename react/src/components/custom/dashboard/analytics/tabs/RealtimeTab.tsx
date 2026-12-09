@@ -1,4 +1,4 @@
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { __ } from "@wordpress/i18n";
 import { FlexContainer, Icon, LineChart, Link, EmptyDataState } from "@/components/shared";
 import { MetricTile } from "@/components/custom/dashboard/analytics/MetricTile.tsx";
@@ -6,8 +6,7 @@ import { useRealtimeAnalyticsData } from "@/hooks/analytics/useRealtimeAnalytics
 import { isEmptyArray } from "@/support/functions/utils.ts";
 
 const RealtimeTab = () => {
-    const { metricoolDynamicUrl, metricool } = useGlobalContext();
-    const lineChartXAxisDataKey = "label";
+    const { dynamicPluginUrl, pluginData } = useAppContext();
 
     const {
         realtimeDataQuery: {
@@ -34,7 +33,7 @@ const RealtimeTab = () => {
                     isLoading={isLoading}
                     errorUpdateCount={errorUpdateCount}
                     refetch={refetch}
-                    supportTicketLink={metricool.links.new_support_ticket}
+                    supportTicketLink={pluginData.links.new_support_ticket}
                     emptyStateTitle={__("No Real-time data", "metricool")}
                     emptyStateDescription={__("There appears to be no Real-time analytics data available right now.", "metricool")}
                 />
@@ -63,9 +62,6 @@ const RealtimeTab = () => {
                     </FlexContainer>
                     <hr className={"-mx-2"}/>
                     <LineChart
-                        chartSettings={{
-                            xAxisKey: lineChartXAxisDataKey,
-                        }}
                         maxHeightClass={"max-h-72.5"}
                         chartConfig={chartConfig}
                         chartData={realTimeData.timelineData}
@@ -75,7 +71,7 @@ const RealtimeTab = () => {
             <FlexContainer direction={"row"} className={"w-full justify-end items-center"}>
                 <Link
                     variant={"primary-gradient-ghost"}
-                    href={metricoolDynamicUrl.withPath("evolution/web")}
+                    href={dynamicPluginUrl.withPath("evolution/web")}
                     className={"gap-2! items-center"}
                 >
                     {__("View Analytics", "metricool")}

@@ -11,8 +11,8 @@ import {
     SelectOption,
 } from "@/components/shared";
 import { __, sprintf } from "@wordpress/i18n";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
-import { clsx } from "clsx";
+import { useAppContext } from "@/context/AppContext.tsx";
+import { cn } from "cn";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -27,7 +27,7 @@ type ConnectBrandStepProps = {
 }
 
 const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
-    const { metricool } = useGlobalContext();
+    const { pluginData } = useAppContext();
 
     const {
         handleSubmit,
@@ -71,7 +71,7 @@ const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
         <FlexContainer direction={"column"} className={"justify-center gap-6! items-center"}>
             <FlexContainer direction={"column"} className={"w-full gap-2!"}>
                 <DialogHeader className={"justify-center items-center"}>
-                    <img src={`${metricool.assets_url}img/onboarding-connect-brand.svg`} alt={__("Link icon", "metricool")}/>
+                    <img src={`${pluginData.assets_url}img/onboarding-connect-brand.svg`} alt={__("Link icon", "metricool")}/>
                     <DialogTitle className={"font-bold font-nunito m-0 text-2xl"}>
                         {__("Connect your brand", "metricool")}
                     </DialogTitle>
@@ -90,7 +90,7 @@ const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
                                     sprintf(
                                         /*translators: the first two variables are opening and closing anchor tags, the third is a translated string of 'Cancel' */
                                         __("Don’t see the brand you’re looking for? Switch accounts on %1$sMetricool.com%2$s and click '%3$s' to reconnect this website to your brand.", "metricool"),
-                                        `<a href=${metricool.links.base_url} target="_blank" class="underline font-semibold text-rsp-info-dark">`,
+                                        `<a href=${pluginData.links.base_url} target="_blank" class="underline font-semibold text-rsp-info-dark">`,
                                         `</a>`,
                                         __("Cancel", "metricool")
                                     ),
@@ -116,7 +116,7 @@ const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
                         isLoading={isLoading}
                         errorUpdateCount={errorUpdateCount}
                         refetch={refetch}
-                        supportTicketLink={metricool.links.new_support_ticket}
+                        supportTicketLink={pluginData.links.new_support_ticket}
                         emptyStateTitle={__("No connected brands", "metricool")}
                         emptyStateDescription={__("There appears to be no connected brands available.", "metricool")}
                     />
@@ -136,7 +136,7 @@ const ConnectBrandStep = ({ resetSignInSteps }: ConnectBrandStepProps) => {
                                 {connectedBrands.map((brand) => (
                                     <SelectOption
                                         value={brand.id}
-                                        className={clsx("font-semibold hover:bg-primary-light/50 focus:bg-primary-light/50")}
+                                        className={cn("font-semibold hover:bg-primary-light/50 focus:bg-primary-light/50")}
                                     >
                                         {brand.label ?? __("Empty Brand", "metricool")}
                                     </SelectOption>

@@ -5,7 +5,7 @@ import { CountriesTab } from "@/components/custom/dashboard/analytics/tabs/Count
 import { RealtimeTab } from "@/components/custom/dashboard/analytics/tabs/RealtimeTab.tsx";
 import { AnalyticsTab } from "@/components/custom/dashboard/analytics/tabs/AnalyticsTab.tsx";
 import { TrafficTab } from "@/components/custom/dashboard/analytics/tabs/TrafficTab.tsx";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 
 /**
  * The WebsiteAnalytics block used in {@link DashboardLayout}.
@@ -23,7 +23,7 @@ import { useGlobalContext } from "@/context/GlobalContext.tsx";
  * Displays everything in a {@link Block} with a fixed height (500px)
  */
 const WebsiteAnalytics = () => {
-    const { dispatch, dashboardSettings } = useGlobalContext();
+    const { dispatch, dashboardSettings } = useAppContext();
 
     // This state saves the activeTab's index in the tabs array, so it can be
     // easily rendered with {tabs[activeTab].component} below.

@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import DOMPurify from "dompurify";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import OnboardingSchema from "@/support/form-schemas/OnboardingSchema.ts";
 
 const onboardingFormSchema = OnboardingSchema.omit({ brand: true });
@@ -24,7 +24,7 @@ type OnboardingFormProps = {
  *
  */
 const OnboardingForm = ({ onSubmit, isSignUpPending, onSignInClick }: OnboardingFormProps) => {
-    const { metricool } = useGlobalContext();
+    const { pluginData } = useAppContext();
     const {
         handleSubmit,
         formState: { dirtyFields },
@@ -104,7 +104,7 @@ const OnboardingForm = ({ onSubmit, isSignUpPending, onSignInClick }: Onboarding
                     )}
                     label={(
                         // When links need to be displayed within translatable text, our only option is to use dangerouslySetInnerHTML.
-                        // DOMPurify is used to sanitize, with a custom hook to remove any element containing an href not specified in metricool.links
+                        // DOMPurify is used to sanitize, with a custom hook to remove any element containing an href not specified in pluginData.links
                         <span
                             className={"required-asterisk"}
                             dangerouslySetInnerHTML={{
@@ -113,7 +113,7 @@ const OnboardingForm = ({ onSubmit, isSignUpPending, onSignInClick }: Onboarding
                                         sprintf(
                                             /*translators: the two variables are opening and closing anchor tags */
                                             __("I have read and accept the %1$sLegal Terms%2$s by Metricool.", "metricool"),
-                                            `<a href=${metricool.links.legal_terms} target="_blank" class="underline text-rss-blue hover:text-rss-blue">`,
+                                            `<a href=${pluginData.links.legal_terms} target="_blank" class="underline text-rss-blue hover:text-rss-blue">`,
                                             `</a>`
                                         ),
                                         { ADD_ATTR: ["target"] }

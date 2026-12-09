@@ -1,5 +1,5 @@
 import { MetricTile } from "@/components/custom/dashboard/analytics/MetricTile";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import type { MetricData } from "@/hooks/analytics/useWebAnalyticsData.tsx";
 import type { AnalyticsChartConfig } from "@/components/custom/dashboard/analytics/tabs/AnalyticsTab.tsx";
 
@@ -10,7 +10,7 @@ type MetricTileContainerProps = {
 };
 
 const MetricTotals = ({ metrics, toggleMetric, chartConfig }: MetricTileContainerProps) => {
-    const { metricool } = useGlobalContext();
+    const { pluginData } = useAppContext();
 
     /**
      * Function to localize and format numbers.
@@ -22,7 +22,7 @@ const MetricTotals = ({ metrics, toggleMetric, chartConfig }: MetricTileContaine
      *
      * @see {@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#notation}
      */
-    const localizedNumberFormatter = Intl.NumberFormat(metricool.locale, {
+    const localizedNumberFormatter = Intl.NumberFormat(pluginData.locale, {
         notation: "compact",
         minimumFractionDigits: 0,
         maximumFractionDigits: 2,

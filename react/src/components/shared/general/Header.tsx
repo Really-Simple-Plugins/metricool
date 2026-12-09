@@ -1,7 +1,7 @@
 import { Link, type RouteOrHref } from "@/components/shared/general/Link";
 import { Icon } from "@/components/shared/user-feedback/Icon";
 import { FlexContainer } from "@/components/shared/general/FlexContainer";
-import { cn } from "@/support/functions/utils";
+import { cn } from "cn";
 import { type VariantProps } from "class-variance-authority";
 import { headerVariants } from "@/support/helpers/Variants";
 

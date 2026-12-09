@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { type CountriesDataTableColumns } from "@/components/custom";
 
 /**
@@ -7,7 +7,7 @@ import { type CountriesDataTableColumns } from "@/components/custom";
  *
  */
 const useCountriesAnalyticsData = () => {
-    const { httpClient } = useGlobalContext();
+    const { httpClient } = useAppContext();
 
     const countriesDataQuery = useQuery({
         queryKey: ["analytics", "countries"],

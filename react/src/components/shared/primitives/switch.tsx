@@ -1,7 +1,6 @@
 import * as React from "react"
-import * as SwitchPrimitive from "@radix-ui/react-switch"
-
-import { cn } from "@/support/functions/utils"
+import { cn } from "cn"
+import { Switch as SwitchPrimitive } from "radix-ui"
 
 function Switch({
   className,

@@ -1,4 +1,4 @@
-import { clsx } from "clsx";
+import { cn } from "cn";
 import { Button, FlexContainer, Icon } from "@/components/shared";
 import { cva, type VariantProps } from "class-variance-authority";
 
@@ -44,7 +44,7 @@ const MetricTile = ({
 }: MetricTileProps) => {
     return (
         <Button
-             className={clsx(
+             className={cn(
                  variant && variant in MetricTileVariantStyling && MetricTileVariants({ variant }),
                  className,
                  (onClick && !disabled) && "hover:cursor-pointer",
@@ -54,7 +54,7 @@ const MetricTile = ({
              onClick={onClick}
              disabled={disabled}
         >
-            <FlexContainer direction={"row"} className={clsx("text-white text-[16px] items-center gap-1.5! justify-center")}>
+            <FlexContainer direction={"row"} className={cn("text-white text-[16px] items-center gap-1.5! justify-center")}>
                 {metric}
                 {trend && <Icon icon={trend} className={"text-white size-3"}/>}
             </FlexContainer>

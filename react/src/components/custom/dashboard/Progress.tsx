@@ -9,7 +9,7 @@ import {
 } from "@/components/shared";
 import { __, _n, sprintf } from "@wordpress/i18n";
 import { useState } from "react";
-import { useGlobalContext } from "@/context/GlobalContext.tsx";
+import { useAppContext } from "@/context/AppContext.tsx";
 import { useTaskData } from "@/hooks/useTaskData";
 import { useConnectedAccountsData } from "@/hooks/useConnectedAccountsData.tsx";
 
@@ -27,7 +27,7 @@ import { useConnectedAccountsData } from "@/hooks/useConnectedAccountsData.tsx";
  * Displays everything in a {@link Block} with a fixed height (500px)
  */
 const Progress = () => {
-    const { metricool, dispatch, dashboardSettings } = useGlobalContext();
+    const { pluginData, dispatch, dashboardSettings } = useAppContext();
 
     const {
         connectedAccountsQuery: {
@@ -79,7 +79,7 @@ const Progress = () => {
                     isLoading={(isLoading || !connectedAccountsLoaded)}
                     errorUpdateCount={errorUpdateCount}
                     refetch={refetch}
-                    supportTicketLink={metricool.links.new_support_ticket}
+                    supportTicketLink={pluginData.links.new_support_ticket}
                     emptyStateTitle={__("No Progress data", "metricool")}
                     emptyStateDescription={__("There appears to be no Progress data available.", "metricool")}
                 />
