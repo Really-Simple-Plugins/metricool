@@ -28,7 +28,7 @@ define('DB_COLLATE', '');
 
 // The test installer drops the WordPress tables with this prefix.
 // Use a database for tests only.
-$table_prefix = 'wptests_integration_';
+$table_prefix = 'wptests_';
 
 define('WP_TESTS_DOMAIN', 'example.org');
 define('WP_TESTS_EMAIL', 'admin@example.org');
