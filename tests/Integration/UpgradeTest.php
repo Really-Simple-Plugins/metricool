@@ -84,6 +84,10 @@ class UpgradeTest extends AbstractIntegrationTest
         App::getInstance()->get(UpgradeController::class)->checkForUpgrades();
     }
 
+    /**
+     * Reads the plugin version from the plugin config (`plugin.version` in
+     * config/env.php), not from the plugin file header.
+     */
     private function readPluginVersion(): string
     {
         return App::getInstance()->get(EnvironmentConfig::class)->getString('plugin.version');
