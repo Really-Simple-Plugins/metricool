@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Metricool\Tests\Unit\Support\Validation;
 
 use Brain\Monkey\Functions;
-use Metricool\Tests\Unit\AbstractTestCase;
+use Metricool\Tests\Unit\AbstractUnitTest;
 use Metricool\Support\Validation\Validator;
 use Metricool\Exceptions\ValidationException;
 
@@ -13,7 +13,7 @@ use Metricool\Exceptions\ValidationException;
  * Tests how {@see Validator} applies the rules to the request data and which
  * errors it gives.
  */
-class ValidatorTest extends AbstractTestCase
+class ValidatorTest extends AbstractUnitTest
 {
     /**
      * `validate()` returns only the fields that have a rule. It removes the

@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace Metricool\Tests\Unit\Support\Utility;
 
 use Brain\Monkey\Functions;
-use Metricool\Tests\Unit\AbstractTestCase;
+use Metricool\Tests\Unit\AbstractUnitTest;
 use Metricool\Support\Utility\StringUtility;
 
 /**
  * Tests the text conversions of {@see StringUtility}.
  */
-class StringUtilityTest extends AbstractTestCase
+class StringUtilityTest extends AbstractUnitTest
 {
     /**
      * The title of a page URL is the path without the site URL, with spaces

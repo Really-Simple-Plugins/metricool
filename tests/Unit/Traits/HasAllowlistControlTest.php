@@ -6,12 +6,12 @@ namespace Metricool\Tests\Unit\Traits;
 
 use Brain\Monkey\Functions;
 use Metricool\Traits\HasAllowlistControl;
-use Metricool\Tests\Unit\AbstractTestCase;
+use Metricool\Tests\Unit\AbstractUnitTest;
 
 /**
  * Tests the capability check of {@see HasAllowlistControl}.
  */
-class HasAllowlistControlTest extends AbstractTestCase
+class HasAllowlistControlTest extends AbstractUnitTest
 {
     private const MANAGE_CAPABILITY = 'metricool_manage';
 

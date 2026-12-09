@@ -12,7 +12,7 @@ use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
  * Base class for the unit tests. WordPress does not run in a unit test, so
  * Brain Monkey replaces the WordPress functions.
  */
-abstract class AbstractTestCase extends PHPUnitTestCase
+abstract class AbstractUnitTest extends PHPUnitTestCase
 {
     use MockeryPHPUnitIntegration;
 

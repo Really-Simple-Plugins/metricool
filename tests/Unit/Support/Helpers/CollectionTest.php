@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace Metricool\Tests\Unit\Support\Helpers;
 
 use Metricool\Support\Helpers\Collection;
-use Metricool\Tests\Unit\AbstractTestCase;
+use Metricool\Tests\Unit\AbstractUnitTest;
 
 /**
  * Tests the {@see Collection} methods that the plugin uses to sort and filter
  * statistics.
  */
-class CollectionTest extends AbstractTestCase
+class CollectionTest extends AbstractUnitTest
 {
     /**
      * An empty collection has no first item, so `first()` returns null.

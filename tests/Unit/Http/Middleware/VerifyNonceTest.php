@@ -6,14 +6,14 @@ namespace Metricool\Tests\Unit\Http\Middleware;
 
 use Mockery;
 use Brain\Monkey\Functions;
-use Metricool\Tests\Unit\AbstractTestCase;
+use Metricool\Tests\Unit\AbstractUnitTest;
 use Metricool\Http\Middleware\VerifyNonce;
 
 /**
  * Tests that {@see VerifyNonce} checks the nonce only for requests that
  * change data.
  */
-class VerifyNonceTest extends AbstractTestCase
+class VerifyNonceTest extends AbstractUnitTest
 {
     /**
      * The value that `wp_verify_nonce()` returns for a nonce that the site

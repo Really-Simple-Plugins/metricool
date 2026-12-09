@@ -7,7 +7,7 @@ namespace Metricool\Tests\Unit\Support\Builders;
 use DateTimeZone;
 use Brain\Monkey\Functions;
 use Metricool\Support\Helpers\Collection;
-use Metricool\Tests\Unit\AbstractTestCase;
+use Metricool\Tests\Unit\AbstractUnitTest;
 use Metricool\Http\Metricool\DTOs\TimelineDTO;
 use Metricool\Support\Builders\StatsTimelineBuilder;
 
@@ -15,7 +15,7 @@ use Metricool\Support\Builders\StatsTimelineBuilder;
  * Tests how {@see StatsTimelineBuilder} combines the results of more metrics
  * into one timeline.
  */
-class StatsTimelineBuilderTest extends AbstractTestCase
+class StatsTimelineBuilderTest extends AbstractUnitTest
 {
     /**
      * 2026-01-01 00:00 UTC, in milliseconds.
