@@ -26,9 +26,6 @@ phpunit:unit:
 #
 # @uses .php_setup PHP, Composer and the project dependencies.
 # @uses .manual_mr_rules Manual job in merge request pipelines only.
-# @variable WP_VERSION WordPress core version: minimum (the "Requires at least"
-#           value in metricool.php), latest, or a version number, for example
-#           6.6.2. The matrix runs the job for minimum and latest.
 ##
 phpunit:integration:
   stage: test
