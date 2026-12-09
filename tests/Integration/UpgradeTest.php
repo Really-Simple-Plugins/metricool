@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Metricool\Tests\Integration;
 
-use WP_UnitTestCase;
 use Metricool\Bootstrap\App;
 use Metricool\Services\TrackingScriptService;
 use Metricool\Support\Helpers\Storages\EnvironmentConfig;
@@ -12,7 +11,7 @@ use Metricool\Support\Helpers\Storages\EnvironmentConfig;
 /**
  * Runs the upgrade flow and the migrations against the real options table.
  */
-class UpgradeTest extends WP_UnitTestCase
+class UpgradeTest extends AbstractIntegrationTest
 {
     private const UPGRADE_ACTION = 'metricool_plugin_version_upgrade';
     private const VERSION_OPTION = '_metricool_current_version';

@@ -4,28 +4,22 @@ declare(strict_types=1);
 
 namespace Metricool\Tests\Integration;
 
-use WP_UnitTestCase;
 use Metricool\Services\TrackingScriptService;
 
 /**
  * Checks the tracking script output on the frontend.
  */
-class TrackingScriptTest extends WP_UnitTestCase
+class TrackingScriptTest extends AbstractIntegrationTest
 {
     private const HANDLE = 'metricool_tracking_script';
     private const TRACKING_HASH = 'abc123';
 
     /**
-     * WP_UnitTestCase runs this method before each test. It removes the
-     * registered scripts, so each test starts without the tracking script. The
-     * method name must be the same as in WordPress, so the camelCase rules do
-     * not apply.
-     *
-     * @SuppressWarnings("PHPMD.CamelCaseMethodName")
+     * Removes the registered scripts, so each test starts without the
+     * tracking script.
      */
-    public function set_up(): void // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- WordPress method name.
+    protected function prepareTest(): void
     {
-        parent::set_up();
         $GLOBALS['wp_scripts'] = null;
     }
 

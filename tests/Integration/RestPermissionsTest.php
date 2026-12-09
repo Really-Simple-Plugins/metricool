@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Metricool\Tests\Integration;
 
 use WP_REST_Request;
-use WP_UnitTestCase;
 use Metricool\Bootstrap\App;
 use Metricool\Services\CapabilityService;
 
@@ -14,7 +13,7 @@ use Metricool\Services\CapabilityService;
  * tests mock current_user_can() and wp_verify_nonce(), so they cannot prove
  * this behaviour.
  */
-class RestPermissionsTest extends WP_UnitTestCase
+class RestPermissionsTest extends AbstractIntegrationTest
 {
     private const HTTP_OK = 200;
     private const HTTP_UNAUTHORIZED = 401;
@@ -25,16 +24,11 @@ class RestPermissionsTest extends WP_UnitTestCase
     private const CAPABILITY = 'metricool_manage';
 
     /**
-     * WP_UnitTestCase runs this method before each test. It gives the default
-     * roles the manage capability, as the plugin activation does. The method
-     * name must be the same as in WordPress, so the camelCase rules do not
-     * apply.
-     *
-     * @SuppressWarnings("PHPMD.CamelCaseMethodName")
+     * Gives the default roles the manage capability, as the plugin activation
+     * does.
      */
-    public function set_up(): void // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- WordPress method name.
+    protected function prepareTest(): void
     {
-        parent::set_up();
         App::getInstance()->get(CapabilityService::class)->addSiteCapability(self::CAPABILITY);
     }
 
