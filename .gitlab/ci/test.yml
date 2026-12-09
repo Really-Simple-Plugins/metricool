@@ -22,8 +22,8 @@ phpunit:unit:
 # Runs the integration tests with wp-phpunit, WordPress core and MariaDB.
 #
 # The job downloads the WordPress core version in WP_VERSION and installs the
-# matching wp-phpunit version. The script sets the database connection,
-# because project and group CI/CD variables override job variables. The job is
+# matching wp-phpunit version. The job sets only the database host. The other
+# database values are the defaults in phpunit-integration.xml.dist. The job is
 # manual and optional, so it does not block the merge.
 #
 # @uses .php_setup PHP, Composer and the project dependencies.
@@ -40,13 +40,13 @@ phpunit:integration:
     - name: mariadb:11
       alias: mariadb
   variables:
+    # Same database and password as the defaults in phpunit-integration.xml.dist
     MARIADB_ROOT_PASSWORD: root
     MARIADB_DATABASE: wordpress_test
+    WP_TESTS_DB_HOST: mariadb
     WP_VERSION: latest
     WP_CORE_DIR: /tmp/wordpress
   script:
-    # Project and group CI/CD variables override job variables, so set the connection here
-    - export DB_HOST=mariadb DB_NAME="$MARIADB_DATABASE" DB_USER=root DB_PASSWORD="$MARIADB_ROOT_PASSWORD"
     - docker-php-ext-install -j"$(nproc)" mysqli > /dev/null
     - |
       if [ "$WP_VERSION" = latest ]; then

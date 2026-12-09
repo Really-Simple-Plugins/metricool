@@ -10,10 +10,10 @@
 
 define('ABSPATH', getenv('WP_CORE_DIR') . '/');
 
-define('DB_NAME', getenv('DB_NAME'));
-define('DB_USER', getenv('DB_USER'));
-define('DB_PASSWORD', getenv('DB_PASSWORD'));
-define('DB_HOST', getenv('DB_HOST'));
+define('DB_NAME', getenv('WP_TESTS_DB_NAME'));
+define('DB_USER', getenv('WP_TESTS_DB_USER'));
+define('DB_PASSWORD', getenv('WP_TESTS_DB_PASSWORD'));
+define('DB_HOST', getenv('WP_TESTS_DB_HOST'));
 define('DB_CHARSET', 'utf8mb4');
 define('DB_COLLATE', '');
 
