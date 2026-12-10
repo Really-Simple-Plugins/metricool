@@ -33,7 +33,7 @@ export const DashboardLayout = () => {
                 onOpenChange={() => dispatch({ dispatchType: "setDashboardModalClosed" })}
                 className={"flex flex-col justify-center items-center"}
             >
-                <FlexContainer id={"onboarding-completed-content"} direction={"column"} className={"justify-center items-center !gap-6"}>
+                <FlexContainer id={"onboarding-completed-modal-content"} direction={"column"} className={"justify-center items-center !gap-6"}>
                     <img src={`${pluginData.assets_url}img/onboarding-completed.svg`} alt={__("Checkmark icon", "metricool")}/>
                     <FlexContainer direction={"column"} className={"!gap-2"}>
                         <DialogHeader className={"justify-center items-center"}>
