@@ -67,8 +67,8 @@ phpunit:integration:
     # Install WordPress core in the ABSPATH of tests/Integration/wp-config.php
     - mkdir -p "$WP_CORE_DIR"
     - curl -sSfL "https://wordpress.org/wordpress-$WP_ARCHIVE_VERSION.tar.gz" | tar xz --strip-components=1 -C "$WP_CORE_DIR"
-    # Install the test library for the same WordPress version, then run the tests.
-    # --no-plugins stops wpify-scoper: the scoped packages are already installed.
+    # Install the test library for the same WordPress version, without scoping (--no-plugins)
     - composer require --dev --no-plugins --no-interaction --no-progress --quiet -W "wp-phpunit/wp-phpunit:$WP_PHPUNIT_VERSION"
+    # Run the tests
     - vendor/bin/phpunit -c phpunit-integration.xml.dist
 # --- End of phpunit:integration
