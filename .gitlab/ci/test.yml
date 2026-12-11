@@ -72,3 +72,55 @@ phpunit:integration:
     # Run the tests
     - vendor/bin/phpunit -c phpunit-integration.xml.dist
 # --- End of phpunit:integration
+
+##
+# Runs the Playwright E2E tests on Apache, PHP-FPM, HTTPS and MariaDB.
+#
+# The runners do not allow Docker in Docker, so SITE_SERVER=host runs Apache
+# and PHP-FPM inside the Playwright job container against the MariaDB service.
+# The matrix tests PHP 8.2 with the latest WordPress and PHP 7.4 with the
+# minimum WordPress version. With `needs: []` the job does not wait for the
+# static stage.
+#
+# @uses .composer_install Installs Composer to build the scoped dependencies.
+# @uses .mr_rules Merge request pipelines only.
+# @artifacts tests/e2e/playwright-report/ and tests/e2e/test-results/ (7 days).
+##
+playwright:e2e:
+  stage: test
+  needs: []
+  extends:
+    - .mr_rules
+  image: mcr.microsoft.com/playwright:v1.65.2-noble
+  services:
+    - name: mariadb:11
+      alias: mariadb
+  variables:
+    MARIADB_ROOT_PASSWORD: root
+    MARIADB_DATABASE: wordpress
+    SITE_SERVER: host
+    SITE_DB_HOST: mariadb
+  parallel:
+    matrix:
+      - PHP_VERSION: "8.2"
+        WP_VERSION: "latest-wp"
+      - PHP_VERSION: "7.4"
+        WP_VERSION: "minimum-wp"
+  before_script:
+    - apt-get update -qq
+    - apt-get install -yqq --no-install-recommends unzip php-cli php-zip php-xml php-mbstring php-curl > /dev/null
+    - !reference [.composer_install, script]
+  script:
+    - (cd react && npm ci && npm run build)
+    - composer install --no-interaction --no-progress --prefer-dist --quiet
+    - composer install --no-interaction --no-progress --prefer-dist --quiet --no-dev --optimize-autoloader
+    - cd tests/e2e
+    - npm ci
+    - npm test
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - tests/e2e/playwright-report/
+      - tests/e2e/test-results/
+# --- End of playwright:e2e
