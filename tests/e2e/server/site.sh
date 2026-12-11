@@ -10,6 +10,7 @@ set -eu
 SITE_DIR="$(dirname "$0")"
 PLUGIN_DIR=../..
 DOCUMENT_ROOT=/var/www/html
+DB_NAME=wordpress_e2e_test
 
 site_exec() {
     runuser -u www-data -- "$@"
@@ -40,14 +41,14 @@ start() {
     start_server
 
     wp core download --version="$(resolve_wp_version)" --force
-    wp config create --dbhost="$SITE_DB_HOST" --dbname=wordpress \
+    wp config create --dbhost="$SITE_DB_HOST" --dbname="$DB_NAME" \
         --dbuser=root --dbpass=root --skip-check --force \
         --extra-php <<'PHP'
 define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
 PHP
-    php -r '$db = new mysqli(getenv("SITE_DB_HOST"), "root", "root"); $db->query("DROP DATABASE IF EXISTS wordpress"); $db->query("CREATE DATABASE wordpress");'
+    php -r '$db = new mysqli(getenv("SITE_DB_HOST"), "root", "root"); $db->query("DROP DATABASE IF EXISTS `" . $argv[1] . "`"); $db->query("CREATE DATABASE `" . $argv[1] . "`");' -- "$DB_NAME"
     wp core install --url="https://$SITE_HOSTNAME:$SITE_PORT" --title="E2E" \
         --admin_user="$ADMIN_USER" --admin_password="$ADMIN_PASSWORD" \
         --admin_email="$ADMIN_USER@$SITE_HOSTNAME" --skip-email

@@ -97,7 +97,7 @@ playwright:e2e:
       alias: mariadb
   variables:
     MARIADB_ROOT_PASSWORD: root
-    MARIADB_DATABASE: wordpress
+    MARIADB_DATABASE: wordpress_e2e_test
   parallel:
     matrix:
       - PHP_VERSION: "8.2"
