@@ -4,9 +4,7 @@ name: wordpress-e2e
 services:
   mariadb:
     image: mariadb:11
-    environment:
-      MARIADB_ROOT_PASSWORD: root
-      MARIADB_DATABASE: wordpress_e2e_test
+    env_file: site.env
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 2s
@@ -17,10 +15,11 @@ services:
       context: .
       dockerfile: e2e.Dockerfile
       args:
-        PHP_VERSION: ${PHP_VERSION:-8.2}
+        - PHP_VERSION
+    env_file: site.env
     environment:
-      PHP_VERSION: ${PHP_VERSION:-8.2}
-      WP_VERSION: ${WP_VERSION:-latest-wp}
+      - PHP_VERSION
+      - WP_VERSION
     volumes:
       - ../../..:/workspace
       - node_modules:/workspace/tests/e2e/node_modules
