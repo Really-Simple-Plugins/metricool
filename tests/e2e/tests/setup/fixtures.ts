@@ -1,11 +1,19 @@
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { type BrowserContext, expect, test as base } from '@playwright/test';
-import { siteEnv } from './env';
+import { type Browser, type BrowserContext, expect, test as base } from '@playwright/test';
+import { getSiteEnv } from './env';
 
 const SITE_SCRIPT = fileURLToPath(new URL('../../server/site.sh', import.meta.url));
+const READ_DEBUG_LOG_ACTION = 'read-debug-log';
+const LOGIN_PAGE = '/wp-login.php';
+const USERNAME_INPUT_SELECTOR = '#user_login';
+const PASSWORD_INPUT_SELECTOR = '#user_pass';
+const LOGIN_SUBMIT_SELECTOR = '#wp-submit';
+const ADMIN_DASHBOARD_URL = /\/wp-admin\/$/;
 
 export type Role = 'admin' | 'guest';
+type AuthenticatedRole = Exclude<Role, 'guest'>;
+type Credentials = { user: string; password: string };
 type StorageState = Awaited<ReturnType<BrowserContext['storageState']>>;
 
 type TestFixtures = {
@@ -15,11 +23,50 @@ type TestFixtures = {
 };
 
 type WorkerFixtures = {
-    authStates: Map<Role, StorageState>;
+    cachedStorageStates: Map<Role, StorageState>;
 };
 
-const ROLE_CREDENTIALS: Record<Exclude<Role, 'guest'>, () => { user: string; password: string }> = {
-    admin: () => ({ user: siteEnv('ADMIN_USER'), password: siteEnv('ADMIN_PASSWORD') }),
+const EMPTY_STORAGE_STATE: StorageState = {
+    cookies: [],
+    origins: [],
+};
+
+const ROLE_CREDENTIALS: Record<AuthenticatedRole, () => Credentials> = {
+    admin: () => ({
+        user: getSiteEnv('ADMIN_USER'),
+        password: getSiteEnv('ADMIN_PASSWORD'),
+    }),
+};
+
+const logInAs = async (
+    browser: Browser,
+    baseURL: string | undefined,
+    role: AuthenticatedRole,
+): Promise<StorageState> => {
+    const { user, password } = ROLE_CREDENTIALS[role]();
+    const context = await browser.newContext({
+        baseURL,
+        ignoreHTTPSErrors: true,
+    });
+    const page = await context.newPage();
+
+    await page.goto(LOGIN_PAGE);
+    await page.locator(USERNAME_INPUT_SELECTOR).fill(user);
+    await page.locator(PASSWORD_INPUT_SELECTOR).fill(password);
+    await page.locator(LOGIN_SUBMIT_SELECTOR).click();
+    await page.waitForURL(ADMIN_DASHBOARD_URL);
+
+    const state = await context.storageState();
+    await context.close();
+    return state;
+};
+
+const readDebugLog = (): string => {
+    return execFileSync(
+        SITE_SCRIPT,
+        [READ_DEBUG_LOG_ACTION],
+        { encoding: 'utf8' },
+    );
 };
 
 /**
@@ -35,34 +82,27 @@ const ROLE_CREDENTIALS: Record<Exclude<Role, 'guest'>, () => { user: string; pas
 export const test = base.extend<TestFixtures, WorkerFixtures>({
     role: ['admin', { option: true }],
 
-    authStates: [
+    cachedStorageStates: [
         async ({}, use) => {
             await use(new Map());
         },
         { scope: 'worker' },
     ],
 
-    storageState: async ({ browser, baseURL, role, authStates }, use) => {
+    storageState: async ({ browser, baseURL, role, cachedStorageStates }, use) => {
         if (role === 'guest') {
-            await use({ cookies: [], origins: [] });
+            await use(EMPTY_STORAGE_STATE);
             return;
         }
 
-        let state = authStates.get(role);
-        if (!state) {
-            const { user, password } = ROLE_CREDENTIALS[role]();
-            const context = await browser.newContext({ baseURL, ignoreHTTPSErrors: true });
-            const page = await context.newPage();
-            await page.goto('/wp-login.php');
-            await page.locator('#user_login').fill(user);
-            await page.locator('#user_pass').fill(password);
-            await page.locator('#wp-submit').click();
-            await page.waitForURL(/\/wp-admin\/$/);
-            state = await context.storageState();
-            await context.close();
-            authStates.set(role, state);
+        const cachedState = cachedStorageStates.get(role);
+        if (cachedState !== undefined) {
+            await use(cachedState);
+            return;
         }
 
+        const state = await logInAs(browser, baseURL, role);
+        cachedStorageStates.set(role, state);
         await use(state);
     },
 
@@ -70,8 +110,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
         async ({}, use) => {
             await use();
 
-            const log = execFileSync(SITE_SCRIPT, ['read-debug-log'], { encoding: 'utf8' });
-            expect(log, 'PHP wrote to wp-content/debug.log').toBe('');
+            expect(readDebugLog(), 'PHP wrote to wp-content/debug.log').toBe('');
         },
         { auto: true },
     ],

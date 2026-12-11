@@ -66,8 +66,9 @@ PHP
     wp eval 'add_filter("got_mod_rewrite", "__return_true"); global $wp_rewrite; $wp_rewrite->set_permalink_structure("/%postname%/"); $wp_rewrite->flush_rules(true);'
 
     # Copy the plugin, so the site does not need access to the build directory.
+    plugin_target="$DOCUMENT_ROOT/wp-content/plugins/$PLUGIN_SLUG"
     tar -C "$PLUGIN_DIR" --exclude=.git --exclude=node_modules --exclude=./tests -c . \
-        | site_exec sh -c "mkdir -p $DOCUMENT_ROOT/wp-content/plugins/$PLUGIN_SLUG && tar -x -C $DOCUMENT_ROOT/wp-content/plugins/$PLUGIN_SLUG"
+        | site_exec sh -c 'mkdir -p "$1" && tar -x -C "$1"' _ "$plugin_target"
     wp plugin activate "$PLUGIN_SLUG"
 }
 
@@ -76,8 +77,9 @@ stop() {
         docker compose down --volumes --remove-orphans
     else
         apache2ctl stop || true
-        if [ -f "/run/php/php$PHP_VERSION-fpm.pid" ]; then
-            kill "$(cat "/run/php/php$PHP_VERSION-fpm.pid")" || true
+        pid_file="/run/php/php$PHP_VERSION-fpm.pid"
+        if [ -f "$pid_file" ]; then
+            kill "$(cat "$pid_file")" || true
         fi
     fi
 }

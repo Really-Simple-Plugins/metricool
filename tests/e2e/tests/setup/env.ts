@@ -15,7 +15,7 @@ export const loadSiteEnv = (pluginSlug: string): void => {
  * Returns the value of a site variable. A variable that is not set stops the
  * tests with an error, so a wrong name does not give a wrong site URL.
  */
-export const siteEnv = (name: string): string => {
+export const getSiteEnv = (name: string): string => {
     const value = process.env[name];
     if (value === undefined) {
         throw new Error(`The E2E variable ${name} is not set.`);

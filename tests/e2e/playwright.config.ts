@@ -1,11 +1,12 @@
-import { loadSiteEnv, siteEnv } from './tests/setup/env';
 import { defineConfig, devices } from '@playwright/test';
+import { getSiteEnv, loadSiteEnv } from './tests/setup/env';
 
-loadSiteEnv('metricool');
-
+const PLUGIN_SLUG = 'metricool';
 const TEST_TIMEOUT_MS = 60_000;
 const CI_RETRIES = 1;
 const IS_CI = process.env.CI === 'true';
+
+loadSiteEnv(PLUGIN_SLUG);
 
 export default defineConfig({
     testDir: './tests',
@@ -16,10 +17,19 @@ export default defineConfig({
     retries: IS_CI ? CI_RETRIES : 0,
     timeout: TEST_TIMEOUT_MS,
     globalSetup: './tests/setup/global-setup.ts',
-    reporter: [['list'], ['html', { open: 'never', outputFolder: './artifacts/report' }]],
+    reporter: [
+        ['list'],
+        [
+            'html',
+            {
+                open: 'never',
+                outputFolder: './artifacts/report',
+            },
+        ],
+    ],
     use: {
         ...devices['Desktop Chrome'],
-        baseURL: `https://${siteEnv('SITE_HOSTNAME')}:${siteEnv('SITE_PORT')}`,
+        baseURL: `https://${getSiteEnv('SITE_HOSTNAME')}:${getSiteEnv('SITE_PORT')}`,
         // The site uses a self-signed certificate.
         ignoreHTTPSErrors: true,
         screenshot: 'only-on-failure',
