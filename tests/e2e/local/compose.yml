@@ -1,5 +1,5 @@
 # Runs the local E2E tests in the same Playwright image as CI.
-name: wordpress-e2e
+name: ${PLUGIN_SLUG:-metricool}-e2e
 
 services:
   mariadb:

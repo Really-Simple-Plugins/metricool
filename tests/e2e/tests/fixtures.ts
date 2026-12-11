@@ -8,7 +8,6 @@ const LOGIN_PAGE = '/wp-login.php';
 const USERNAME_INPUT_SELECTOR = '#user_login';
 const PASSWORD_INPUT_SELECTOR = '#user_pass';
 const LOGIN_SUBMIT_SELECTOR = '#wp-submit';
-const ADMIN_DASHBOARD_URL = /\/wp-admin\/$/;
 
 export type Role = 'admin' | 'guest';
 type AuthenticatedRole = Exclude<Role, 'guest'>;
@@ -42,8 +41,8 @@ const ROLE_CREDENTIALS: Record<AuthenticatedRole, () => Credentials> = {
 };
 
 /**
- * Logs in through a temporary browser context and waits for /wp-admin/.
- * This triggers `admin_init` and plugin activation hooks before the first test.
+ * Logs in through a temporary browser context and waits until WordPress leaves /wp-login.php.
+ * This works for any role and triggers login and admin hooks before the first test.
  */
 const logInAs = async (
     browser: Browser,
@@ -62,7 +61,7 @@ const logInAs = async (
     await page.locator(USERNAME_INPUT_SELECTOR).fill(user);
     await page.locator(PASSWORD_INPUT_SELECTOR).fill(password);
     await page.locator(LOGIN_SUBMIT_SELECTOR).click();
-    await page.waitForURL(ADMIN_DASHBOARD_URL);
+    await page.waitForURL((url) => !url.pathname.endsWith(LOGIN_PAGE));
 
     const storageState = await context.storageState();
     await context.close();
@@ -70,7 +69,8 @@ const logInAs = async (
 };
 
 /**
- * Reads wp-content/debug.log and clears it so a PHP error only fails the test that caused it.
+ * Reads and clears wp-content/debug.log after each test.
+ * The first test also catches PHP errors written during setup and login.
  */
 const readAndClearDebugLog = (): string => {
     if (!existsSync(DEBUG_LOG_PATH)) {

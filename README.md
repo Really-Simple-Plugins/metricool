@@ -123,7 +123,7 @@ Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp docker compose -f local/compose.
 
 #### GitLab CI
 
-GitLab CI runs the manual `playwright:e2e` job (`.gitlab/ci/test.yml`) directly in the Playwright image with a `mariadb:11` service — it does not use `tests/e2e/local/`. Instead, it runs the same shared `tests/e2e/scripts/install-server.sh` and `tests/e2e/scripts/start-wordpress.sh` scripts for both `PHP 8.2 / latest-wp` and `PHP 7.4 / minimum-wp`.
+GitLab CI runs the manual `playwright:e2e` job (`.gitlab/ci/test.yml`) in the Playwright image with a `mariadb:11` service. It does not use `tests/e2e/local/`. Instead, it runs the shared `tests/e2e/scripts/install-server.sh` and `tests/e2e/scripts/start-wordpress.sh` scripts for both `PHP 8.2 / latest-wp` and `PHP 7.4 / minimum-wp`.
 
 #### Directory layout
 
