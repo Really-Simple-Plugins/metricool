@@ -107,10 +107,12 @@ playwright:e2e:
         WP_VERSION: "minimum-wp"
   before_script:
     - tests/e2e/scripts/install-server.sh
+    # wpify/scoper requires PHP 8+ even when the E2E server tests PHP 7.4.
+    - command -v php8.2 > /dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -yqq --no-install-recommends php8.2-cli php8.2-mbstring php8.2-xml > /dev/null
     - !reference [.composer_install, script]
   script:
     - (cd react && npm ci && npm run build)
-    - composer install --no-interaction --no-progress --prefer-dist --quiet
+    - php8.2 /usr/local/bin/composer install --no-interaction --no-progress --prefer-dist --quiet
     - tests/e2e/scripts/start-wordpress.sh
     - cd tests/e2e
     - npm ci

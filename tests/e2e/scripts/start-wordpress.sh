@@ -19,7 +19,7 @@ run_as_www_data() {
 # The default 128 MB PHP memory limit is too small to extract WordPress.
 wp() {
     run_as_www_data env WP_CLI_CACHE_DIR=/tmp/wp-cli-cache \
-        php -d memory_limit=512M /usr/local/bin/wp --path="$DOCUMENT_ROOT" "$@"
+        "php$PHP_VERSION" -d memory_limit=512M /usr/local/bin/wp --path="$DOCUMENT_ROOT" "$@"
 }
 
 # Resolve WP_VERSION aliases (minimum-wp or latest-wp) to a WP-CLI version value.
@@ -48,7 +48,7 @@ start_server() {
 
 # Recreate the dedicated E2E database so each run starts from a clean state.
 reset_database() {
-    php -r '
+    "php$PHP_VERSION" -r '
         mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
         $db = new mysqli(getenv("SITE_DB_HOST"), "root", getenv("MARIADB_ROOT_PASSWORD"));
         $name = getenv("MARIADB_DATABASE");
