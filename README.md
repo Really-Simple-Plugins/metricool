@@ -99,23 +99,39 @@ The values of the test site are in `tests/Integration/wp-config.php`. The databa
 
 ### 7. E2E tests
 
-The Playwright tests run in the same container image as CI. The container runs Apache with HTTPS, PHP-FPM, MariaDB and the plugin as `metricool`. Requirements: Docker with Compose. Build the React application and run `composer install` first.
+Playwright tests run inside the same `mcr.microsoft.com/playwright` container image locally and in GitLab CI, on Apache with HTTPS (`https://wordpress.localhost`, self-signed certificate), PHP-FPM, MariaDB and the plugin as `metricool`.
+
+#### Local testing
+
+Requirements: Docker with Compose. Build the React application and run `composer install` first.
 
 ```bash
 cd tests/e2e
-docker compose -f environment/compose.yml run --rm --build e2e
+docker compose -f local/compose.yml run --rm --build e2e
 ```
 
-This command starts MariaDB, installs Apache and PHP-FPM on https://wordpress.localhost (self-signed certificate), and runs the tests. Reports are saved in `tests/e2e/artifacts/`. Stop MariaDB with `docker compose -f environment/compose.yml down -v`. Use these environment variables to select versions:
+Docker Compose uses `tests/e2e/local/` to start MariaDB, build a cached image with Apache and PHP-FPM (`scripts/install-server.sh`), start WordPress (`scripts/start-wordpress.sh`) and run Playwright. Reports are saved in `tests/e2e/artifacts/`. Stop MariaDB with `docker compose -f local/compose.yml down -v`.
+
+Use environment variables to override the defaults in `tests/e2e/.env`:
 
 | Variable | Default | Values |
 | - | - | - |
 | `PHP_VERSION` | `8.2` | A PHP version from the `ondrej/php` PPA, for example `7.4` |
 | `WP_VERSION` | `latest-wp` | `minimum-wp` (the "Requires at least" header), `latest-wp` or a version number, for example `6.6` |
 
-Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp docker compose -f environment/compose.yml run --rm --build e2e`.
+Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp docker compose -f local/compose.yml run --rm --build e2e`.
 
-The environment, support and test files are in `tests/e2e/environment/`, `tests/e2e/support/` and `tests/e2e/tests/`. The E2E configuration is in `tests/e2e/.env`.
+#### GitLab CI
+
+GitLab CI runs the manual `playwright:e2e` job (`.gitlab/ci/test.yml`) directly in the Playwright image with a `mariadb:11` service — it does not use `tests/e2e/local/`. Instead, it runs the same shared `tests/e2e/scripts/install-server.sh` and `tests/e2e/scripts/start-wordpress.sh` scripts for both `PHP 8.2 / latest-wp` and `PHP 7.4 / minimum-wp`.
+
+#### Directory layout
+
+- `tests/e2e/local/` — local-only Docker files (`Dockerfile`, `compose.yml`).
+- `tests/e2e/scripts/` — server and WordPress scripts shared by local runs and CI.
+- `tests/e2e/support/` — shared test helpers (`env.ts`).
+- `tests/e2e/tests/` — Playwright fixtures (`fixtures.ts`) and specs (`*.spec.ts`).
+- `tests/e2e/.env` — default configuration for local runs and CI.
 
 ## Contribute
 
