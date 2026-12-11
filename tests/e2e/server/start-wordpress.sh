@@ -9,7 +9,7 @@ PLUGIN_DIR="$(cd "$SERVER_DIR/../../.." && pwd)"
 while IFS='=' read -r key value; do
     case "$key" in ''|'#'*) continue ;; esac
     eval ": \"\${$key:=$value}\"; export $key"
-done < "$SERVER_DIR/.env"
+done < "$SERVER_DIR/../.env"
 
 run_as_www_data() {
     runuser -u www-data -- "$@"

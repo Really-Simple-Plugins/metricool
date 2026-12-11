@@ -8,7 +8,7 @@ WP_CLI_VERSION=2.12.0
 while IFS='=' read -r key value; do
     case "$key" in ''|'#'*) continue ;; esac
     eval ": \"\${$key:=$value}\"; export $key"
-done < "$(dirname "$0")/.env"
+done < "$(dirname "$0")/../.env"
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq

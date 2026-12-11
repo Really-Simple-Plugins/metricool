@@ -115,7 +115,7 @@ This command starts MariaDB, installs Apache and PHP-FPM on https://wordpress.lo
 
 Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp docker compose -f server/compose.yml run --rm --build e2e`.
 
-The server and Playwright setup files are in `tests/e2e/server/` and `tests/e2e/tests/setup/`. The E2E configuration is in `tests/e2e/server/.env`.
+The server and Playwright setup files are in `tests/e2e/server/` and `tests/e2e/tests/setup/`. The E2E configuration is in `tests/e2e/.env`.
 
 ## Contribute
 

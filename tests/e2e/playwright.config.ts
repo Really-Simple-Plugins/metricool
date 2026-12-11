@@ -1,11 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
-import { getEnv, loadEnv } from './tests/setup/env';
+import { getEnv } from './tests/setup/env';
 
 const TEST_TIMEOUT_MS = 60_000;
 const CI_RETRIES = 1;
 const IS_CI = process.env.CI === 'true';
-
-loadEnv();
 
 export default defineConfig({
     testDir: './tests',

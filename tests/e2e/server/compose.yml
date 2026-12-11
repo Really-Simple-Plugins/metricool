@@ -4,7 +4,7 @@ name: wordpress-e2e
 services:
   mariadb:
     image: mariadb:11
-    env_file: .env
+    env_file: ../.env
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 2s
@@ -12,10 +12,11 @@ services:
 
   e2e:
     build:
-      context: .
+      context: ..
+      dockerfile: server/Dockerfile
       args:
         - PHP_VERSION
-    env_file: .env
+    env_file: ../.env
     environment:
       - PHP_VERSION
       - WP_VERSION
