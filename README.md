@@ -97,6 +97,28 @@ composer test:integration
 
 The values of the test site are in `tests/Integration/wp-config.php`. The database host is `127.0.0.1`. Use `WP_TESTS_DB_HOST` to change it, for example `WP_TESTS_DB_HOST=localhost composer test:integration`.
 
+### 7. E2E tests
+
+The Playwright tests run in WordPress on Docker: Apache with HTTPS, PHP-FPM, MariaDB and the plugin as `metricool`. Requirements: Docker with Compose, and Node.js 20.12 or higher. Build the React application and run `composer install` first.
+
+```bash
+cd tests/e2e
+npm install
+npx playwright install chromium
+npm test
+```
+
+`npm test` starts a new site on https://metricool.localhost:8443 (self-signed certificate), runs the tests and removes the site. Use these environment variables to select the versions:
+
+| Variable | Default | Values |
+| - | - | - |
+| `PHP_VERSION` | `8.2` | A PHP version with an official `wordpress:php<version>-fpm` image, for example `7.4` |
+| `WP_VERSION` | `latest-wp` | `minimum-wp` (the "Requires at least" header), `latest-wp` or a version number, for example `6.6` |
+
+Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp npm test`.
+
+The generic site setup is in `tests/e2e/setup/`. The Metricool values are in `tests/e2e/plugin.env`.
+
 ## Contribute
 
 We welcome bug reports, feature requests and pull requests.
