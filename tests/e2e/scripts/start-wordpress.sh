@@ -6,9 +6,9 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PLUGIN_DIR="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 
 # Load defaults from .env without overwriting variables set in the shell or CI.
-while IFS='=' read -r key value; do
+while IFS='=' read -r key value || [ -n "$key" ]; do
     case "$key" in ''|'#'*) continue ;; esac
-    eval ": \"\${$key:=$value}\"; export $key"
+    eval "[ -n \"\${$key:-}\" ]" || export "$key=$value"
 done < "$SCRIPT_DIR/../.env"
 
 # Run commands as www-data so WordPress files keep web-server ownership.

@@ -5,9 +5,9 @@ set -eu
 WP_CLI_VERSION=2.12.0
 
 # Load defaults from .env without overwriting variables set in the shell or CI.
-while IFS='=' read -r key value; do
+while IFS='=' read -r key value || [ -n "$key" ]; do
     case "$key" in ''|'#'*) continue ;; esac
-    eval ": \"\${$key:=$value}\"; export $key"
+    eval "[ -n \"\${$key:-}\" ]" || export "$key=$value"
 done < "$(dirname "$0")/../.env"
 
 # Install Apache and the selected PHP-FPM version with WordPress extensions from ondrej/php.

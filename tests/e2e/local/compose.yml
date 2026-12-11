@@ -1,5 +1,5 @@
 # Runs the local E2E tests in the same Playwright image as CI.
-name: ${PLUGIN_SLUG:-metricool}-e2e
+name: ${PLUGIN_SLUG:-wordpress}-e2e
 
 services:
   mariadb:
@@ -11,6 +11,7 @@ services:
       retries: 30
 
   e2e:
+    image: wordpress-e2e-php:${PHP_VERSION:-8.2}
     build:
       context: ..
       dockerfile: local/Dockerfile
