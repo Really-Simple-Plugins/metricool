@@ -1,4 +1,3 @@
-# WordPress on PHP-FPM with WP-CLI, for the E2E tests.
 ARG PHP_VERSION=8.2
 FROM wordpress:php${PHP_VERSION}-fpm
 

@@ -1,4 +1,3 @@
-# Apache with HTTPS and PHP-FPM proxy, for the E2E tests.
 FROM httpd:2.4
 
 ARG SITE_HOSTNAME=wordpress.localhost

@@ -1,5 +1,4 @@
-# WordPress on Apache and PHP-FPM with HTTPS and MariaDB for the E2E tests (SITE_SERVER=docker).
-# site.sh sets the variables; the defaults are in site.env.
+# Used by site.sh when SITE_SERVER=docker; defaults are in site.env.
 name: wordpress-e2e
 
 services:

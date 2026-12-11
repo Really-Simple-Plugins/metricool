@@ -70,14 +70,8 @@ const readDebugLog = (): string => {
 };
 
 /**
- * Base test case for all E2E specs.
- *
- * Provides:
- * - Authenticated browser state via the `role` option (defaults to `admin`;
- *   override per file or describe block with `test.use({ role: 'guest' })`).
- *   Sessions are created lazily and cached in memory per worker.
- * - Automatic failure when PHP writes to wp-content/debug.log.
- * - Automatic failure on uncaught browser JavaScript errors (`pageerror`).
+ * Base test case for E2E specs. Defaults to an authenticated admin session;
+ * override per file or describe block with `test.use({ role: 'guest' })`.
  */
 export const test = base.extend<TestFixtures, WorkerFixtures>({
     role: ['admin', { option: true }],

@@ -18,11 +18,7 @@ const runSiteAction = (action: SiteAction, workingDirectory: string): void => {
     );
 };
 
-/**
- * Starts a new site with the plugin active before the tests, and returns the
- * teardown that removes the site after the tests. site.sh runs in the folder
- * of the Playwright config, so PLUGIN_DIR is relative to it.
- */
+// site.sh runs in the Playwright config directory so PLUGIN_DIR resolves relative to it.
 export default function globalSetup(config: FullConfig): () => void {
     const configDirectory = dirname(config.configFile ?? '');
     runSiteAction('start', configDirectory);
