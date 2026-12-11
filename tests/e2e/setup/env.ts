@@ -1,14 +1,14 @@
 import { fileURLToPath } from 'node:url';
 
 const SITE_ENV_FILE = fileURLToPath(new URL('./site.env', import.meta.url));
+export const ADMIN_STORAGE_STATE = fileURLToPath(new URL('./.auth/admin.json', import.meta.url));
 
 /**
- * Loads the plugin values and then the site defaults into process.env. A
- * variable that is already set keeps its value, so environment variables
- * override the plugin values, and the plugin values override the defaults.
+ * Loads the site defaults into process.env and sets PLUGIN_SLUG when not
+ * already set. Environment variables keep their values and override defaults.
  */
-export const loadSiteEnv = (pluginEnvFile: string): void => {
-    process.loadEnvFile(pluginEnvFile);
+export const loadSiteEnv = (pluginSlug: string): void => {
+    process.env.PLUGIN_SLUG ??= pluginSlug;
     process.loadEnvFile(SITE_ENV_FILE);
 };
 

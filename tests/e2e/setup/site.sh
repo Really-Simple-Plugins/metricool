@@ -2,13 +2,14 @@
 # Starts a new E2E site with the plugin active, stops it, or reads its debug.log.
 #
 # Usage: site.sh start|stop|read-debug-log
-# The variables come from site.env and plugin.env (see setup/global-setup.ts).
+# The variables come from site.env and playwright.config.ts (see setup/global-setup.ts).
 # SITE_SERVER=docker runs the site with Docker Compose. SITE_SERVER=host runs
 # Apache and PHP-FPM on this computer or container (CI without Docker): this
 # needs root on Ubuntu and a MariaDB server on SITE_DB_HOST.
 set -eu
 
 SITE_DIR="$(dirname "$0")"
+PLUGIN_DIR=../..
 DOCUMENT_ROOT=/var/www/html
 COMPOSE_FILE="$SITE_DIR/compose.yml"
 export COMPOSE_FILE
@@ -52,8 +53,8 @@ start() {
     start_server
 
     wp core download --version="$(resolve_wp_version)" --force
-    wp config create --dbhost="$SITE_DB_HOST" --dbname="$SITE_DB_NAME" \
-        --dbuser="$SITE_DB_USER" --dbpass="$SITE_DB_PASSWORD" --skip-check --force \
+    wp config create --dbhost="$SITE_DB_HOST" --dbname=wordpress \
+        --dbuser=root --dbpass=root --skip-check --force \
         --extra-php <<'PHP'
 define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', true );

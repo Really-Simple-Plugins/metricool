@@ -6,8 +6,8 @@ services:
   database:
     image: mariadb:11
     environment:
-      MARIADB_ROOT_PASSWORD: ${SITE_DB_PASSWORD}
-      MARIADB_DATABASE: ${SITE_DB_NAME}
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: wordpress
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 2s
@@ -39,7 +39,7 @@ services:
     volumes:
       - wordpress:/var/www/html
     ports:
-      - "${SITE_BIND_ADDRESS}:${SITE_PORT}:${SITE_PORT}"
+      - "127.0.0.1:${SITE_PORT}:${SITE_PORT}"
     networks:
       default:
         aliases:
