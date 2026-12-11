@@ -1,12 +1,12 @@
 #!/bin/sh
 # Controls the E2E WordPress site: start, stop, read and clear debug.log, or run WP-CLI.
 #
-# Usage: site.sh start|stop|read-and-clear-debug-log|wp [args...]
-# Variables come from site.env and playwright.config.ts.
+# Usage: wordpress.sh start|stop|read-and-clear-debug-log|wp [args...]
+# Variables come from .env and playwright.config.ts.
 set -eu
 
-SITE_DIR="$(cd "$(dirname "$0")" && pwd)"
-PLUGIN_DIR="$(cd "$SITE_DIR/../../.." && pwd)"
+SERVER_DIR="$(cd "$(dirname "$0")" && pwd)"
+PLUGIN_DIR="$(cd "$SERVER_DIR/../../.." && pwd)"
 DOCUMENT_ROOT=/var/www/html
 
 run_as_www_data() {
@@ -28,7 +28,7 @@ resolve_wp_version() {
 }
 
 start_server() {
-    "$SITE_DIR/install-server.sh"
+    "$SERVER_DIR/install-server.sh"
     grep -q " $SITE_HOSTNAME\$" /etc/hosts || echo "127.0.0.1 $SITE_HOSTNAME" >> /etc/hosts
     "/usr/sbin/php-fpm$PHP_VERSION" --daemonize
     apache2ctl start

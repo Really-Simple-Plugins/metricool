@@ -1,9 +1,9 @@
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { type Browser, type BrowserContext, expect, test as base } from '@playwright/test';
-import { getSiteEnv } from './env';
+import { getEnv } from './env';
 
-const SITE_SCRIPT = fileURLToPath(new URL('../../server/site.sh', import.meta.url));
+const WORDPRESS_SCRIPT = fileURLToPath(new URL('../../server/wordpress.sh', import.meta.url));
 const READ_AND_CLEAR_DEBUG_LOG_ACTION = 'read-and-clear-debug-log';
 const LOGIN_PAGE = '/wp-login.php';
 const USERNAME_INPUT_SELECTOR = '#user_login';
@@ -37,8 +37,8 @@ const EMPTY_STORAGE_STATE: StorageState = {
  */
 const ROLE_CREDENTIALS: Record<AuthenticatedRole, () => Credentials> = {
     admin: () => ({
-        user: getSiteEnv('ADMIN_USER'),
-        password: getSiteEnv('ADMIN_PASSWORD'),
+        user: getEnv('ADMIN_USER'),
+        password: getEnv('ADMIN_PASSWORD'),
     }),
 };
 
@@ -72,7 +72,7 @@ const logInAs = async (
 
 const readAndClearDebugLog = (): string => {
     return execFileSync(
-        SITE_SCRIPT,
+        WORDPRESS_SCRIPT,
         [READ_AND_CLEAR_DEBUG_LOG_ACTION],
         { encoding: 'utf8' },
     );
