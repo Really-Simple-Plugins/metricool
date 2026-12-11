@@ -1,12 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 import { getEnv, loadEnv } from './tests/setup/env';
 
-const PLUGIN_SLUG = 'metricool';
 const TEST_TIMEOUT_MS = 60_000;
 const CI_RETRIES = 1;
 const IS_CI = process.env.CI === 'true';
 
-loadEnv(PLUGIN_SLUG);
+loadEnv();
 
 export default defineConfig({
     testDir: './tests',
@@ -20,7 +19,6 @@ export default defineConfig({
     forbidOnly: IS_CI,
     retries: IS_CI ? CI_RETRIES : 0,
     timeout: TEST_TIMEOUT_MS,
-    globalSetup: './tests/setup/wordpress.ts',
     reporter: [
         ['list'],
         [
@@ -33,7 +31,7 @@ export default defineConfig({
     ],
     use: {
         ...devices['Desktop Chrome'],
-        baseURL: `https://${getEnv('SITE_HOSTNAME')}:${getEnv('SITE_PORT')}`,
+        baseURL: `https://${getEnv('SITE_HOSTNAME')}`,
         /** The local and CI E2E servers use a self-signed certificate. */
         ignoreHTTPSErrors: true,
         screenshot: 'only-on-failure',

@@ -1,10 +1,9 @@
-import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { existsSync, readFileSync, truncateSync } from 'node:fs';
+import { join } from 'node:path';
 import { type Browser, type BrowserContext, expect, test as base } from '@playwright/test';
 import { getEnv } from './env';
 
-const WORDPRESS_SCRIPT = fileURLToPath(new URL('../../server/wordpress.sh', import.meta.url));
-const READ_AND_CLEAR_DEBUG_LOG_ACTION = 'read-and-clear-debug-log';
+const DEBUG_LOG_PATH = join(getEnv('DOCUMENT_ROOT'), 'wp-content', 'debug.log');
 const LOGIN_PAGE = '/wp-login.php';
 const USERNAME_INPUT_SELECTOR = '#user_login';
 const PASSWORD_INPUT_SELECTOR = '#user_pass';
@@ -70,12 +69,17 @@ const logInAs = async (
     return storageState;
 };
 
+/**
+ * Reads wp-content/debug.log and clears it so a PHP error only fails the test that caused it.
+ */
 const readAndClearDebugLog = (): string => {
-    return execFileSync(
-        WORDPRESS_SCRIPT,
-        [READ_AND_CLEAR_DEBUG_LOG_ACTION],
-        { encoding: 'utf8' },
-    );
+    if (!existsSync(DEBUG_LOG_PATH)) {
+        return '';
+    }
+
+    const content = readFileSync(DEBUG_LOG_PATH, 'utf8');
+    truncateSync(DEBUG_LOG_PATH, 0);
+    return content;
 };
 
 /**

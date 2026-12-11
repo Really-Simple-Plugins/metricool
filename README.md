@@ -106,7 +106,7 @@ cd tests/e2e
 docker compose -f server/compose.yml run --rm --build e2e
 ```
 
-This command starts MariaDB, installs Apache and PHP-FPM on https://wordpress.localhost:8443 (self-signed certificate), and runs the tests. Reports are saved in `tests/e2e/artifacts/`. Stop MariaDB with `docker compose -f server/compose.yml down -v`. Use these environment variables to select versions:
+This command starts MariaDB, installs Apache and PHP-FPM on https://wordpress.localhost (self-signed certificate), and runs the tests. Reports are saved in `tests/e2e/artifacts/`. Stop MariaDB with `docker compose -f server/compose.yml down -v`. Use these environment variables to select versions:
 
 | Variable | Default | Values |
 | - | - | - |
@@ -115,7 +115,7 @@ This command starts MariaDB, installs Apache and PHP-FPM on https://wordpress.lo
 
 Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp docker compose -f server/compose.yml run --rm --build e2e`.
 
-The generic server and Playwright setup files are in `tests/e2e/server/` and `tests/e2e/tests/setup/`. The Metricool configuration is in `tests/e2e/playwright.config.ts`.
+The server and Playwright setup files are in `tests/e2e/server/` and `tests/e2e/tests/setup/`. The E2E configuration is in `tests/e2e/server/.env`.
 
 ## Contribute
 

@@ -5,8 +5,7 @@ const ENV_FILE = fileURLToPath(new URL('../../server/.env', import.meta.url));
 /**
  * Loads defaults from server/.env. Existing environment variables keep their values.
  */
-export const loadEnv = (pluginSlug: string): void => {
-    process.env.PLUGIN_SLUG ??= pluginSlug;
+export const loadEnv = (): void => {
     process.loadEnvFile(ENV_FILE);
 };
 

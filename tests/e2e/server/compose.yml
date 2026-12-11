@@ -23,7 +23,7 @@ services:
       - ../../..:/workspace
       - node_modules:/workspace/tests/e2e/node_modules
     working_dir: /workspace/tests/e2e
-    command: sh -c "npm ci --silent && npm test"
+    command: sh -c "server/wordpress.sh start && npm ci --silent && npm test"
     depends_on:
       mariadb:
         condition: service_healthy

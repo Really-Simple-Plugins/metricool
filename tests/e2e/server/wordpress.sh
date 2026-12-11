@@ -1,13 +1,17 @@
 #!/bin/sh
-# Controls the E2E WordPress site: start, stop, read and clear debug.log, or run WP-CLI.
+# Starts the E2E WordPress server or runs WP-CLI against it.
 #
-# Usage: wordpress.sh start|stop|read-and-clear-debug-log|wp [args...]
-# Variables come from .env and playwright.config.ts.
+# Usage: wordpress.sh start|wp [args...]
 set -eu
 
 SERVER_DIR="$(cd "$(dirname "$0")" && pwd)"
 PLUGIN_DIR="$(cd "$SERVER_DIR/../../.." && pwd)"
-DOCUMENT_ROOT=/var/www/html
+
+# Load defaults from .env without overwriting variables set in the shell or CI.
+while IFS='=' read -r key value; do
+    case "$key" in ''|'#'*) continue ;; esac
+    eval ": \"\${$key:=$value}\"; export $key"
+done < "$SERVER_DIR/.env"
 
 run_as_www_data() {
     runuser -u www-data -- "$@"
@@ -28,7 +32,6 @@ resolve_wp_version() {
 }
 
 start_server() {
-    "$SERVER_DIR/install-server.sh"
     grep -q " $SITE_HOSTNAME\$" /etc/hosts || echo "127.0.0.1 $SITE_HOSTNAME" >> /etc/hosts
     "/usr/sbin/php-fpm$PHP_VERSION" --daemonize
     apache2ctl start
@@ -63,7 +66,7 @@ define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
 PHP
     reset_database
-    wp core install --url="https://$SITE_HOSTNAME:$SITE_PORT" --title="E2E" \
+    wp core install --url="https://$SITE_HOSTNAME" --title="E2E" \
         --admin_user="$ADMIN_USER" --admin_password="$ADMIN_PASSWORD" \
         --admin_email="$ADMIN_USER@$SITE_HOSTNAME" --skip-email
     # WP-CLI runs outside Apache, so got_mod_rewrite() returns false unless forced.
@@ -73,22 +76,8 @@ PHP
     wp plugin activate "$PLUGIN_SLUG"
 }
 
-stop() {
-    apache2ctl stop || true
-    fpm_pid_file="/run/php/php$PHP_VERSION-fpm.pid"
-    if [ -f "$fpm_pid_file" ]; then
-        kill "$(cat "$fpm_pid_file")" || true
-    fi
-}
-
-read_and_clear_debug_log() {
-    run_as_www_data sh -c 'if [ -f "$1" ]; then cat "$1"; : > "$1"; fi' _ "$DOCUMENT_ROOT/wp-content/debug.log"
-}
-
 case "${1:-}" in
     start) start ;;
-    stop) stop ;;
-    read-and-clear-debug-log) read_and_clear_debug_log ;;
     wp) shift; wp "$@" ;;
-    *) echo "Usage: $0 start|stop|read-and-clear-debug-log|wp [args...]" >&2; exit 1 ;;
+    *) echo "Usage: $0 start|wp [args...]" >&2; exit 1 ;;
 esac
