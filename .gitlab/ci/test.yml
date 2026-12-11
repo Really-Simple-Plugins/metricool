@@ -113,7 +113,6 @@ playwright:e2e:
   script:
     - (cd react && npm ci && npm run build)
     - composer install --no-interaction --no-progress --prefer-dist --quiet
-    - composer install --no-interaction --no-progress --prefer-dist --quiet --no-dev --optimize-autoloader
     - cd tests/e2e
     - npm ci
     - npm test
