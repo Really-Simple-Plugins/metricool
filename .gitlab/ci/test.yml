@@ -112,7 +112,10 @@ playwright:e2e:
     - !reference [.composer_install, script]
   script:
     - (cd react && npm ci && npm run build)
+    # Mirror create_release: build scoped dependencies on PHP 8.2, then strip PHP 8.2 dev packages.
     - php8.2 /usr/local/bin/composer install --no-interaction --no-progress --prefer-dist --quiet
+    - test -f vendor/_scoped/scoper-autoload.php
+    - php8.2 /usr/local/bin/composer install --no-interaction --no-progress --prefer-dist --no-dev --optimize-autoloader --quiet
     - tests/e2e/scripts/start-wordpress.sh
     - cd tests/e2e
     - npm ci
