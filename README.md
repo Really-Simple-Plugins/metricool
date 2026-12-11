@@ -117,7 +117,7 @@ npm test
 
 Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp npm test`.
 
-The generic site setup is in `tests/e2e/setup/`. The Metricool configuration is in `tests/e2e/playwright.config.ts`.
+The generic server and Playwright setup are in `tests/e2e/server/` and `tests/e2e/tests/setup/`. The Metricool configuration is in `tests/e2e/playwright.config.ts`.
 
 ## Contribute
 

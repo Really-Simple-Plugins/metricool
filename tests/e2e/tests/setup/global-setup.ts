@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import type { FullConfig } from '@playwright/test';
 
-const SITE_SCRIPT = fileURLToPath(new URL('../server/site.sh', import.meta.url));
+const SITE_SCRIPT = fileURLToPath(new URL('../../server/site.sh', import.meta.url));
 
 /**
  * Starts a new site with the plugin active before the tests, and returns the

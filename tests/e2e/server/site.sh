@@ -2,7 +2,7 @@
 # Starts a new E2E site with the plugin active, stops it, or reads its debug.log.
 #
 # Usage: site.sh start|stop|read-debug-log
-# The variables come from site.env and playwright.config.ts (see setup/playwright/global-setup.ts).
+# The variables come from site.env and playwright.config.ts (see tests/setup/global-setup.ts).
 # SITE_SERVER=docker runs the site with Docker Compose. SITE_SERVER=host runs
 # Apache and PHP-FPM on this computer or container (CI without Docker): this
 # needs root on Ubuntu and a MariaDB server on SITE_DB_HOST.

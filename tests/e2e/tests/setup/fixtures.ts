@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { expect, test as base } from '@playwright/test';
 
-const SITE_SCRIPT = fileURLToPath(new URL('../server/site.sh', import.meta.url));
+const SITE_SCRIPT = fileURLToPath(new URL('../../server/site.sh', import.meta.url));
 
 /**
  * WordPress runs with WP_DEBUG_LOG enabled. A test fails when PHP wrote to

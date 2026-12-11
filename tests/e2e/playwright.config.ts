@@ -1,4 +1,4 @@
-import { ADMIN_STORAGE_STATE, loadSiteEnv, siteEnv } from './setup/playwright/env';
+import { ADMIN_STORAGE_STATE, loadSiteEnv, siteEnv } from './tests/setup/env';
 import { defineConfig, devices } from '@playwright/test';
 
 loadSiteEnv('metricool');
@@ -15,7 +15,7 @@ export default defineConfig({
     forbidOnly: IS_CI,
     retries: IS_CI ? CI_RETRIES : 0,
     timeout: TEST_TIMEOUT_MS,
-    globalSetup: './setup/playwright/global-setup.ts',
+    globalSetup: './tests/setup/global-setup.ts',
     reporter: [['list'], ['html', { open: 'never', outputFolder: './playwright-report' }]],
     use: {
         ...devices['Desktop Chrome'],
@@ -29,7 +29,7 @@ export default defineConfig({
     projects: [
         {
             name: 'admin-login',
-            testDir: './setup/playwright',
+            testDir: './tests/setup',
             testMatch: /admin-login\.setup\.ts/,
         },
         {
