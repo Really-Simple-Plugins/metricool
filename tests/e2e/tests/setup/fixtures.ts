@@ -4,7 +4,7 @@ import { type Browser, type BrowserContext, expect, test as base } from '@playwr
 import { getSiteEnv } from './env';
 
 const SITE_SCRIPT = fileURLToPath(new URL('../../server/site.sh', import.meta.url));
-const READ_DEBUG_LOG_ACTION = 'read-debug-log';
+const READ_AND_CLEAR_DEBUG_LOG_ACTION = 'read-and-clear-debug-log';
 const LOGIN_PAGE = '/wp-login.php';
 const USERNAME_INPUT_SELECTOR = '#user_login';
 const PASSWORD_INPUT_SELECTOR = '#user_pass';
@@ -32,8 +32,8 @@ const EMPTY_STORAGE_STATE: StorageState = {
 };
 
 /**
- * Maps each authenticated role to its credentials. Add new roles here and to
- * `Role` to enable `test.use({ role })` in specs without extra setup files.
+ * Maps each authenticated role to its credentials.
+ * Add a new role here and to `Role` to use `test.use({ role })` in specs.
  */
 const ROLE_CREDENTIALS: Record<AuthenticatedRole, () => Credentials> = {
     admin: () => ({
@@ -43,8 +43,8 @@ const ROLE_CREDENTIALS: Record<AuthenticatedRole, () => Credentials> = {
 };
 
 /**
- * Logs in via a temporary context and waits for /wp-admin/ so WordPress runs
- * `admin_init` (including plugin activation hooks) before the first test.
+ * Logs in through a temporary browser context and waits for /wp-admin/.
+ * This triggers `admin_init` and plugin activation hooks before the first test.
  */
 const logInAs = async (
     browser: Browser,
@@ -65,26 +65,22 @@ const logInAs = async (
     await page.locator(LOGIN_SUBMIT_SELECTOR).click();
     await page.waitForURL(ADMIN_DASHBOARD_URL);
 
-    const state = await context.storageState();
+    const storageState = await context.storageState();
     await context.close();
-    return state;
+    return storageState;
 };
 
-/**
- * Reads and truncates wp-content/debug.log so each test only sees PHP output
- * produced during that test.
- */
-const readDebugLog = (): string => {
+const readAndClearDebugLog = (): string => {
     return execFileSync(
         SITE_SCRIPT,
-        [READ_DEBUG_LOG_ACTION],
+        [READ_AND_CLEAR_DEBUG_LOG_ACTION],
         { encoding: 'utf8' },
     );
 };
 
 /**
- * Base test case for E2E specs. Defaults to an authenticated admin session;
- * override per file or describe block with `test.use({ role: 'guest' })`.
+ * Base test case for E2E specs.
+ * Tests run as an administrator by default. Use `test.use({ role: 'guest' })` to change the role.
  */
 export const test = base.extend<TestFixtures, WorkerFixtures>({
     role: ['admin', { option: true }],
@@ -102,22 +98,22 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
             return;
         }
 
-        const cachedState = cachedStorageStates.get(role);
-        if (cachedState !== undefined) {
-            await use(cachedState);
+        const cachedStorageState = cachedStorageStates.get(role);
+        if (cachedStorageState !== undefined) {
+            await use(cachedStorageState);
             return;
         }
 
-        const state = await logInAs(browser, baseURL, ignoreHTTPSErrors, role);
-        cachedStorageStates.set(role, state);
-        await use(state);
+        const storageState = await logInAs(browser, baseURL, ignoreHTTPSErrors, role);
+        cachedStorageStates.set(role, storageState);
+        await use(storageState);
     },
 
     failOnDebugLog: [
         async ({}, use) => {
             await use();
 
-            expect(readDebugLog(), 'PHP wrote to wp-content/debug.log').toBe('');
+            expect(readAndClearDebugLog(), 'PHP wrote to wp-content/debug.log').toBe('');
         },
         { auto: true },
     ],

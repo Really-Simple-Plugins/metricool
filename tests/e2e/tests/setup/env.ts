@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 const SITE_ENV_FILE = fileURLToPath(new URL('../../server/site.env', import.meta.url));
 
 /**
- * Loads defaults from site.env without overwriting existing environment variables.
+ * Loads defaults from site.env. Existing environment variables keep their values.
  */
 export const loadSiteEnv = (pluginSlug: string): void => {
     process.env.PLUGIN_SLUG ??= pluginSlug;
@@ -11,8 +11,7 @@ export const loadSiteEnv = (pluginSlug: string): void => {
 };
 
 /**
- * Returns the value of an E2E variable or throws when unset, preventing silent
- * `undefined` values in URLs or credentials.
+ * Returns the value of an E2E variable. Throws an error when the variable is not set.
  */
 export const getSiteEnv = (name: string): string => {
     const value = process.env[name];

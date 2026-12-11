@@ -12,8 +12,8 @@ export default defineConfig({
     testDir: './tests',
     outputDir: './artifacts/results',
     /**
-     * Tests share one WordPress database and wp-content/debug.log, so they run
-     * sequentially in a single worker.
+     * All tests share one WordPress database and one debug.log file.
+     * Run tests one at a time in one worker.
      */
     fullyParallel: false,
     workers: 1,

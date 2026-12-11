@@ -1,4 +1,4 @@
-# Local E2E runner using the same Playwright image and provisioning script as CI.
+# Runs the local E2E tests in the same Playwright image as CI.
 name: wordpress-e2e
 
 services:
@@ -13,7 +13,6 @@ services:
   e2e:
     build:
       context: .
-      dockerfile: e2e.Dockerfile
       args:
         - PHP_VERSION
     env_file: site.env

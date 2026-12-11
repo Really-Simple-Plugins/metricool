@@ -76,11 +76,11 @@ phpunit:integration:
 ##
 # Runs the Playwright E2E tests on Apache, PHP-FPM, HTTPS and MariaDB.
 #
-# The runners do not allow Docker in Docker, so Apache and PHP-FPM run inside
-# the Playwright job container against the MariaDB service.
-# The matrix tests PHP 8.2 with the latest WordPress and PHP 7.4 with the
-# minimum WordPress version. The job is manual and optional, so it does not
-# block the merge. With `needs: []` the job does not wait for the static stage.
+# The runners do not allow Docker in Docker. Apache and PHP-FPM run inside the
+# Playwright job container against the MariaDB service. The matrix tests PHP 8.2
+# with the latest WordPress and PHP 7.4 with the minimum WordPress version. The
+# job is manual and optional so it does not block merges. With `needs: []` the
+# job starts without waiting for the static stage.
 #
 # @uses .composer_install Installs Composer to build the scoped dependencies.
 # @uses .manual_mr_rules Manual job in merge request pipelines only.

@@ -99,14 +99,14 @@ The values of the test site are in `tests/Integration/wp-config.php`. The databa
 
 ### 7. E2E tests
 
-The Playwright tests run inside the same Playwright container image as CI with Apache (HTTPS), PHP-FPM, MariaDB and the plugin as `metricool`. Requirements: Docker with Compose. Build the React application and run `composer install` first.
+The Playwright tests run in the same container image as CI. The container runs Apache with HTTPS, PHP-FPM, MariaDB and the plugin as `metricool`. Requirements: Docker with Compose. Build the React application and run `composer install` first.
 
 ```bash
 cd tests/e2e
 docker compose -f server/compose.yml run --rm --build e2e
 ```
 
-This starts MariaDB, provisions Apache and PHP-FPM on https://wordpress.localhost:8443 (self-signed certificate), runs the tests and writes reports to `tests/e2e/artifacts/`. Stop MariaDB afterwards with `docker compose -f server/compose.yml down -v`. Use these environment variables to select the versions:
+This command starts MariaDB, installs Apache and PHP-FPM on https://wordpress.localhost:8443 (self-signed certificate), and runs the tests. Reports are saved in `tests/e2e/artifacts/`. Stop MariaDB with `docker compose -f server/compose.yml down -v`. Use these environment variables to select versions:
 
 | Variable | Default | Values |
 | - | - | - |
@@ -115,7 +115,7 @@ This starts MariaDB, provisions Apache and PHP-FPM on https://wordpress.localhos
 
 Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp docker compose -f server/compose.yml run --rm --build e2e`.
 
-The generic server and Playwright setup are in `tests/e2e/server/` and `tests/e2e/tests/setup/`. The Metricool configuration is in `tests/e2e/playwright.config.ts`.
+The generic server and Playwright setup files are in `tests/e2e/server/` and `tests/e2e/tests/setup/`. The Metricool configuration is in `tests/e2e/playwright.config.ts`.
 
 ## Contribute
 
