@@ -49,12 +49,13 @@ const ROLE_CREDENTIALS: Record<AuthenticatedRole, () => Credentials> = {
 const logInAs = async (
     browser: Browser,
     baseURL: string | undefined,
+    ignoreHTTPSErrors: boolean,
     role: AuthenticatedRole,
 ): Promise<StorageState> => {
     const { user, password } = ROLE_CREDENTIALS[role]();
     const context = await browser.newContext({
         baseURL,
-        ignoreHTTPSErrors: true,
+        ignoreHTTPSErrors,
     });
     const page = await context.newPage();
 
@@ -95,7 +96,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
         { scope: 'worker' },
     ],
 
-    storageState: async ({ browser, baseURL, role, cachedStorageStates }, use) => {
+    storageState: async ({ browser, baseURL, ignoreHTTPSErrors, role, cachedStorageStates }, use) => {
         if (role === 'guest') {
             await use(EMPTY_STORAGE_STATE);
             return;
@@ -107,7 +108,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
             return;
         }
 
-        const state = await logInAs(browser, baseURL, role);
+        const state = await logInAs(browser, baseURL, ignoreHTTPSErrors, role);
         cachedStorageStates.set(role, state);
         await use(state);
     },

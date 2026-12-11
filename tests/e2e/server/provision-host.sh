@@ -6,6 +6,12 @@ set -eu
 
 WP_CLI_VERSION=2.12.0
 DOCUMENT_ROOT=/var/www/html
+STAMP_FILE=/etc/apache2/.e2e-provisioned
+STAMP_VALUE="$PHP_VERSION:$SITE_HOSTNAME:$SITE_PORT"
+
+if [ -f "$STAMP_FILE" ] && [ "$(cat "$STAMP_FILE")" = "$STAMP_VALUE" ]; then
+    exit 0
+fi
 
 install_apache_php_fpm() {
     export DEBIAN_FRONTEND=noninteractive
@@ -57,3 +63,5 @@ if [ ! -x /usr/local/bin/wp ]; then
     curl -fsSL -o /usr/local/bin/wp "https://github.com/wp-cli/wp-cli/releases/download/v$WP_CLI_VERSION/wp-cli-$WP_CLI_VERSION.phar"
     chmod +x /usr/local/bin/wp
 fi
+
+printf '%s\n' "$STAMP_VALUE" > "$STAMP_FILE"

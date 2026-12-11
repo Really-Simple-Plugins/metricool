@@ -1,14 +1,14 @@
 #!/bin/sh
 # Starts a new E2E site with the plugin active, stops it, or reads its debug.log.
 #
-# Usage: site.sh start|stop|read-debug-log
+# Usage: site.sh start|stop|read-debug-log|wp [args...]
 # Variables come from site.env and playwright.config.ts.
 # Runs Apache and PHP-FPM inside the Playwright container (locally via Docker
 # Compose and in GitLab CI) against MariaDB on SITE_DB_HOST.
 set -eu
 
-SITE_DIR="$(dirname "$0")"
-PLUGIN_DIR=../..
+SITE_DIR="$(cd "$(dirname "$0")" && pwd)"
+PLUGIN_DIR="$(cd "$SITE_DIR/../../.." && pwd)"
 DOCUMENT_ROOT=/var/www/html
 
 site_exec() {
@@ -47,7 +47,7 @@ define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
 PHP
-    php -r '$db = new mysqli(getenv("SITE_DB_HOST"), "root", getenv("MARIADB_ROOT_PASSWORD")); $db->query("DROP DATABASE IF EXISTS `" . getenv("MARIADB_DATABASE") . "`"); $db->query("CREATE DATABASE `" . getenv("MARIADB_DATABASE") . "`");'
+    php -r 'mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT); $db = new mysqli(getenv("SITE_DB_HOST"), "root", getenv("MARIADB_ROOT_PASSWORD")); $db->query("DROP DATABASE IF EXISTS `" . getenv("MARIADB_DATABASE") . "`"); $db->query("CREATE DATABASE `" . getenv("MARIADB_DATABASE") . "`");'
     wp core install --url="https://$SITE_HOSTNAME:$SITE_PORT" --title="E2E" \
         --admin_user="$ADMIN_USER" --admin_password="$ADMIN_PASSWORD" \
         --admin_email="$ADMIN_USER@$SITE_HOSTNAME" --skip-email
@@ -78,5 +78,6 @@ case "${1:-}" in
     start) start ;;
     stop) stop ;;
     read-debug-log) read_debug_log ;;
-    *) echo "Usage: $0 start|stop|read-debug-log" >&2; exit 1 ;;
+    wp) shift; wp "$@" ;;
+    *) echo "Usage: $0 start|stop|read-debug-log|wp [args...]" >&2; exit 1 ;;
 esac
