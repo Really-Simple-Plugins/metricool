@@ -3,23 +3,16 @@
 #
 # Usage: site.sh start|stop|read-debug-log
 # Variables come from site.env and playwright.config.ts.
-# SITE_SERVER=docker runs the site with Docker Compose. SITE_SERVER=host runs
-# Apache and PHP-FPM on this computer or container (CI without Docker): this
-# needs root on Ubuntu and a MariaDB server on SITE_DB_HOST.
+# Runs Apache and PHP-FPM inside the Playwright container (locally via Docker
+# Compose and in GitLab CI) against MariaDB on SITE_DB_HOST.
 set -eu
 
 SITE_DIR="$(dirname "$0")"
 PLUGIN_DIR=../..
 DOCUMENT_ROOT=/var/www/html
-COMPOSE_FILE="$SITE_DIR/compose.yml"
-export COMPOSE_FILE
 
 site_exec() {
-    if [ "$SITE_SERVER" = docker ]; then
-        docker compose exec -T --user www-data php "$@"
-    else
-        runuser -u www-data -- "$@"
-    fi
+    runuser -u www-data -- "$@"
 }
 
 # The default PHP memory limit of 128 MB is too small to extract WordPress.
@@ -37,15 +30,10 @@ resolve_wp_version() {
 }
 
 start_server() {
-    if [ "$SITE_SERVER" = docker ]; then
-        docker compose down --volumes --remove-orphans
-        docker compose up --detach --build --wait
-    else
-        "$SITE_DIR/provision-host.sh"
-        grep -q " $SITE_HOSTNAME\$" /etc/hosts || echo "127.0.0.1 $SITE_HOSTNAME" >> /etc/hosts
-        "/usr/sbin/php-fpm$PHP_VERSION" --daemonize
-        apache2ctl start
-    fi
+    "$SITE_DIR/provision-host.sh"
+    grep -q " $SITE_HOSTNAME\$" /etc/hosts || echo "127.0.0.1 $SITE_HOSTNAME" >> /etc/hosts
+    "/usr/sbin/php-fpm$PHP_VERSION" --daemonize
+    apache2ctl start
 }
 
 start() {
@@ -59,6 +47,7 @@ define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
 PHP
+    php -r '$db = new mysqli(getenv("SITE_DB_HOST"), "root", "root"); $db->query("DROP DATABASE IF EXISTS wordpress"); $db->query("CREATE DATABASE wordpress");'
     wp core install --url="https://$SITE_HOSTNAME:$SITE_PORT" --title="E2E" \
         --admin_user="$ADMIN_USER" --admin_password="$ADMIN_PASSWORD" \
         --admin_email="$ADMIN_USER@$SITE_HOSTNAME" --skip-email
@@ -73,14 +62,10 @@ PHP
 }
 
 stop() {
-    if [ "$SITE_SERVER" = docker ]; then
-        docker compose down --volumes --remove-orphans
-    else
-        apache2ctl stop || true
-        pid_file="/run/php/php$PHP_VERSION-fpm.pid"
-        if [ -f "$pid_file" ]; then
-            kill "$(cat "$pid_file")" || true
-        fi
+    apache2ctl stop || true
+    pid_file="/run/php/php$PHP_VERSION-fpm.pid"
+    if [ -f "$pid_file" ]; then
+        kill "$(cat "$pid_file")" || true
     fi
 }
 

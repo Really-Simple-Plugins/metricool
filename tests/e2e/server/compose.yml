@@ -1,8 +1,8 @@
-# Used by site.sh when SITE_SERVER=docker; defaults are in site.env.
+# Local E2E runner using the same Playwright image and provisioning script as CI.
 name: wordpress-e2e
 
 services:
-  database:
+  mariadb:
     image: mariadb:11
     environment:
       MARIADB_ROOT_PASSWORD: root
@@ -12,45 +12,23 @@ services:
       interval: 2s
       retries: 30
 
-  php:
+  e2e:
     build:
       context: .
-      dockerfile: php.Dockerfile
+      dockerfile: e2e.Dockerfile
       args:
-        PHP_VERSION: ${PHP_VERSION}
+        PHP_VERSION: ${PHP_VERSION:-8.2}
+    environment:
+      PHP_VERSION: ${PHP_VERSION:-8.2}
+      WP_VERSION: ${WP_VERSION:-latest-wp}
     volumes:
-      - wordpress:/var/www/html
+      - ../../..:/workspace
+      - node_modules:/workspace/tests/e2e/node_modules
+    working_dir: /workspace/tests/e2e
+    command: sh -c "npm ci --silent && npm test"
     depends_on:
-      database:
+      mariadb:
         condition: service_healthy
-    healthcheck:
-      test: ["CMD", "test", "-f", "/var/www/html/wp-includes/version.php"]
-      interval: 2s
-      retries: 30
-
-  apache:
-    build:
-      context: .
-      dockerfile: apache.Dockerfile
-      args:
-        SITE_HOSTNAME: ${SITE_HOSTNAME}
-        SITE_PORT: ${SITE_PORT}
-    volumes:
-      - wordpress:/var/www/html
-    ports:
-      - "127.0.0.1:${SITE_PORT}:${SITE_PORT}"
-    # Alias SITE_HOSTNAME on the Docker network so PHP-FPM loopback requests reach Apache.
-    networks:
-      default:
-        aliases:
-          - ${SITE_HOSTNAME}
-    depends_on:
-      php:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD", "test", "-f", "/usr/local/apache2/logs/httpd.pid"]
-      interval: 1s
-      retries: 30
 
 volumes:
-  wordpress:
+  node_modules:

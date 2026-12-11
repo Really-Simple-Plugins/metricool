@@ -76,8 +76,8 @@ phpunit:integration:
 ##
 # Runs the Playwright E2E tests on Apache, PHP-FPM, HTTPS and MariaDB.
 #
-# The runners do not allow Docker in Docker, so SITE_SERVER=host runs Apache
-# and PHP-FPM inside the Playwright job container against the MariaDB service.
+# The runners do not allow Docker in Docker, so Apache and PHP-FPM run inside
+# the Playwright job container against the MariaDB service.
 # The matrix tests PHP 8.2 with the latest WordPress and PHP 7.4 with the
 # minimum WordPress version. The job is manual and optional, so it does not
 # block the merge. With `needs: []` the job does not wait for the static stage.
@@ -98,8 +98,6 @@ playwright:e2e:
   variables:
     MARIADB_ROOT_PASSWORD: root
     MARIADB_DATABASE: wordpress
-    SITE_SERVER: host
-    SITE_DB_HOST: mariadb
   parallel:
     matrix:
       - PHP_VERSION: "8.2"

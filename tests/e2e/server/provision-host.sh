@@ -1,5 +1,5 @@
 #!/bin/sh
-# Sets up Apache with HTTPS, PHP-FPM and WP-CLI on Ubuntu (SITE_SERVER=host, CI).
+# Sets up Apache with HTTPS, PHP-FPM and WP-CLI inside the Ubuntu Playwright container.
 #
 # Needs root, PHP_VERSION, SITE_HOSTNAME and SITE_PORT.
 set -eu

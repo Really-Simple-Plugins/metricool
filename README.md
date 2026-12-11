@@ -99,23 +99,21 @@ The values of the test site are in `tests/Integration/wp-config.php`. The databa
 
 ### 7. E2E tests
 
-The Playwright tests run in WordPress on Docker: Apache with HTTPS, PHP-FPM, MariaDB and the plugin as `metricool`. Requirements: Docker with Compose, and Node.js 20.12 or higher. Build the React application and run `composer install` first.
+The Playwright tests run inside the same Playwright container image as CI with Apache (HTTPS), PHP-FPM, MariaDB and the plugin as `metricool`. Requirements: Docker with Compose. Build the React application and run `composer install` first.
 
 ```bash
 cd tests/e2e
-npm install
-npx playwright install chromium
-npm test
+docker compose -f server/compose.yml run --rm --build e2e
 ```
 
-`npm test` starts a new site on https://wordpress.localhost:8443 (self-signed certificate), runs the tests and removes the site. Use these environment variables to select the versions:
+This starts MariaDB, provisions Apache and PHP-FPM on https://wordpress.localhost:8443 (self-signed certificate), runs the tests and writes reports to `tests/e2e/artifacts/`. Stop MariaDB afterwards with `docker compose -f server/compose.yml down -v`. Use these environment variables to select the versions:
 
 | Variable | Default | Values |
 | - | - | - |
-| `PHP_VERSION` | `8.2` | A PHP version with an official `wordpress:php<version>-fpm` image, for example `7.4` |
+| `PHP_VERSION` | `8.2` | A PHP version from the `ondrej/php` PPA, for example `7.4` |
 | `WP_VERSION` | `latest-wp` | `minimum-wp` (the "Requires at least" header), `latest-wp` or a version number, for example `6.6` |
 
-Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp npm test`.
+Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp docker compose -f server/compose.yml run --rm --build e2e`.
 
 The generic server and Playwright setup are in `tests/e2e/server/` and `tests/e2e/tests/setup/`. The Metricool configuration is in `tests/e2e/playwright.config.ts`.
 
