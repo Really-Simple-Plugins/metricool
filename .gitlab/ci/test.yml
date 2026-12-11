@@ -109,7 +109,7 @@ playwright:e2e:
   script:
     - (cd react && npm ci && npm run build)
     - composer install --no-interaction --no-progress --prefer-dist --quiet
-    - tests/e2e/server/wordpress.sh start
+    - tests/e2e/server/start-wordpress.sh
     - cd tests/e2e
     - npm ci
     - npm test

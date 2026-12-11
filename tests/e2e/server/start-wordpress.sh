@@ -1,7 +1,5 @@
 #!/bin/sh
-# Starts the E2E WordPress server or runs WP-CLI against it.
-#
-# Usage: wordpress.sh start|wp [args...]
+# Runtime: starts Apache and PHP-FPM, installs WordPress and activates the plugin (needs MariaDB and built plugin).
 set -eu
 
 SERVER_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -54,30 +52,22 @@ copy_plugin() {
         | run_as_www_data sh -c 'mkdir -p "$1" && tar -x -C "$1"' _ "$plugin_directory"
 }
 
-start() {
-    start_server
+start_server
 
-    wp core download --version="$(resolve_wp_version)" --force
-    wp config create --dbhost="$SITE_DB_HOST" --dbname="$MARIADB_DATABASE" \
-        --dbuser=root --dbpass="$MARIADB_ROOT_PASSWORD" --skip-check --force \
-        --extra-php <<'PHP'
+wp core download --version="$(resolve_wp_version)" --force
+wp config create --dbhost="$SITE_DB_HOST" --dbname="$MARIADB_DATABASE" \
+    --dbuser=root --dbpass="$MARIADB_ROOT_PASSWORD" --skip-check --force \
+    --extra-php <<'PHP'
 define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
 PHP
-    reset_database
-    wp core install --url="https://$SITE_HOSTNAME" --title="E2E" \
-        --admin_user="$ADMIN_USER" --admin_password="$ADMIN_PASSWORD" \
-        --admin_email="$ADMIN_USER@$SITE_HOSTNAME" --skip-email
-    # WP-CLI runs outside Apache, so got_mod_rewrite() returns false unless forced.
-    wp eval 'add_filter("got_mod_rewrite", "__return_true"); global $wp_rewrite; $wp_rewrite->set_permalink_structure("/%postname%/"); $wp_rewrite->flush_rules(true);'
+reset_database
+wp core install --url="https://$SITE_HOSTNAME" --title="E2E" \
+    --admin_user="$ADMIN_USER" --admin_password="$ADMIN_PASSWORD" \
+    --admin_email="$ADMIN_USER@$SITE_HOSTNAME" --skip-email
+# WP-CLI runs outside Apache, so got_mod_rewrite() returns false unless forced.
+wp eval 'add_filter("got_mod_rewrite", "__return_true"); global $wp_rewrite; $wp_rewrite->set_permalink_structure("/%postname%/"); $wp_rewrite->flush_rules(true);'
 
-    copy_plugin
-    wp plugin activate "$PLUGIN_SLUG"
-}
-
-case "${1:-}" in
-    start) start ;;
-    wp) shift; wp "$@" ;;
-    *) echo "Usage: $0 start|wp [args...]" >&2; exit 1 ;;
-esac
+copy_plugin
+wp plugin activate "$PLUGIN_SLUG"

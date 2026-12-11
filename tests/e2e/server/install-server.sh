@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs and configures Apache with HTTPS, PHP-FPM and WP-CLI on Ubuntu.
+# Build-time: installs Apache, PHP-FPM, a self-signed HTTPS cert and WP-CLI (needs no MariaDB or plugin files).
 set -eu
 
 WP_CLI_VERSION=2.12.0
