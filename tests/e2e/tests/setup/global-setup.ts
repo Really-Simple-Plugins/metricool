@@ -18,7 +18,10 @@ const runSiteAction = (action: SiteAction, workingDirectory: string): void => {
     );
 };
 
-// site.sh runs in the Playwright config directory so PLUGIN_DIR resolves relative to it.
+/**
+ * Runs site.sh from the Playwright config directory so PLUGIN_DIR resolves
+ * relative to it.
+ */
 export default function globalSetup(config: FullConfig): () => void {
     const configDirectory = dirname(config.configFile ?? '');
     runSiteAction('start', configDirectory);

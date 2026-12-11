@@ -62,6 +62,7 @@ PHP
     wp core install --url="https://$SITE_HOSTNAME:$SITE_PORT" --title="E2E" \
         --admin_user="$ADMIN_USER" --admin_password="$ADMIN_PASSWORD" \
         --admin_email="$ADMIN_USER@$SITE_HOSTNAME" --skip-email
+    # WP-CLI runs outside Apache, so got_mod_rewrite() is false unless forced.
     wp eval 'add_filter("got_mod_rewrite", "__return_true"); global $wp_rewrite; $wp_rewrite->set_permalink_structure("/%postname%/"); $wp_rewrite->flush_rules(true);'
 
     # Copy the plugin, so the site does not need access to the build directory.
@@ -83,6 +84,7 @@ stop() {
     fi
 }
 
+# Outputs and truncates debug.log so each test checks only its own PHP output.
 read_debug_log() {
     site_exec sh -c 'if [ -f "$1" ]; then cat "$1"; : > "$1"; fi' _ "$DOCUMENT_ROOT/wp-content/debug.log"
 }

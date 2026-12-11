@@ -39,6 +39,7 @@ services:
       - wordpress:/var/www/html
     ports:
       - "127.0.0.1:${SITE_PORT}:${SITE_PORT}"
+    # Alias SITE_HOSTNAME on the Docker network so PHP-FPM loopback requests reach Apache.
     networks:
       default:
         aliases:

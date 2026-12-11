@@ -11,6 +11,10 @@ loadSiteEnv(PLUGIN_SLUG);
 export default defineConfig({
     testDir: './tests',
     outputDir: './artifacts/results',
+    /**
+     * Tests share one WordPress database and wp-content/debug.log, so they run
+     * sequentially in a single worker.
+     */
     fullyParallel: false,
     workers: 1,
     forbidOnly: IS_CI,
@@ -30,7 +34,7 @@ export default defineConfig({
     use: {
         ...devices['Desktop Chrome'],
         baseURL: `https://${getSiteEnv('SITE_HOSTNAME')}:${getSiteEnv('SITE_PORT')}`,
-        // The site uses a self-signed certificate.
+        /** The local and CI E2E servers use a self-signed certificate. */
         ignoreHTTPSErrors: true,
         screenshot: 'only-on-failure',
         video: 'retain-on-failure',

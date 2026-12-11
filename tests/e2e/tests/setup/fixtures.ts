@@ -31,6 +31,10 @@ const EMPTY_STORAGE_STATE: StorageState = {
     origins: [],
 };
 
+/**
+ * Maps each authenticated role to its credentials. Add new roles here and to
+ * `Role` to enable `test.use({ role })` in specs without extra setup files.
+ */
 const ROLE_CREDENTIALS: Record<AuthenticatedRole, () => Credentials> = {
     admin: () => ({
         user: getSiteEnv('ADMIN_USER'),
@@ -38,6 +42,10 @@ const ROLE_CREDENTIALS: Record<AuthenticatedRole, () => Credentials> = {
     }),
 };
 
+/**
+ * Logs in via a temporary context and waits for /wp-admin/ so WordPress runs
+ * `admin_init` (including plugin activation hooks) before the first test.
+ */
 const logInAs = async (
     browser: Browser,
     baseURL: string | undefined,
@@ -61,6 +69,10 @@ const logInAs = async (
     return state;
 };
 
+/**
+ * Reads and truncates wp-content/debug.log so each test only sees PHP output
+ * produced during that test.
+ */
 const readDebugLog = (): string => {
     return execFileSync(
         SITE_SCRIPT,
