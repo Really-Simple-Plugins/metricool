@@ -1,0 +1,56 @@
+# WordPress on Apache and PHP-FPM with HTTPS and MariaDB for the E2E tests (SITE_SERVER=docker).
+# site.sh sets the variables; the defaults are in site.env.
+name: wordpress-e2e
+
+services:
+  database:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: ${SITE_DB_PASSWORD}
+      MARIADB_DATABASE: ${SITE_DB_NAME}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      retries: 30
+
+  php:
+    build:
+      context: .
+      dockerfile: php.Dockerfile
+      args:
+        PHP_VERSION: ${PHP_VERSION}
+    volumes:
+      - wordpress:/var/www/html
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "test", "-f", "/var/www/html/wp-includes/version.php"]
+      interval: 2s
+      retries: 30
+
+  apache:
+    build:
+      context: .
+      dockerfile: apache.Dockerfile
+      args:
+        SITE_HOSTNAME: ${SITE_HOSTNAME}
+        SITE_PORT: ${SITE_PORT}
+    volumes:
+      - wordpress:/var/www/html
+    ports:
+      - "${SITE_BIND_ADDRESS}:${SITE_PORT}:${SITE_PORT}"
+    networks:
+      default:
+        aliases:
+          - ${SITE_HOSTNAME}
+    depends_on:
+      php:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "test", "-f", "/usr/local/apache2/logs/httpd.pid"]
+      interval: 1s
+      retries: 30
+
+volumes:
+  wordpress:
