@@ -108,7 +108,7 @@ npx playwright install chromium
 npm test
 ```
 
-`npm test` starts a new site on https://metricool.localhost:8443 (self-signed certificate), runs the tests and removes the site. Use these environment variables to select the versions:
+`npm test` starts a new site on https://wordpress.localhost:8443 (self-signed certificate), runs the tests and removes the site. Use these environment variables to select the versions:
 
 | Variable | Default | Values |
 | - | - | - |
@@ -117,7 +117,7 @@ npm test
 
 Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp npm test`.
 
-The generic site setup is in `tests/e2e/setup/`. The Metricool values are in `tests/e2e/plugin.env`.
+The generic site setup is in `tests/e2e/setup/`. The Metricool configuration is in `tests/e2e/playwright.config.ts`.
 
 ## Contribute
 
