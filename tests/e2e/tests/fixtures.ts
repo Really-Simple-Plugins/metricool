@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, truncateSync } from 'node:fs';
 import { join } from 'node:path';
 import { type Browser, type BrowserContext, expect, test as playwrightTest } from '@playwright/test';
-import { getEnv } from './env';
+import { getEnv } from '../support/env';
 
 const DEBUG_LOG_PATH = join(getEnv('DOCUMENT_ROOT'), 'wp-content', 'debug.log');
 const LOGIN_PAGE = '/wp-login.php';

@@ -104,12 +104,12 @@ playwright:e2e:
       - PHP_VERSION: "7.4"
         WP_VERSION: "minimum-wp"
   before_script:
-    - tests/e2e/server/install-server.sh
+    - tests/e2e/environment/install-server.sh
     - !reference [.composer_install, script]
   script:
     - (cd react && npm ci && npm run build)
     - composer install --no-interaction --no-progress --prefer-dist --quiet
-    - tests/e2e/server/start-wordpress.sh
+    - tests/e2e/environment/start-wordpress.sh
     - cd tests/e2e
     - npm ci
     - npm test

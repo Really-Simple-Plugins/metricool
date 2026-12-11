@@ -1,4 +1,4 @@
-import { expect, test } from './setup/fixtures';
+import { expect, test } from './fixtures';
 
 const METRICOOL_PAGE = '/wp-admin/admin.php?page=metricool';
 const APP_ROOT_SELECTOR = '#rsp-app-root';

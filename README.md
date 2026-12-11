@@ -103,19 +103,19 @@ The Playwright tests run in the same container image as CI. The container runs A
 
 ```bash
 cd tests/e2e
-docker compose -f server/compose.yml run --rm --build e2e
+docker compose -f environment/compose.yml run --rm --build e2e
 ```
 
-This command starts MariaDB, installs Apache and PHP-FPM on https://wordpress.localhost (self-signed certificate), and runs the tests. Reports are saved in `tests/e2e/artifacts/`. Stop MariaDB with `docker compose -f server/compose.yml down -v`. Use these environment variables to select versions:
+This command starts MariaDB, installs Apache and PHP-FPM on https://wordpress.localhost (self-signed certificate), and runs the tests. Reports are saved in `tests/e2e/artifacts/`. Stop MariaDB with `docker compose -f environment/compose.yml down -v`. Use these environment variables to select versions:
 
 | Variable | Default | Values |
 | - | - | - |
 | `PHP_VERSION` | `8.2` | A PHP version from the `ondrej/php` PPA, for example `7.4` |
 | `WP_VERSION` | `latest-wp` | `minimum-wp` (the "Requires at least" header), `latest-wp` or a version number, for example `6.6` |
 
-Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp docker compose -f server/compose.yml run --rm --build e2e`.
+Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp docker compose -f environment/compose.yml run --rm --build e2e`.
 
-The server and Playwright setup files are in `tests/e2e/server/` and `tests/e2e/tests/setup/`. The E2E configuration is in `tests/e2e/.env`.
+The environment, support and test files are in `tests/e2e/environment/`, `tests/e2e/support/` and `tests/e2e/tests/`. The E2E configuration is in `tests/e2e/.env`.
 
 ## Contribute
 

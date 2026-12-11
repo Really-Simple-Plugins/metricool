@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 
-const ENV_FILE = fileURLToPath(new URL('../../.env', import.meta.url));
+const ENV_FILE = fileURLToPath(new URL('../.env', import.meta.url));
 let isEnvLoaded = false;
 
 /**

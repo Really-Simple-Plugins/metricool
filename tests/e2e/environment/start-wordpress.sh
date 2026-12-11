@@ -2,14 +2,14 @@
 # Runtime: starts Apache and PHP-FPM, installs WordPress and activates the plugin (needs MariaDB and built plugin).
 set -eu
 
-SERVER_DIR="$(cd "$(dirname "$0")" && pwd)"
-PLUGIN_DIR="$(cd "$SERVER_DIR/../../.." && pwd)"
+ENVIRONMENT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PLUGIN_DIR="$(cd "$ENVIRONMENT_DIR/../../.." && pwd)"
 
 # Load defaults from .env without overwriting variables set in the shell or CI.
 while IFS='=' read -r key value; do
     case "$key" in ''|'#'*) continue ;; esac
     eval ": \"\${$key:=$value}\"; export $key"
-done < "$SERVER_DIR/../.env"
+done < "$ENVIRONMENT_DIR/../.env"
 
 # Run commands as www-data so WordPress files keep web-server ownership.
 run_as_www_data() {

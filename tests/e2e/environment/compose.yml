@@ -13,7 +13,7 @@ services:
   e2e:
     build:
       context: ..
-      dockerfile: server/Dockerfile
+      dockerfile: environment/Dockerfile
       args:
         - PHP_VERSION
     env_file: ../.env
@@ -24,7 +24,7 @@ services:
       - ../../..:/workspace
       - node_modules:/workspace/tests/e2e/node_modules
     working_dir: /workspace/tests/e2e
-    command: sh -c "server/start-wordpress.sh && npm ci --silent && npm test"
+    command: sh -c "environment/start-wordpress.sh && npm ci --silent && npm test"
     depends_on:
       mariadb:
         condition: service_healthy
