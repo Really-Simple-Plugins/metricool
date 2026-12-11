@@ -1,7 +1,6 @@
 import { fileURLToPath } from 'node:url';
 
 const SITE_ENV_FILE = fileURLToPath(new URL('../../server/site.env', import.meta.url));
-export const ADMIN_STORAGE_STATE = fileURLToPath(new URL('./.auth/admin.json', import.meta.url));
 
 /**
  * Loads the site defaults into process.env and sets PLUGIN_SLUG when not

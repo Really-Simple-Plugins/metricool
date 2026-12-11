@@ -1,4 +1,4 @@
-import { ADMIN_STORAGE_STATE, loadSiteEnv, siteEnv } from './tests/setup/env';
+import { loadSiteEnv, siteEnv } from './tests/setup/env';
 import { defineConfig, devices } from '@playwright/test';
 
 loadSiteEnv('metricool');
@@ -28,14 +28,7 @@ export default defineConfig({
     },
     projects: [
         {
-            name: 'admin-login',
-            testDir: './tests/setup',
-            testMatch: /admin-login\.setup\.ts/,
-        },
-        {
             name: 'chromium',
-            use: { storageState: ADMIN_STORAGE_STATE },
-            dependencies: ['admin-login'],
         },
     ],
 });
