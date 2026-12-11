@@ -10,6 +10,7 @@ while IFS='=' read -r key value; do
     eval ": \"\${$key:=$value}\"; export $key"
 done < "$(dirname "$0")/../.env"
 
+# Install Apache and the selected PHP-FPM version with WordPress extensions from ondrej/php.
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get install -yqq --no-install-recommends ca-certificates curl gpg-agent openssl software-properties-common unzip > /dev/null
@@ -26,6 +27,7 @@ openssl req -x509 -nodes -newkey rsa:2048 -days 3650 \
     -subj "/CN=$SITE_HOSTNAME" -addext "subjectAltName=DNS:$SITE_HOSTNAME" \
     -keyout /etc/ssl/private/ssl-cert-snakeoil.key -out /etc/ssl/certs/ssl-cert-snakeoil.pem 2> /dev/null
 
+# Configure Apache for WordPress permalinks, PHP-FPM and HTTPS on port 443.
 cat > /etc/apache2/conf-available/wordpress-e2e.conf <<CONF
 ServerName $SITE_HOSTNAME
 DirectoryIndex index.php index.html
@@ -39,9 +41,11 @@ a2enmod -q proxy proxy_fcgi setenvif rewrite ssl
 a2enconf -q "php$PHP_VERSION-fpm" wordpress-e2e
 a2ensite -q default-ssl
 
+# Prepare runtime directories and document root ownership for www-data.
 mkdir -p /run/php
 rm -f "$DOCUMENT_ROOT/index.html"
 chown www-data:www-data "$DOCUMENT_ROOT"
 
+# Install WP-CLI.
 curl -fsSL -o /usr/local/bin/wp "https://github.com/wp-cli/wp-cli/releases/download/v$WP_CLI_VERSION/wp-cli-$WP_CLI_VERSION.phar"
 chmod +x /usr/local/bin/wp

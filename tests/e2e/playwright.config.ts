@@ -5,13 +5,13 @@ const TEST_TIMEOUT_MS = 60_000;
 const CI_RETRIES = 1;
 const IS_CI = process.env.CI === 'true';
 
+/**
+ * All tests share one WordPress database and one debug.log file, so tests run
+ * sequentially in one worker. Local and CI servers use a self-signed certificate.
+ */
 export default defineConfig({
     testDir: './tests',
     outputDir: './artifacts/results',
-    /**
-     * All tests share one WordPress database and one debug.log file.
-     * Run tests one at a time in one worker.
-     */
     fullyParallel: false,
     workers: 1,
     forbidOnly: IS_CI,
@@ -30,7 +30,6 @@ export default defineConfig({
     use: {
         ...devices['Desktop Chrome'],
         baseURL: `https://${getEnv('SITE_HOSTNAME')}`,
-        /** The local and CI E2E servers use a self-signed certificate. */
         ignoreHTTPSErrors: true,
         screenshot: 'only-on-failure',
         video: 'retain-on-failure',

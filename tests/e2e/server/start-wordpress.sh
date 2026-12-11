@@ -11,6 +11,7 @@ while IFS='=' read -r key value; do
     eval ": \"\${$key:=$value}\"; export $key"
 done < "$SERVER_DIR/../.env"
 
+# Run commands as www-data so WordPress files keep web-server ownership.
 run_as_www_data() {
     runuser -u www-data -- "$@"
 }
@@ -21,6 +22,7 @@ wp() {
         php -d memory_limit=512M /usr/local/bin/wp --path="$DOCUMENT_ROOT" "$@"
 }
 
+# Resolve WP_VERSION aliases (minimum-wp or latest-wp) to a WP-CLI version value.
 resolve_wp_version() {
     case "$WP_VERSION" in
         minimum-wp) sed -n 's/^ \* Requires at least: *//p' "$PLUGIN_DIR/$PLUGIN_SLUG.php" ;;
@@ -29,12 +31,14 @@ resolve_wp_version() {
     esac
 }
 
+# Map SITE_HOSTNAME to loopback and start PHP-FPM and Apache.
 start_server() {
     grep -q " $SITE_HOSTNAME\$" /etc/hosts || echo "127.0.0.1 $SITE_HOSTNAME" >> /etc/hosts
     "/usr/sbin/php-fpm$PHP_VERSION" --daemonize
     apache2ctl start
 }
 
+# Recreate the dedicated E2E database so each run starts from a clean state.
 reset_database() {
     php -r '
         mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
@@ -52,8 +56,10 @@ copy_plugin() {
         | run_as_www_data sh -c 'mkdir -p "$1" && tar -x -C "$1"' _ "$plugin_directory"
 }
 
+# Start the web server.
 start_server
 
+# Download WordPress and write wp-config.php with debug logging enabled.
 wp core download --version="$(resolve_wp_version)" --force
 wp config create --dbhost="$SITE_DB_HOST" --dbname="$MARIADB_DATABASE" \
     --dbuser=root --dbpass="$MARIADB_ROOT_PASSWORD" --skip-check --force \
@@ -62,6 +68,8 @@ define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
 PHP
+
+# Reset the database, install WordPress and enable pretty permalinks.
 reset_database
 wp core install --url="https://$SITE_HOSTNAME" --title="E2E" \
     --admin_user="$ADMIN_USER" --admin_password="$ADMIN_PASSWORD" \
@@ -69,5 +77,6 @@ wp core install --url="https://$SITE_HOSTNAME" --title="E2E" \
 # WP-CLI runs outside Apache, so got_mod_rewrite() returns false unless forced.
 wp eval 'add_filter("got_mod_rewrite", "__return_true"); global $wp_rewrite; $wp_rewrite->set_permalink_structure("/%postname%/"); $wp_rewrite->flush_rules(true);'
 
+# Install and activate the plugin under test.
 copy_plugin
 wp plugin activate "$PLUGIN_SLUG"

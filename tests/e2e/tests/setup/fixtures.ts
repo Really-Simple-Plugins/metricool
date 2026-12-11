@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, truncateSync } from 'node:fs';
 import { join } from 'node:path';
-import { type Browser, type BrowserContext, expect, test as base } from '@playwright/test';
+import { type Browser, type BrowserContext, expect, test as playwrightTest } from '@playwright/test';
 import { getEnv } from './env';
 
 const DEBUG_LOG_PATH = join(getEnv('DOCUMENT_ROOT'), 'wp-content', 'debug.log');
@@ -86,9 +86,11 @@ const readAndClearDebugLog = (): string => {
  * Base test case for E2E specs.
  * Tests run as an administrator by default. Use `test.use({ role: 'guest' })` to change the role.
  */
-export const test = base.extend<TestFixtures, WorkerFixtures>({
+export const test = playwrightTest.extend<TestFixtures, WorkerFixtures>({
+    // Active WordPress role for the test.
     role: ['admin', { option: true }],
 
+    // In-memory cache of login sessions shared across tests in one worker.
     cachedStorageStates: [
         async ({}, use) => {
             await use(new Map());
@@ -96,6 +98,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
         { scope: 'worker' },
     ],
 
+    // Reuse or create the authenticated browser session for the selected role.
     storageState: async ({ browser, baseURL, ignoreHTTPSErrors, role, cachedStorageStates }, use) => {
         if (role === 'guest') {
             await use(EMPTY_STORAGE_STATE);
@@ -113,6 +116,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
         await use(storageState);
     },
 
+    // Fail the test if PHP writes to wp-content/debug.log.
     failOnDebugLog: [
         async ({}, use) => {
             await use();
@@ -122,6 +126,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
         { auto: true },
     ],
 
+    // Fail the test if the browser throws an uncaught JavaScript error.
     failOnPageError: [
         async ({ page }, use) => {
             const errors: string[] = [];
