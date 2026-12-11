@@ -25,17 +25,25 @@ wp() {
 # Resolve WP_VERSION aliases (minimum-wp or latest-wp) to a WP-CLI version value.
 resolve_wp_version() {
     case "$WP_VERSION" in
-        minimum-wp) sed -n 's/^ \* Requires at least: *//p' "$PLUGIN_DIR/$PLUGIN_SLUG.php" ;;
+        minimum-wp)
+            plugin_file="$PLUGIN_DIR/${PLUGIN_FILE:-$PLUGIN_SLUG.php}"
+            version="$(sed -n 's/^ \* Requires at least: *//p' "$plugin_file")"
+            if [ -z "$version" ]; then
+                echo "Could not read 'Requires at least' from $plugin_file." >&2
+                exit 1
+            fi
+            echo "$version"
+            ;;
         latest-wp) echo latest ;;
         *) echo "$WP_VERSION" ;;
     esac
 }
 
-# Map SITE_HOSTNAME to loopback and start PHP-FPM and Apache.
+# Map SITE_HOSTNAME to loopback and start PHP-FPM and Apache if not already running.
 start_server() {
     grep -q " $SITE_HOSTNAME\$" /etc/hosts || echo "127.0.0.1 $SITE_HOSTNAME" >> /etc/hosts
-    "/usr/sbin/php-fpm$PHP_VERSION" --daemonize
-    apache2ctl start
+    service "php$PHP_VERSION-fpm" status > /dev/null 2>&1 || service "php$PHP_VERSION-fpm" start > /dev/null
+    service apache2 status > /dev/null 2>&1 || service apache2 start > /dev/null
 }
 
 # Recreate the dedicated E2E database so each run starts from a clean state.
