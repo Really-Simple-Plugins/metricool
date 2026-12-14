@@ -107,10 +107,10 @@ Requirements: Docker with Compose. Build the React application and run `composer
 
 ```bash
 cd tests/e2e
-docker compose -f local/compose.yml run --rm --build e2e
+npm run docker
 ```
 
-Docker Compose uses `tests/e2e/local/` to start MariaDB, build a cached image with Apache and PHP-FPM (`scripts/install-server.sh`), start WordPress (`scripts/start-wordpress.sh`) and run Playwright. Reports are saved in `tests/e2e/artifacts/`. Stop MariaDB with `docker compose -f local/compose.yml down -v`.
+Docker Compose uses `tests/e2e/local/` to start MariaDB, build a cached image with Apache and PHP-FPM (`scripts/install-server.sh`), start WordPress (`scripts/start-wordpress.sh`) and run Playwright. Reports are saved in `tests/e2e/artifacts/`. Stop MariaDB with `npm run docker:down`.
 
 Use environment variables to override the defaults in `tests/e2e/.env`:
 
@@ -119,7 +119,7 @@ Use environment variables to override the defaults in `tests/e2e/.env`:
 | `PHP_VERSION` | `8.2` | A PHP version from the `ondrej/php` PPA, for example `7.4` |
 | `WP_VERSION` | `latest-wp` | `minimum-wp` (the "Requires at least" header), `latest-wp` or a version number, for example `6.6` |
 
-Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp docker compose -f local/compose.yml run --rm --build e2e`.
+Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp npm run docker`.
 
 #### GitLab CI
 
@@ -132,6 +132,7 @@ GitLab CI runs the manual `playwright:e2e` job (`.gitlab/ci/test.yml`) in the Pl
 - `tests/e2e/support/` — shared test helpers (`env.ts`).
 - `tests/e2e/tests/` — Playwright fixtures (`fixtures.ts`) and specs (`*.spec.ts`).
 - `tests/e2e/.env` — default configuration for local runs and CI.
+- `tests/e2e/wp-cli.yml` — static WP-CLI defaults (`mod_rewrite` and WordPress setup flags).
 
 ## Contribute
 
