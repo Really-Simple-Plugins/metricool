@@ -22,7 +22,7 @@ apt-get install -yqq --no-install-recommends apache2 "php$PHP_VERSION-fpm" \
 # Disable the 300-second .user.ini cache so PHP-FPM reads changes immediately.
 printf 'user_ini.cache_ttl = 0\n' > "/etc/php/$PHP_VERSION/fpm/conf.d/99-e2e.ini"
 
-# Configure Apache for WordPress permalinks, PHP-FPM and HTTPS on port 443.
+# Allow .htaccess overrides and Authorization headers in the document root.
 cat > /etc/apache2/conf-available/wordpress-e2e.conf <<CONF
 ServerName $SITE_HOSTNAME
 <Directory $DOCUMENT_ROOT/>
@@ -31,6 +31,7 @@ ServerName $SITE_HOSTNAME
 </Directory>
 CONF
 
+# Enable Apache modules (PHP-FPM proxy, mod_rewrite, TLS), the site config and the default HTTPS vhost on port 443.
 a2enmod -q proxy proxy_fcgi setenvif rewrite ssl
 a2enconf -q "php$PHP_VERSION-fpm" wordpress-e2e
 a2ensite -q default-ssl
