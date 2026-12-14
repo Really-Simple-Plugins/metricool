@@ -46,17 +46,6 @@ start_server() {
     service apache2 status > /dev/null 2>&1 || service apache2 start > /dev/null
 }
 
-# Recreate the dedicated E2E database so each run starts from a clean state.
-reset_database() {
-    "php$PHP_VERSION" -r '
-        mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-        $db = new mysqli(getenv("SITE_DB_HOST"), "root", getenv("MARIADB_ROOT_PASSWORD"));
-        $name = getenv("MARIADB_DATABASE");
-        $db->query("DROP DATABASE IF EXISTS `$name`");
-        $db->query("CREATE DATABASE `$name`");
-    '
-}
-
 # Copy the plugin so the site does not need write access to the repository directory.
 copy_plugin() {
     plugin_directory="$DOCUMENT_ROOT/wp-content/plugins/$PLUGIN_SLUG"
@@ -78,7 +67,8 @@ define( 'WP_DEBUG_DISPLAY', false );
 PHP
 
 # Reset the database, install WordPress and enable pretty permalinks.
-reset_database
+wp db drop --yes 2> /dev/null || true
+wp db create
 wp core install --url="https://$SITE_HOSTNAME" --title="E2E" \
     --admin_user="$ADMIN_USER" --admin_password="$ADMIN_PASSWORD" \
     --admin_email="$ADMIN_USER@$SITE_HOSTNAME" --skip-email
