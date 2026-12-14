@@ -127,8 +127,12 @@ Use environment variables to override the defaults in `tests/e2e/.env`:
 | - | - | - |
 | `PHP_VERSION` | `8.2` | A PHP version from the `ondrej/php` PPA, for example `7.4` |
 | `WP_VERSION` | `latest-wp` | `minimum-wp` (the "Requires at least" header), `latest-wp` or a version number, for example `6.6` |
+| `METRICOOL_E2E_EMAIL` | *(empty)* | Email address of the Metricool test account for the OAuth user-flow tests |
+| `METRICOOL_E2E_PASSWORD` | *(empty)* | Password of the Metricool test account for the OAuth user-flow tests |
 
 Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp npm run docker`.
+
+The OAuth user-flow tests (`specs/user-flows.spec.ts`) run against the real Metricool service. Metricool sends an email code at each login from a new browser, so run them locally with `npx playwright test --headed` and type the code in the browser. They are skipped when the credentials are not set, and in CI (`CI=true`) until Metricool disables the email code for the test account.
 
 #### GitLab CI
 
