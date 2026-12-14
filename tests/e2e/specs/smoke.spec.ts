@@ -1,8 +1,6 @@
 import { expect, test } from './fixtures';
-
-const METRICOOL_PAGE = '/wp-admin/admin.php?page=metricool';
-const APP_ROOT_SELECTOR = '#rsp-app-root';
-const ONBOARDING_SUBMIT_SELECTOR = '#onboarding-form button[type="submit"]';
+import { APP_ROOT_SELECTOR, ONBOARDING_SUBMIT_SELECTOR } from '../support/constants';
+import { METRICOOL_PAGE } from '../support/routes';
 
 test('an administrator sees the onboarding on the Metricool page', async ({ page }) => {
     await page.goto(METRICOOL_PAGE);
