@@ -1,40 +1,12 @@
 import { expect, test } from './fixtures';
-import { APP_ROOT_SELECTOR, EDITOR } from '../support/constants';
-import { LOGIN_PAGE, METRICOOL_PAGE } from '../support/routes';
-import { runWpCli } from '../support/wp';
+import { APP_ROOT_SELECTOR } from '../support/constants';
+import { METRICOOL_PAGE } from '../support/routes';
 
-const ADMIN_BAR_SELECTOR = '#wpadminbar';
 const ERROR_PAGE_SELECTOR = '#error-page';
 const HTTP_FORBIDDEN = 403;
 const HTTP_NOT_FOUND = 404;
-const LOGIN_SUBMIT_SELECTOR = '#wp-submit';
-const PASSWORD_INPUT_SELECTOR = '#user_pass';
-const USERNAME_INPUT_SELECTOR = '#user_login';
 
-/**
- * Creates the WordPress editor account if it does not exist on the test site.
- */
-const ensureEditorUser = (): void => {
-    const existingUsers = runWpCli(['user', 'list', '--field=user_login']).trim().split(/\r?\n/);
-    if (existingUsers.includes(EDITOR.username)) {
-        return;
-    }
-
-    runWpCli([
-        'user',
-        'create',
-        EDITOR.username,
-        EDITOR.email,
-        `--role=${EDITOR.role}`,
-        `--user_pass=${EDITOR.password}`,
-    ]);
-};
-
-test.use({ role: 'guest' });
-
-test.beforeAll(() => {
-    ensureEditorUser();
-});
+test.use({ role: 'editor' });
 
 /**
  * Proves that a WordPress user without the `metricool_manage` capability gets
@@ -45,12 +17,6 @@ test.beforeAll(() => {
 test('an editor cannot open the Metricool page', async ({ page }) => {
     const expectedStatusCodes = [HTTP_FORBIDDEN, HTTP_NOT_FOUND];
     const expectedAppRootCount = 0;
-
-    await page.goto(LOGIN_PAGE);
-    await page.locator(USERNAME_INPUT_SELECTOR).fill(EDITOR.username);
-    await page.locator(PASSWORD_INPUT_SELECTOR).fill(EDITOR.password);
-    await page.locator(LOGIN_SUBMIT_SELECTOR).click();
-    await expect(page.locator(ADMIN_BAR_SELECTOR)).toBeVisible();
 
     const response = await page.goto(METRICOOL_PAGE);
 
