@@ -10,7 +10,7 @@ const IS_CI = process.env.CI === 'true';
  * sequentially in one worker. Local and CI servers use a self-signed certificate.
  */
 export default defineConfig({
-    testDir: './tests',
+    testDir: './specs',
     outputDir: './artifacts/results',
     fullyParallel: false,
     workers: 1,
