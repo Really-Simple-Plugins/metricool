@@ -56,22 +56,16 @@ copy_plugin() {
 # Start the web server.
 start_server
 
-# Download WordPress and write wp-config.php with debug logging enabled.
-wp core download --version="$(resolve_wp_version)" --force
-wp config create --dbhost="$SITE_DB_HOST" --dbname="$MARIADB_DATABASE" \
-    --dbuser=root --dbpass="$MARIADB_ROOT_PASSWORD" --skip-check --force \
-    --extra-php <<'PHP'
-define( 'WP_DEBUG', true );
-define( 'WP_DEBUG_LOG', true );
-define( 'WP_DEBUG_DISPLAY', false );
-PHP
+# Download WordPress and write wp-config.php (static flags and WP_DEBUG live in wp-cli.yml).
+wp core download --version="$(resolve_wp_version)"
+wp config create --dbhost="$SITE_DB_HOST" --dbname="$MARIADB_DATABASE" --dbpass="$MARIADB_ROOT_PASSWORD"
 
 # Reset the database, install WordPress and enable pretty permalinks.
-wp db drop --yes 2> /dev/null || true
+wp db drop 2> /dev/null || true
 wp db create
-wp core install --url="https://$SITE_HOSTNAME" --title="E2E" \
+wp core install --url="https://$SITE_HOSTNAME" \
     --admin_user="$ADMIN_USER" --admin_password="$ADMIN_PASSWORD" \
-    --admin_email="$ADMIN_USER@$SITE_HOSTNAME" --skip-email
+    --admin_email="$ADMIN_USER@$SITE_HOSTNAME"
 wp rewrite structure '/%postname%/' --hard
 
 # Install and activate the plugin under test.
