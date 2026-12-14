@@ -132,7 +132,7 @@ Use environment variables to override the defaults in `tests/e2e/.env`:
 
 Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp npm run docker`.
 
-The OAuth user-flow tests (`specs/user-flows.spec.ts`) run against the real Metricool service. Metricool sends an email code at each login from a new browser, so run them locally with `npx playwright test --headed` and type the code in the browser. They are skipped when the credentials are not set, and in CI (`CI=true`) until Metricool disables the email code for the test account.
+The OAuth user-flow tests (`specs/user-flows.spec.ts`) run against the real Metricool service. Metricool sends an email code at each login from a new browser. Run these tests locally with `npx playwright test --headed` and type the code in the browser. Playwright skips them when credentials are missing, and in CI (`CI=true`) until Metricool disables the email code for the test account.
 
 #### GitLab CI
 

@@ -8,7 +8,10 @@ const WP_CLI_CONFIG_PATH = fileURLToPath(new URL('../wp-cli.yml', import.meta.ur
 const WP_CLI_MEMORY_LIMIT = '512M';
 
 /**
- * Runs a WP-CLI command against the E2E WordPress site as www-data and returns stdout.
+ * Runs a WP-CLI command against the E2E WordPress site as `www-data`.
+ *
+ * @param args WP-CLI command arguments.
+ * @returns Standard output from WP-CLI.
  */
 export const runWpCli = (args: string[]): string =>
     execFileSync(

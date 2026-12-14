@@ -58,14 +58,20 @@ const EXPECTED_STORED_OPTIONS = Object.fromEntries(ACCOUNT_OPTIONS.map((option) 
 
 /**
  * Escapes regular-expression metacharacters in a literal text fragment.
+ *
+ * @param value Raw text fragment.
+ * @returns Escaped regular-expression pattern.
  */
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
- * Playwright names a fill() step `Fill "<value>"`, so the report shows the
- * typed value. This function sets the value of the field in the page instead.
- * The native value setter and the input and change events make the page see
- * the value.
+ * Sets a secret input value in the page without logging it in Playwright step titles.
+ *
+ * Uses the native value setter and dispatches `input` and `change` events so
+ * React observes the update.
+ *
+ * @param field Playwright locator for the input element.
+ * @param value Secret value to write into the field.
  */
 const fillSecret = async (field: Locator, value: string): Promise<void> => {
     await expect(field).toBeEditable();
@@ -77,8 +83,10 @@ const fillSecret = async (field: Locator, value: string): Promise<void> => {
 };
 
 /**
- * Completes any post-login Metricool prompts (no-network interstitial or OAuth
- * consent) until the browser returns to the Metricool plugin page.
+ * Completes post-login Metricool prompts until the browser returns to WordPress.
+ *
+ * @param page Playwright page instance.
+ * @param metricoolPagePath Expected WordPress Metricool admin pathname.
  */
 const waitForMetricoolRedirect = async (page: Page, metricoolPagePath: string): Promise<void> => {
     const continueButton = page.getByRole('button', { name: CONTINUE_WITHOUT_NETWORK }).first();
@@ -115,13 +123,19 @@ const waitForMetricoolRedirect = async (page: Page, metricoolPagePath: string): 
 };
 
 /**
- * Matches the POST response that finishes onboarding after brand selection.
+ * Checks whether a response finishes onboarding after brand selection.
+ *
+ * @param response Playwright HTTP response.
+ * @returns `true` when the response is a POST to the finish-onboarding route.
  */
 const isFinishOnboardingResponse = (response: Response): boolean =>
     response.request().method() === 'POST' && response.url().includes(FINISH_ONBOARDING_ROUTE);
 
 /**
- * Matches the POST response that saves Metricool account settings.
+ * Checks whether a response saves Metricool account settings.
+ *
+ * @param response Playwright HTTP response.
+ * @returns `true` when the response is a POST to the user-settings route.
  */
 const isUserSettingsSaveResponse = (response: Response): boolean =>
     response.request().method() === 'POST' && response.url().includes(USER_SETTINGS_ROUTE);
