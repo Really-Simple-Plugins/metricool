@@ -1,6 +1,12 @@
 import { existsSync, readFileSync, truncateSync } from 'node:fs';
 import { join } from 'node:path';
-import { type Browser, type BrowserContext, expect, test as playwrightTest } from '@playwright/test';
+import {
+    type Browser,
+    type BrowserContext,
+    type BrowserContextOptions,
+    expect,
+    test as playwrightTest,
+} from '@playwright/test';
 import { getEnv } from '../support/env';
 
 const DEBUG_LOG_PATH = join(getEnv('DOCUMENT_ROOT'), 'wp-content', 'debug.log');
@@ -41,31 +47,37 @@ const ROLE_CREDENTIALS: Record<AuthenticatedRole, () => Credentials> = {
 };
 
 /**
- * Logs in through a temporary browser context and waits until WordPress leaves /wp-login.php.
- * This works for any role and triggers login and admin hooks before the first test.
+ * Signs in as a WordPress role in a temporary browser context and returns its storage state.
+ *
+ * Uses the login form so WordPress runs its login hooks and sets session cookies.
+ * Closes the temporary context after capturing the state or when sign-in fails.
+ *
+ * @param browser Playwright browser instance.
+ * @param role Authenticated WordPress role to sign in as.
+ * @param contextOptions Context options forwarded to the temporary browser context.
+ * @returns Authenticated browser storage state for the role.
  */
-const logInAs = async (
+const createAuthenticatedStorageState = async (
     browser: Browser,
-    baseURL: string | undefined,
-    ignoreHTTPSErrors: boolean,
     role: AuthenticatedRole,
+    contextOptions: Pick<BrowserContextOptions, 'baseURL' | 'ignoreHTTPSErrors'>,
 ): Promise<StorageState> => {
     const { user, password } = ROLE_CREDENTIALS[role]();
-    const context = await browser.newContext({
-        baseURL,
-        ignoreHTTPSErrors,
-    });
-    const page = await context.newPage();
+    const context = await browser.newContext(contextOptions);
 
-    await page.goto(LOGIN_PAGE);
-    await page.locator(USERNAME_INPUT_SELECTOR).fill(user);
-    await page.locator(PASSWORD_INPUT_SELECTOR).fill(password);
-    await page.locator(LOGIN_SUBMIT_SELECTOR).click();
-    await page.waitForURL((url) => !url.pathname.endsWith(LOGIN_PAGE));
+    try {
+        const page = await context.newPage();
 
-    const storageState = await context.storageState();
-    await context.close();
-    return storageState;
+        await page.goto(LOGIN_PAGE);
+        await page.locator(USERNAME_INPUT_SELECTOR).fill(user);
+        await page.locator(PASSWORD_INPUT_SELECTOR).fill(password);
+        await page.locator(LOGIN_SUBMIT_SELECTOR).click();
+        await page.waitForURL((url) => !url.pathname.endsWith(LOGIN_PAGE));
+
+        return await context.storageState();
+    } finally {
+        await context.close();
+    }
 };
 
 /**
@@ -111,7 +123,10 @@ export const test = playwrightTest.extend<TestFixtures, WorkerFixtures>({
             return;
         }
 
-        const storageState = await logInAs(browser, baseURL, ignoreHTTPSErrors, role);
+        const storageState = await createAuthenticatedStorageState(browser, role, {
+            baseURL,
+            ignoreHTTPSErrors,
+        });
         cachedStorageStates.set(role, storageState);
         await use(storageState);
     },
