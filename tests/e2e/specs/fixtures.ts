@@ -8,11 +8,9 @@ import {
     test as playwrightTest,
 } from '@playwright/test';
 import { getEnv } from '../support/env';
-import { runWpCli } from '../support/wp';
 
 const DEBUG_LOG_PATH = join(getEnv('DOCUMENT_ROOT'), 'wp-content', 'debug.log');
 const LOGIN_PAGE = '/wp-login.php';
-const EDITOR = { username: 'editor', password: 'editor', email: 'editor@example.org', role: 'editor' };
 
 export type Role = 'admin' | 'editor' | 'guest';
 type AuthenticatedRole = Exclude<Role, 'guest'>;
@@ -35,25 +33,6 @@ const EMPTY_STORAGE_STATE: StorageState = {
 };
 
 /**
- * Creates the WordPress editor account if it does not exist on the test site.
- */
-const ensureEditorUser = (): void => {
-    const existingUsers = runWpCli(['user', 'list', '--field=user_login']).trim().split(/\r?\n/);
-    if (existingUsers.includes(EDITOR.username)) {
-        return;
-    }
-
-    runWpCli([
-        'user',
-        'create',
-        EDITOR.username,
-        EDITOR.email,
-        `--role=${EDITOR.role}`,
-        `--user_pass=${EDITOR.password}`,
-    ]);
-};
-
-/**
  * Maps each authenticated role to its credentials.
  * Add a new role here and to `Role` to use `test.use({ role })` in specs.
  */
@@ -62,13 +41,10 @@ const ROLE_CREDENTIALS: Record<AuthenticatedRole, () => Credentials> = {
         user: getEnv('ADMIN_USER'),
         password: getEnv('ADMIN_PASSWORD'),
     }),
-    editor: () => {
-        ensureEditorUser();
-        return {
-            user: EDITOR.username,
-            password: EDITOR.password,
-        };
-    },
+    editor: () => ({
+        user: getEnv('EDITOR_USER'),
+        password: getEnv('EDITOR_PASSWORD'),
+    }),
 };
 
 /**

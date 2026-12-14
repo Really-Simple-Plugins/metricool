@@ -66,6 +66,8 @@ wp db create
 wp core install --url="https://$SITE_HOSTNAME" \
     --admin_user="$ADMIN_USER" --admin_password="$ADMIN_PASSWORD" \
     --admin_email="$ADMIN_USER@$SITE_HOSTNAME"
+wp user create "$EDITOR_USER" "$EDITOR_USER@$SITE_HOSTNAME" \
+    --role=editor --user_pass="$EDITOR_PASSWORD"
 wp rewrite structure '/%postname%/' --hard
 
 # Install and activate the plugin under test.
