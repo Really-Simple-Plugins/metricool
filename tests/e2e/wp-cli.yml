@@ -1,0 +1,3 @@
+# Tell WP-CLI that Apache has mod_rewrite enabled so rewrite commands update .htaccess.
+apache_modules:
+  - mod_rewrite

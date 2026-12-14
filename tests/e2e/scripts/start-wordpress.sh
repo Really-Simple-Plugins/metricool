@@ -18,7 +18,7 @@ run_as_www_data() {
 
 # The default 128 MB PHP memory limit is too small to extract WordPress.
 wp() {
-    run_as_www_data env WP_CLI_CACHE_DIR=/tmp/wp-cli-cache \
+    run_as_www_data env WP_CLI_CACHE_DIR=/tmp/wp-cli-cache WP_CLI_CONFIG_PATH="$SCRIPT_DIR/../wp-cli.yml" \
         "php$PHP_VERSION" -d memory_limit=512M /usr/local/bin/wp --path="$DOCUMENT_ROOT" "$@"
 }
 
@@ -72,13 +72,7 @@ wp db create
 wp core install --url="https://$SITE_HOSTNAME" --title="E2E" \
     --admin_user="$ADMIN_USER" --admin_password="$ADMIN_PASSWORD" \
     --admin_email="$ADMIN_USER@$SITE_HOSTNAME" --skip-email
-# WP-CLI runs outside Apache, so got_mod_rewrite() returns false unless forced.
-wp eval '
-    add_filter("got_mod_rewrite", "__return_true");
-    global $wp_rewrite;
-    $wp_rewrite->set_permalink_structure("/%postname%/");
-    $wp_rewrite->flush_rules(true);
-'
+wp rewrite structure '/%postname%/' --hard
 
 # Install and activate the plugin under test.
 copy_plugin
