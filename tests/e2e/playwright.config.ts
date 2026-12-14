@@ -40,6 +40,15 @@ export default defineConfig({
     projects: [
         {
             name: 'chromium',
+            testIgnore: /user-flows\.spec\.ts/,
+        },
+        {
+            name: 'oauth',
+            testMatch: /user-flows\.spec\.ts/,
+            use: {
+                trace: 'off',
+            },
+            dependencies: ['chromium'],
         },
     ],
 });

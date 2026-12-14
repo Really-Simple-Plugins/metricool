@@ -21,6 +21,8 @@ services:
     environment:
       - PHP_VERSION
       - WP_VERSION
+      - METRICOOL_E2E_EMAIL
+      - METRICOOL_E2E_PASSWORD
     volumes:
       - ../../..:/workspace
       - node_modules:/workspace/tests/e2e/node_modules
