@@ -103,7 +103,16 @@ Playwright tests run inside the same `mcr.microsoft.com/playwright` container im
 
 #### Local testing
 
-Requirements: Docker with Compose. Build the React application and run `composer install` first.
+Requirements: Docker with Compose.
+
+1. Build the plugin from the plugin root, if you have not built it yet:
+
+```bash
+composer install
+(cd react && npm install && npm run build)
+```
+
+2. Run the E2E tests:
 
 ```bash
 cd tests/e2e
