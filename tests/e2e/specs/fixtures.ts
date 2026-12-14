@@ -8,14 +8,11 @@ import {
     test as playwrightTest,
 } from '@playwright/test';
 import { getEnv } from '../support/env';
-import { EDITOR } from '../support/constants';
 import { runWpCli } from '../support/wp';
 
 const DEBUG_LOG_PATH = join(getEnv('DOCUMENT_ROOT'), 'wp-content', 'debug.log');
 const LOGIN_PAGE = '/wp-login.php';
-const USERNAME_INPUT_SELECTOR = '#user_login';
-const PASSWORD_INPUT_SELECTOR = '#user_pass';
-const LOGIN_SUBMIT_SELECTOR = '#wp-submit';
+const EDITOR = { username: 'editor', password: 'editor', email: 'editor@example.org', role: 'editor' };
 
 export type Role = 'admin' | 'editor' | 'guest';
 type AuthenticatedRole = Exclude<Role, 'guest'>;
@@ -97,9 +94,9 @@ const createAuthenticatedStorageState = async (
         const page = await context.newPage();
 
         await page.goto(LOGIN_PAGE);
-        await page.locator(USERNAME_INPUT_SELECTOR).fill(user);
-        await page.locator(PASSWORD_INPUT_SELECTOR).fill(password);
-        await page.locator(LOGIN_SUBMIT_SELECTOR).click();
+        await page.locator('#user_login').fill(user);
+        await page.locator('#user_pass').fill(password);
+        await page.locator('#wp-submit').click();
         await page.waitForURL((url) => !url.pathname.endsWith(LOGIN_PAGE));
 
         return await context.storageState();

@@ -1,6 +1,5 @@
 import { expect, test } from './fixtures';
-import { APP_ROOT_SELECTOR, ONBOARDING_SUBMIT_SELECTOR } from '../support/constants';
-import { METRICOOL_PAGE } from '../support/routes';
+import { APP_ROOT_SELECTOR, METRICOOL_PAGE, ONBOARDING_SUBMIT_SELECTOR } from '../support/constants';
 
 test('an administrator sees the onboarding on the Metricool page', async ({ page }) => {
     await page.goto(METRICOOL_PAGE);
