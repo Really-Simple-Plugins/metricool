@@ -1,18 +1,8 @@
 import type { Page } from '@playwright/test';
-import { expect, test } from '../fixtures/fixtures';
-import { fillSecret } from '../utils/forms';
-import { readStoredOptions } from '../utils/wp';
-
-const EMAIL = process.env.METRICOOL_E2E_EMAIL ?? '';
-const PASSWORD = process.env.METRICOOL_E2E_PASSWORD ?? '';
-
-/**
- * Escapes regular-expression metacharacters in a literal text fragment.
- *
- * @param value Raw text fragment.
- * @returns Escaped regular-expression pattern.
- */
-const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+import { expect, test } from '../../fixtures/fixtures';
+import { fillSecret } from '../../utils/forms';
+import { skipWithoutOAuth } from '../../utils/oauth';
+import { readStoredOptions } from '../../utils/wp';
 
 /**
  * Completes post-login Metricool prompts until the browser returns to WordPress.
@@ -57,19 +47,13 @@ const waitForMetricoolRedirect = async (page: Page, metricoolPagePath: string): 
     await page.waitForURL((url) => url.pathname === metricoolPagePath);
 };
 
-test.skip(EMAIL === '' || PASSWORD === '', 'METRICOOL_E2E_EMAIL and METRICOOL_E2E_PASSWORD are not set.');
-test.skip(process.env.CI === 'true', 'Metricool asks for an email code on a new browser, and CI cannot read it.');
-
-// The tests share one WordPress site and run in sequence: OAuth sign-in first,
-// logout last. A retry cannot start again from a fresh site, so retries are off.
-test.describe.configure({ mode: 'serial', retries: 0 });
+skipWithoutOAuth();
 
 /**
  * Proves that an administrator can sign in on Metricool with OAuth, store the
  * account options in WordPress, connect a brand, and reach the dashboard.
  * Metricool sends an email code at each login from a new browser, so a
- * developer runs this locally with --headed and enters the code. CI skips the
- * suite until Metricool turns the email code off for the test account.
+ * developer runs this locally in a headed browser and enters the code.
  */
 test('an administrator connects Metricool with OAuth and sees the dashboard', async ({ page, baseURL }) => {
     test.setTimeout(660_000);
@@ -86,8 +70,8 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
 
     await test.step('sign in on Metricool and return to WordPress', async () => {
         await page.getByText('Access your account').click();
-        await page.getByLabel('E-mail').fill(EMAIL);
-        await fillSecret(page.getByLabel('Password'), PASSWORD);
+        await page.getByLabel('E-mail').fill(process.env.METRICOOL_E2E_EMAIL ?? '');
+        await fillSecret(page.getByLabel('Password'), process.env.METRICOOL_E2E_PASSWORD ?? '');
         await page.getByRole('button', { name: 'Submit login form' }).click();
 
         await waitForMetricoolRedirect(page, metricoolPagePath);
@@ -116,61 +100,4 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
         await expect(page.locator('#website-analytics')).toBeVisible({ timeout: apiTimeoutMs });
         await expect(page.locator('#connected-accounts')).toBeVisible({ timeout: apiTimeoutMs });
     });
-});
-
-/**
- * Proves that changing an account setting enables the save button, sends a
- * successful settings save request, and keeps the updated value after a reload.
- */
-test('an administrator saves the account settings', async ({ page }) => {
-    const alternativeEmailSwitch = page.locator('#send-to-alternative-email-field').getByRole('switch');
-
-    await test.step('toggle alternative email and save settings', async () => {
-        await page.goto('/wp-admin/admin.php?page=metricool#/settings/account');
-
-        const saveButton = page.locator('#account-settings-form-state button[type="submit"]');
-        await alternativeEmailSwitch.click();
-        await expect(saveButton).toBeEnabled();
-
-        const saveResponsePromise = page.waitForResponse(
-            (response) => response.request().method() === 'POST' && response.url().includes('user_settings'),
-        );
-        await saveButton.click();
-        expect((await saveResponsePromise).ok()).toBe(true);
-    });
-
-    await test.step('verify the setting persists after reload', async () => {
-        await page.reload();
-        await expect(alternativeEmailSwitch).toBeChecked();
-    });
-});
-
-/**
- * Proves that the Metricool share action on a published post redirects with
- * HTTP 302 to the Metricool post planner and includes the post title and link.
- */
-test('an administrator shares a published post on Metricool', async ({ page, baseURL }) => {
-    await page.goto('/wp-admin/edit.php');
-    const shareHref = await page.locator('#post-1 .row-actions .metricool_share a').getAttribute('href');
-    expect(shareHref).toBeTruthy();
-
-    const response = await page.request.get(shareHref as string, { maxRedirects: 0 });
-    expect(response.status()).toBe(302);
-
-    const location = new URL(response.headers().location);
-    const postContent = location.searchParams.get('post.content');
-    expect(`${location.origin}${location.pathname}`).toBe('https://app.metricool.com/planner/post');
-    expect(postContent).toContain('Hello world!');
-    expect(postContent).toMatch(new RegExp(`^${escapeRegExp(baseURL as string)}`));
-});
-
-/**
- * Proves that signing out from Metricool in account settings disconnects the
- * account and returns the administrator to the onboarding form.
- */
-test('an administrator logs out of Metricool', async ({ page }) => {
-    await page.goto('/wp-admin/admin.php?page=metricool#/settings/account');
-    await page.locator('#sign-out').getByRole('button').click();
-
-    await expect(page.locator('#onboarding-form button[type="submit"]')).toBeVisible();
 });

@@ -45,16 +45,38 @@ export default defineConfig({
         },
         {
             name: 'chromium',
-            testIgnore: /user-flows\.spec\.ts/,
+            testIgnore: 'oauth/**',
             dependencies: ['site setup'],
         },
+        // OAuth specs share one connected WordPress site: connect first, run connected specs, log out last.
+        // A retry cannot restart from a fresh site, so retries are off and traces are disabled to avoid storing secrets.
         {
-            name: 'oauth',
-            testMatch: /user-flows\.spec\.ts/,
+            name: 'oauth connect',
+            testMatch: 'oauth/connect.spec.ts',
+            retries: 0,
             use: {
                 trace: 'off',
             },
             dependencies: ['site setup'],
+        },
+        {
+            name: 'oauth',
+            testDir: './specs/oauth',
+            testIgnore: ['connect.spec.ts', 'logout.spec.ts'],
+            retries: 0,
+            use: {
+                trace: 'off',
+            },
+            dependencies: ['oauth connect'],
+        },
+        {
+            name: 'oauth logout',
+            testMatch: 'oauth/logout.spec.ts',
+            retries: 0,
+            use: {
+                trace: 'off',
+            },
+            dependencies: ['oauth'],
         },
     ],
 });
