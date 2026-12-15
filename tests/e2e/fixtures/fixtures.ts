@@ -91,7 +91,8 @@ const readAndClearDebugLog = (): string => {
 
 /**
  * Base test case for E2E specs.
- * Tests run as an administrator by default. Use `test.use({ role: 'guest' })` to change the role.
+ * Tests run as an administrator by default. Use `testAsEditor`, `testAsGuest`,
+ * or `test.use({ role })` when a spec needs a different role.
  */
 export const test = playwrightTest.extend<TestFixtures, WorkerFixtures>({
     // Active WordPress role for the test.
@@ -148,6 +149,20 @@ export const test = playwrightTest.extend<TestFixtures, WorkerFixtures>({
         },
         { auto: true },
     ],
+});
+
+/**
+ * Test case authenticated as a WordPress editor.
+ */
+export const testAsEditor = test.extend({
+    role: 'editor',
+});
+
+/**
+ * Test case with an unauthenticated browser session.
+ */
+export const testAsGuest = test.extend({
+    role: 'guest',
 });
 
 export { expect };

@@ -1,4 +1,4 @@
-import { expect, test } from './fixtures';
+import { expect, test } from '../fixtures/fixtures';
 
 test('an administrator sees the onboarding on the Metricool page', async ({ page }) => {
     await page.goto('/wp-admin/admin.php?page=metricool');

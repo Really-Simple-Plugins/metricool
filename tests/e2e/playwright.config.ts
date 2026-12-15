@@ -39,8 +39,14 @@ export default defineConfig({
     },
     projects: [
         {
+            name: 'site setup',
+            testDir: './fixtures',
+            testMatch: 'site.setup.ts',
+        },
+        {
             name: 'chromium',
             testIgnore: /user-flows\.spec\.ts/,
+            dependencies: ['site setup'],
         },
         {
             name: 'oauth',
