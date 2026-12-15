@@ -132,7 +132,14 @@ Use environment variables to override the defaults in `tests/e2e/.env`:
 
 Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp npm run docker` or `npm run docker -- specs/smoke.spec.ts` to run one spec.
 
-The OAuth specs (`specs/oauth/`) run against the real Metricool service and require `METRICOOL_E2E_EMAIL` and `METRICOOL_E2E_PASSWORD`. For local runs, export them in your shell or save them in a gitignored `tests/e2e/.env.local` file. GitLab CI supplies them via CI/CD variables.
+The specs under `tests/e2e/specs/connected/` run against the real Metricool service and require `METRICOOL_E2E_EMAIL` and `METRICOOL_E2E_PASSWORD`. For local runs, export them in your shell or save them in a gitignored `tests/e2e/.env.local` file. GitLab CI supplies them via CI/CD variables.
+
+#### Adding and expanding tests
+
+All specs share one WordPress site and run in project order:
+
+1. `tests/e2e/specs/` — specs that run before the site is connected to Metricool (for example onboarding and permissions).
+2. `tests/e2e/specs/connected/` — specs that require a connected Metricool account. Playwright connects the site first, runs every spec in this directory, and logs out last. Place new feature specs here when they expect an active Metricool connection.
 
 #### GitLab CI
 

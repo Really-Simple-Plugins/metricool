@@ -5,12 +5,13 @@ import { expect, test } from '../../fixtures/fixtures';
  * successful settings save request, and keeps the updated value after a reload.
  */
 test('an administrator saves the account settings', async ({ page }) => {
+    const apiTimeoutMs = 30_000;
     const alternativeEmailSwitch = page.locator('#send-to-alternative-email-field').getByRole('switch');
     let expectedChecked = true;
 
     await test.step('toggle alternative email and save settings', async () => {
         await page.goto('/wp-admin/admin.php?page=metricool#/settings/account');
-        await expect(alternativeEmailSwitch).toBeVisible();
+        await expect(alternativeEmailSwitch).toBeVisible({ timeout: apiTimeoutMs });
         expectedChecked = !(await alternativeEmailSwitch.isChecked());
 
         const saveButton = page.locator('#account-settings-form-state button[type="submit"]');
@@ -19,6 +20,7 @@ test('an administrator saves the account settings', async ({ page }) => {
 
         const saveResponsePromise = page.waitForResponse(
             (response) => response.request().method() === 'POST' && response.url().includes('user_settings'),
+            { timeout: apiTimeoutMs },
         );
         await saveButton.click();
         expect((await saveResponsePromise).ok()).toBe(true);
@@ -26,6 +28,6 @@ test('an administrator saves the account settings', async ({ page }) => {
 
     await test.step('verify the setting persists after reload', async () => {
         await page.reload();
-        await expect(alternativeEmailSwitch).toBeChecked({ checked: expectedChecked });
+        await expect(alternativeEmailSwitch).toBeChecked({ checked: expectedChecked, timeout: apiTimeoutMs });
     });
 });
