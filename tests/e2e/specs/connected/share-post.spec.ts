@@ -7,11 +7,9 @@ import { expect, test } from '../../fixtures/fixtures';
 test('an administrator shares a published post on Metricool', async ({ page, baseURL }) => {
     await page.goto('/wp-admin/edit.php');
     const shareHref = await page.locator('#post-1').getByRole('link', { name: 'Share' }).getAttribute('href');
-    if (!shareHref) {
-        throw new Error('Expected the Share link on #post-1 to have an href attribute.');
-    }
+    expect(shareHref).toBeTruthy();
 
-    const response = await page.request.get(shareHref, { maxRedirects: 0 });
+    const response = await page.request.get(shareHref as string, { maxRedirects: 0 });
     expect(response.status()).toBe(302);
 
     const location = new URL(response.headers().location);

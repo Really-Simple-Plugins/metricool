@@ -1,4 +1,8 @@
-import { readFileSync as readFile, truncateSync as truncateFile } from 'node:fs';
+import {
+    existsSync as fileExists,
+    readFileSync as readFile,
+    truncateSync as truncateFile,
+} from 'node:fs';
 import { join as joinPath } from 'node:path';
 import { getEnv } from './env';
 
@@ -9,15 +13,25 @@ const getDebugLogPath = (): string => {
 /**
  * Reads `wp-content/debug.log`.
  *
- * @returns Contents of the WordPress debug log.
+ * @returns Log contents, or an empty string when the file does not exist.
  */
 export const readDebugLog = (): string => {
-    return readFile(getDebugLogPath(), 'utf8');
+    const debugLogPath = getDebugLogPath();
+    if (!fileExists(debugLogPath)) {
+        return '';
+    }
+
+    return readFile(debugLogPath, 'utf8');
 };
 
 /**
- * Truncates `wp-content/debug.log` so subsequent tests start with a clean log.
+ * Truncates `wp-content/debug.log` when it exists so subsequent tests start with a clean log.
  */
 export const clearDebugLog = (): void => {
-    truncateFile(getDebugLogPath(), 0);
+    const debugLogPath = getDebugLogPath();
+    if (!fileExists(debugLogPath)) {
+        return;
+    }
+
+    truncateFile(debugLogPath, 0);
 };
