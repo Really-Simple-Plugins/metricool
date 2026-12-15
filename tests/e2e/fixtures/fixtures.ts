@@ -62,19 +62,32 @@ const createAuthenticatedStorageState = async (
     }
 };
 
+const getDebugLogPath = (): string => {
+    return joinPath(getEnv('DOCUMENT_ROOT'), 'wp-content', 'debug.log');
+};
+
 /**
- * Reads and clears wp-content/debug.log after each test.
- * The first test also catches PHP errors written during setup and login.
+ * Reads wp-content/debug.log, returning an empty string when the file does not exist.
  */
-const readAndClearDebugLog = (): string => {
-    const debugLogPath = joinPath(getEnv('DOCUMENT_ROOT'), 'wp-content', 'debug.log');
+const readDebugLog = (): string => {
+    const debugLogPath = getDebugLogPath();
     if (!fileExists(debugLogPath)) {
         return '';
     }
 
-    const content = readFile(debugLogPath, 'utf8');
+    return readFile(debugLogPath, 'utf8');
+};
+
+/**
+ * Clears wp-content/debug.log when it exists so subsequent tests start with a clean log.
+ */
+const clearDebugLog = (): void => {
+    const debugLogPath = getDebugLogPath();
+    if (!fileExists(debugLogPath)) {
+        return;
+    }
+
     truncateFile(debugLogPath, 0);
-    return content;
 };
 
 /**
@@ -120,7 +133,10 @@ export const test = playwrightTest.extend<TestFixtures, WorkerFixtures>({
         async ({}, use) => {
             await use();
 
-            expect(readAndClearDebugLog(), 'PHP wrote to wp-content/debug.log').toBe('');
+            const content = readDebugLog();
+            clearDebugLog();
+
+            expect(content, 'PHP wrote to wp-content/debug.log').toBe('');
         },
         { auto: true },
     ],
