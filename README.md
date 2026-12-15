@@ -142,7 +142,7 @@ GitLab CI runs the manual `playwright:e2e` job (`.gitlab/ci/test.yml`) in the Pl
 
 - `tests/e2e/local/` — local-only Docker files (`Dockerfile`, `compose.yml`).
 - `tests/e2e/scripts/` — server and WordPress scripts shared by local runs and CI.
-- `tests/e2e/support/` — shared test helpers (`env.ts`).
+- `tests/e2e/utils/` — shared test helpers (`env.ts`).
 - `tests/e2e/specs/` — Playwright fixtures (`fixtures.ts`) and specs (`*.spec.ts`).
 - `tests/e2e/.env` — default configuration for local runs and CI.
 - `tests/e2e/wp-cli.yml` — static WP-CLI defaults (`mod_rewrite` and WordPress setup flags).

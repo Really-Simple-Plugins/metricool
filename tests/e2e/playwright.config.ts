@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { getEnv } from './support/env';
+import { getEnv } from './utils/env';
 
 const TEST_TIMEOUT_MS = 60_000;
 const ACTION_TIMEOUT_MS = 15_000;

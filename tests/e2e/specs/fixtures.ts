@@ -7,7 +7,7 @@ import {
     expect,
     test as playwrightTest,
 } from '@playwright/test';
-import { getEnv } from '../support/env';
+import { getEnv } from '../utils/env';
 
 export type Role = 'admin' | 'editor' | 'guest';
 type AuthenticatedRole = Exclude<Role, 'guest'>;
