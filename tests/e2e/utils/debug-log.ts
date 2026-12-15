@@ -11,7 +11,9 @@ const getDebugLogPath = (): string => {
 };
 
 /**
- * Reads wp-content/debug.log, returning an empty string when the file does not exist.
+ * Reads `wp-content/debug.log`.
+ *
+ * @returns Log contents, or an empty string when the file does not exist.
  */
 export const readDebugLog = (): string => {
     const debugLogPath = getDebugLogPath();
@@ -23,7 +25,7 @@ export const readDebugLog = (): string => {
 };
 
 /**
- * Clears wp-content/debug.log when it exists so subsequent tests start with a clean log.
+ * Truncates `wp-content/debug.log` when it exists so subsequent tests start with a clean log.
  */
 export const clearDebugLog = (): void => {
     const debugLogPath = getDebugLogPath();
