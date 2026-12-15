@@ -1,6 +1,6 @@
 import { expect, testAsGuest as setup } from './fixtures';
 import { getEnv } from '../utils/env';
-import { getSessionFilePath, signInToWordPress, wp } from '../utils/wp';
+import { saveAuthenticatedSession, signInToWordPress, wp } from '../utils/wp';
 
 /**
  * Configures the shared E2E WordPress baseline before test projects run.
@@ -37,11 +37,11 @@ setup('configure E2E site', async ({ request }) => {
 });
 
 setup('authenticate as admin', async ({ page }) => {
-    await signInToWordPress(page, 'admin');
-    await page.context().storageState({ path: getSessionFilePath('admin') });
+    const session = await signInToWordPress(page, 'admin');
+    saveAuthenticatedSession(session, 'admin');
 });
 
 setup('authenticate as editor', async ({ page }) => {
-    await signInToWordPress(page, 'editor');
-    await page.context().storageState({ path: getSessionFilePath('editor') });
+    const session = await signInToWordPress(page, 'editor');
+    saveAuthenticatedSession(session, 'editor');
 });

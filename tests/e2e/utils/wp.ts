@@ -1,10 +1,13 @@
 import { execFileSync as runCommand } from 'node:child_process';
+import { mkdirSync as makeDirectory, writeFileSync as writeFile } from 'node:fs';
+import { dirname as directoryOf } from 'node:path';
 import { fileURLToPath as urlToFilePath } from 'node:url';
-import type { Page } from '@playwright/test';
+import type { BrowserContext, Page } from '@playwright/test';
 import { getEnv } from './env';
 
 export type AuthenticatedRole = 'admin' | 'editor';
 export type Credentials = { user: string; password: string };
+export type AuthenticatedSession = Awaited<ReturnType<BrowserContext['storageState']>>;
 
 /**
  * Runs a WP-CLI command against the E2E WordPress site and returns its trimmed stdout.
@@ -32,24 +35,37 @@ export const getRoleCredentials = (role: AuthenticatedRole): Credentials => {
 };
 
 /**
- * Returns the path to the saved Playwright session file for an authenticated WordPress role.
+ * Returns the path where a role's saved Playwright session data is stored.
  *
  * @param role Authenticated WordPress role (`admin` or `editor`).
  * @returns Absolute path to the role's `.auth/<role>.json` file.
  */
-export const getSessionFilePath = (role: AuthenticatedRole): string => {
+export const getSavedSessionPath = (role: AuthenticatedRole): string => {
     return urlToFilePath(new URL(`../.auth/${role}.json`, import.meta.url));
 };
 
 /**
- * Signs in to WordPress via `/wp-login.php` as the given role.
+ * Persists an authenticated browser session to disk so test projects can reuse it.
+ *
+ * @param session Browser session data returned by `signInToWordPress`.
+ * @param role Authenticated WordPress role (`admin` or `editor`).
+ */
+export const saveAuthenticatedSession = (session: AuthenticatedSession, role: AuthenticatedRole): void => {
+    const sessionPath = getSavedSessionPath(role);
+    makeDirectory(directoryOf(sessionPath), { recursive: true });
+    writeFile(sessionPath, JSON.stringify(session, null, 2));
+};
+
+/**
+ * Signs in to WordPress via `/wp-login.php` as the given role and returns the resulting session.
  *
  * Uses the login form so WordPress runs its login hooks and sets session cookies.
  *
  * @param page Playwright page instance.
  * @param role Authenticated WordPress role to sign in as.
+ * @returns Authenticated browser session data (cookies and storage).
  */
-export const signInToWordPress = async (page: Page, role: AuthenticatedRole): Promise<void> => {
+export const signInToWordPress = async (page: Page, role: AuthenticatedRole): Promise<AuthenticatedSession> => {
     const { user, password } = getRoleCredentials(role);
     const loginPage = '/wp-login.php';
 
@@ -58,6 +74,8 @@ export const signInToWordPress = async (page: Page, role: AuthenticatedRole): Pr
     await page.locator('#user_pass').fill(password);
     await page.locator('#wp-submit').click();
     await page.waitForURL((url) => !url.pathname.endsWith(loginPage));
+
+    return page.context().storageState();
 };
 
 /**

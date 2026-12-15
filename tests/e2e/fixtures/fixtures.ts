@@ -1,6 +1,6 @@
 import { expect, test as playwrightTest } from '@playwright/test';
 import { clearDebugLog, readDebugLog } from '../utils/debug-log';
-import { getSessionFilePath } from '../utils/wp';
+import { getSavedSessionPath } from '../utils/wp';
 
 type TestFixtures = {
     failOnDebugLog: void;
@@ -13,7 +13,8 @@ type TestFixtures = {
  * Use `testAsEditor` or `testAsGuest` when a spec needs a different role.
  */
 export const test = playwrightTest.extend<TestFixtures>({
-    storageState: getSessionFilePath('admin'),
+    // Playwright loads the saved session data from this file before each test.
+    storageState: getSavedSessionPath('admin'),
 
     // Fail the test if PHP writes to wp-content/debug.log.
     failOnDebugLog: [
@@ -46,7 +47,7 @@ export const test = playwrightTest.extend<TestFixtures>({
  * Test case authenticated as a WordPress editor.
  */
 export const testAsEditor = test.extend({
-    storageState: getSessionFilePath('editor'),
+    storageState: getSavedSessionPath('editor'),
 });
 
 /**
