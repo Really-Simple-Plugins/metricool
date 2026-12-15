@@ -2,7 +2,7 @@ import { expect, test } from '../../fixtures/fixtures';
 import { getEnv } from '../../utils/env';
 import { fillSecret } from '../../utils/forms';
 import { waitForMetricoolOAuthReturn } from '../../utils/oauth';
-import { getOption } from '../../utils/wp';
+import { getOption } from '../../utils/wp-cli';
 
 /**
  * Proves that an administrator can sign in on Metricool with OAuth, store the

@@ -1,6 +1,7 @@
 import { expect, testAsGuest as setup } from './fixtures';
+import { saveAuthenticatedSession, signInToWordPress } from '../utils/auth';
 import { getEnv } from '../utils/env';
-import { saveAuthenticatedSession, signInToWordPress, wp } from '../utils/wp';
+import { wp } from '../utils/wp-cli';
 
 /**
  * Configures the shared E2E WordPress baseline before test projects run.

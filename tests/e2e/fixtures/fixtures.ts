@@ -1,6 +1,6 @@
 import { expect, test as playwrightTest } from '@playwright/test';
 import { clearDebugLog, readDebugLog } from '../utils/debug-log';
-import { getSavedSessionPath } from '../utils/wp';
+import { getSavedSessionPath } from '../utils/auth';
 
 type TestFixtures = {
     failOnDebugLog: void;
