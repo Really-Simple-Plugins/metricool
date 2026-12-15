@@ -40,8 +40,8 @@ a2ensite -q default-ssl
 rm -f "$DOCUMENT_ROOT/index.html"
 chown www-data:www-data "$DOCUMENT_ROOT"
 
-# Install WP-CLI and wrap it so every caller runs as www-data on the configured PHP version and document root.
-# Running WP-CLI as root (even with --allow-root) creates root-owned files (like debug.log or .htaccess) that PHP-FPM (www-data) cannot write to.
+# Wrap WP-CLI so setup scripts and tests can call `wp` directly with the site's PHP version and document root.
+# Switches to www-data instead of --allow-root so files WP-CLI creates stay writable by PHP-FPM.
 curl -fsSL -o /usr/local/lib/wp-cli.phar "https://github.com/wp-cli/wp-cli/releases/download/v$WP_CLI_VERSION/wp-cli-$WP_CLI_VERSION.phar"
 cat > /usr/local/bin/wp <<WP
 #!/bin/sh
