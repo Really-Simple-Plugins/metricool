@@ -11,11 +11,6 @@ while IFS='=' read -r key value || [ -n "$key" ]; do
     eval "[ -n \"\${$key:-}\" ]" || export "$key=$value"
 done < "$SCRIPT_DIR/../.env"
 
-# Run commands as www-data so WordPress files keep web-server ownership.
-run_as_www_data() {
-    runuser -u www-data -- "$@"
-}
-
 # Resolve WP_VERSION aliases (minimum-wp or latest-wp) to a WP-CLI version value.
 resolve_wp_version() {
     case "$WP_VERSION" in
@@ -44,7 +39,7 @@ start_server() {
 copy_plugin() {
     plugin_directory="$DOCUMENT_ROOT/wp-content/plugins/$PLUGIN_SLUG"
     tar -C "$PLUGIN_DIR" --exclude=.git --exclude=node_modules --exclude=./tests -c . \
-        | run_as_www_data sh -c 'mkdir -p "$1" && tar -x -C "$1"' _ "$plugin_directory"
+        | runuser -u www-data -- sh -c 'mkdir -p "$1" && tar -x -C "$1"' _ "$plugin_directory"
 }
 
 # Start the web server.

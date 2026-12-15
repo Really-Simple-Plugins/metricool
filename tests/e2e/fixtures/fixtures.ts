@@ -26,7 +26,7 @@ type WorkerFixtures = {
 
 /**
  * Maps each authenticated role to its credentials.
- * Add a new role here and to `Role` to use `test.use({ role })` in specs.
+ * Add a new role here, to `Role`, and export a `testAs<Role>` helper for specs.
  */
 const ROLE_CREDENTIALS: Record<AuthenticatedRole, () => Credentials> = {
     admin: () => ({
