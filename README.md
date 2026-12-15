@@ -132,7 +132,7 @@ Use environment variables to override the defaults in `tests/e2e/.env`:
 
 Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp npm run docker` or `npm run docker -- specs/smoke.spec.ts` to run one spec.
 
-The OAuth user-flow tests (`specs/user-flows.spec.ts`) run against the real Metricool service. Metricool sends an email code at each login from a new browser, so running them requires a headed browser inside the E2E environment where you can type the code. Playwright skips them when credentials are missing, and in CI (`CI=true`) until Metricool disables the email code for the test account.
+The OAuth user-flow tests (`specs/oauth/`) run against the real Metricool service. Metricool sends an email code at each login from a new browser, so running them requires a headed browser inside the E2E environment where you can type the code. Playwright skips them when credentials are missing, and in CI (`CI=true`) until Metricool disables the email code for the test account.
 
 #### GitLab CI
 
@@ -140,11 +140,11 @@ GitLab CI runs the manual `playwright:e2e` job (`.gitlab/ci/test.yml`) in the Pl
 
 #### Directory layout
 
-- `tests/e2e/local/` — local-only Docker files (`Dockerfile`, `compose.yml`).
+- `tests/e2e/local/` — local-only Docker setup.
 - `tests/e2e/scripts/` — server and WordPress scripts shared by local runs and CI.
-- `tests/e2e/utils/` — shared test helpers (`env.ts`, `forms.ts`, `wp.ts`).
-- `tests/e2e/fixtures/` — Playwright fixtures (`fixtures.ts`) and baseline setup (`site.setup.ts`).
-- `tests/e2e/specs/` — Playwright specs (`*.spec.ts`).
+- `tests/e2e/utils/` — shared test helpers.
+- `tests/e2e/fixtures/` — Playwright fixtures and baseline site setup.
+- `tests/e2e/specs/` — Playwright specs.
 - `tests/e2e/.env` — default configuration for local runs and CI.
 - `tests/e2e/wp-cli.yml` — static WP-CLI defaults (`mod_rewrite` and WordPress setup flags).
 
