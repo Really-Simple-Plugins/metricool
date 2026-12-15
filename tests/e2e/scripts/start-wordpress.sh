@@ -49,12 +49,14 @@ start_server
 wp core download --version="$(resolve_wp_version)"
 wp config create --dbhost="$SITE_DB_HOST" --dbname="$MARIADB_DATABASE" --dbpass="$MARIADB_ROOT_PASSWORD"
 
-# Reset the database and install WordPress.
+# Reset the database, install WordPress, and create default test users.
 wp db drop 2> /dev/null || true
 wp db create
 wp core install --url="https://$SITE_HOSTNAME" \
     --admin_user="$ADMIN_USER" --admin_password="$ADMIN_PASSWORD" \
     --admin_email="$ADMIN_USER@$SITE_HOSTNAME"
+wp user create "$EDITOR_USER" "$EDITOR_USER@$SITE_HOSTNAME" \
+    --role=editor --user_pass="$EDITOR_PASSWORD"
 
 # Copy the plugin under test into WordPress (site.setup.ts activates it).
 copy_plugin
