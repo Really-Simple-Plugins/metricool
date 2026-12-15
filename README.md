@@ -130,9 +130,9 @@ Use environment variables to override the defaults in `tests/e2e/.env`:
 | `METRICOOL_E2E_EMAIL` | *(empty)* | Email address of the Metricool test account for the OAuth user-flow tests |
 | `METRICOOL_E2E_PASSWORD` | *(empty)* | Password of the Metricool test account for the OAuth user-flow tests |
 
-Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp npm run docker`.
+Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp npm run docker` or `npm run docker -- specs/smoke.spec.ts` to run one spec.
 
-The OAuth user-flow tests (`specs/user-flows.spec.ts`) run against the real Metricool service. Metricool sends an email code at each login from a new browser. Run these tests locally with `npx playwright test --headed` and type the code in the browser. Playwright skips them when credentials are missing, and in CI (`CI=true`) until Metricool disables the email code for the test account.
+The OAuth user-flow tests (`specs/user-flows.spec.ts`) run against the real Metricool service. Metricool sends an email code at each login from a new browser, so running them requires a headed browser inside the E2E environment where you can type the code. Playwright skips them when credentials are missing, and in CI (`CI=true`) until Metricool disables the email code for the test account.
 
 #### GitLab CI
 

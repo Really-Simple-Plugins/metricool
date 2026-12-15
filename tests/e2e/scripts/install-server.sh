@@ -36,9 +36,10 @@ a2enmod -q proxy proxy_fcgi setenvif rewrite ssl
 a2enconf -q "php$PHP_VERSION-fpm" wordpress-e2e
 a2ensite -q default-ssl
 
-# Prepare document root ownership for www-data.
+# Prepare document root and WP-CLI cache ownership for www-data.
 rm -f "$DOCUMENT_ROOT/index.html"
-chown www-data:www-data "$DOCUMENT_ROOT"
+mkdir -p /tmp/wp-cli-cache
+chown www-data:www-data "$DOCUMENT_ROOT" /tmp/wp-cli-cache
 
 # Wrap WP-CLI so setup scripts and tests can call `wp` directly with the site's PHP version and document root.
 # Switches to www-data instead of --allow-root so files WP-CLI creates stay writable by PHP-FPM.

@@ -26,11 +26,22 @@ services:
     volumes:
       - ../../..:/workspace
       - node_modules:/workspace/tests/e2e/node_modules
+      - wp_cli_cache:/tmp/wp-cli-cache
     working_dir: /workspace/tests/e2e
-    command: sh -c "scripts/start-wordpress.sh && npm ci --silent && npm test"
+    entrypoint:
+      - sh
+      - -c
+      - |
+        scripts/start-wordpress.sh
+        if [ ! -f node_modules/.package-lock.json ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
+          npm ci --silent
+        fi
+        exec npx playwright test "$@"
+      - --
     depends_on:
       mariadb:
         condition: service_healthy
 
 volumes:
   node_modules:
+  wp_cli_cache:
