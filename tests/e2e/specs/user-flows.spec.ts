@@ -1,6 +1,7 @@
-import { execFileSync } from 'node:child_process';
-import type { Locator, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { expect, test } from '../fixtures/fixtures';
+import { fillSecret } from '../utils/forms';
+import { readStoredOptions } from '../utils/wp';
 
 const EMAIL = process.env.METRICOOL_E2E_EMAIL ?? '';
 const PASSWORD = process.env.METRICOOL_E2E_PASSWORD ?? '';
@@ -12,24 +13,6 @@ const PASSWORD = process.env.METRICOOL_E2E_PASSWORD ?? '';
  * @returns Escaped regular-expression pattern.
  */
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-/**
- * Sets a secret input value in the page without logging it in Playwright step titles.
- *
- * Uses the native value setter and dispatches `input` and `change` events so
- * React observes the update.
- *
- * @param field Playwright locator for the input element.
- * @param value Secret value to write into the field.
- */
-const fillSecret = async (field: Locator, value: string): Promise<void> => {
-    await expect(field).toBeEditable();
-    await field.evaluate((input: HTMLInputElement, secret: string) => {
-        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(input, secret);
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-        input.dispatchEvent(new Event('change', { bubbles: true }));
-    }, value);
-};
 
 /**
  * Completes post-login Metricool prompts until the browser returns to WordPress.
@@ -72,23 +55,6 @@ const waitForMetricoolRedirect = async (page: Page, metricoolPagePath: string): 
 
     await grantButton.click();
     await page.waitForURL((url) => url.pathname === metricoolPagePath);
-};
-
-/**
- * Checks whether each WordPress option has a non-empty value.
- *
- * @param options WordPress option names to check.
- * @returns Map of option name to boolean indicating whether it is stored.
- */
-const readStoredOptions = (options: string[]): Record<string, boolean> => {
-    const php = `
-        $stored = [];
-        foreach (${JSON.stringify(options)} as $option) {
-            $stored[$option] = !empty(get_option($option));
-        }
-        echo wp_json_encode($stored);
-    `;
-    return JSON.parse(execFileSync('wp', ['eval', php], { encoding: 'utf8' }));
 };
 
 test.skip(EMAIL === '' || PASSWORD === '', 'METRICOOL_E2E_EMAIL and METRICOOL_E2E_PASSWORD are not set.');
