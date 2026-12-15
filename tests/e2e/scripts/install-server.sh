@@ -41,6 +41,7 @@ rm -f "$DOCUMENT_ROOT/index.html"
 chown www-data:www-data "$DOCUMENT_ROOT"
 
 # Install WP-CLI and wrap it so every caller runs as www-data on the configured PHP version and document root.
+# The container runs as root, while Apache/PHP-FPM runs as www-data; WP-CLI refuses root and must keep www-data file ownership.
 curl -fsSL -o /usr/local/lib/wp-cli.phar "https://github.com/wp-cli/wp-cli/releases/download/v$WP_CLI_VERSION/wp-cli-$WP_CLI_VERSION.phar"
 cat > /usr/local/bin/wp <<WP
 #!/bin/sh
