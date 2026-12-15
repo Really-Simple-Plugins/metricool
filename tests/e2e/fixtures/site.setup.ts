@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { test as setup } from '@playwright/test';
+import { testAsGuest as setup } from './fixtures';
 import { getEnv } from '../utils/env';
 
 /**

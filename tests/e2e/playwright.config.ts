@@ -54,7 +54,7 @@ export default defineConfig({
             use: {
                 trace: 'off',
             },
-            dependencies: ['chromium'],
+            dependencies: ['site setup'],
         },
     ],
 });
