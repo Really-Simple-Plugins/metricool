@@ -40,6 +40,13 @@ a2ensite -q default-ssl
 rm -f "$DOCUMENT_ROOT/index.html"
 chown www-data:www-data "$DOCUMENT_ROOT"
 
-# Install WP-CLI.
-curl -fsSL -o /usr/local/bin/wp "https://github.com/wp-cli/wp-cli/releases/download/v$WP_CLI_VERSION/wp-cli-$WP_CLI_VERSION.phar"
+# Install WP-CLI and wrap it so every caller runs as www-data on the configured PHP version and document root.
+curl -fsSL -o /usr/local/lib/wp-cli.phar "https://github.com/wp-cli/wp-cli/releases/download/v$WP_CLI_VERSION/wp-cli-$WP_CLI_VERSION.phar"
+cat > /usr/local/bin/wp <<WP
+#!/bin/sh
+set -eu
+exec runuser -u www-data -- env WP_CLI_CACHE_DIR=/tmp/wp-cli-cache \\
+    "php\${PHP_VERSION:-$PHP_VERSION}" -d memory_limit=512M \\
+    /usr/local/lib/wp-cli.phar --path="\${DOCUMENT_ROOT:-$DOCUMENT_ROOT}" "\$@"
+WP
 chmod +x /usr/local/bin/wp

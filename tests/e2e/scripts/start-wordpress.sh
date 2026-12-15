@@ -16,11 +16,7 @@ run_as_www_data() {
     runuser -u www-data -- "$@"
 }
 
-# The default 128 MB PHP memory limit is too small to extract WordPress.
-wp() {
-    run_as_www_data env WP_CLI_CACHE_DIR=/tmp/wp-cli-cache WP_CLI_CONFIG_PATH="$SCRIPT_DIR/../wp-cli.yml" \
-        "php$PHP_VERSION" -d memory_limit=512M /usr/local/bin/wp --path="$DOCUMENT_ROOT" "$@"
-}
+export WP_CLI_CONFIG_PATH="$SCRIPT_DIR/../wp-cli.yml"
 
 # Resolve WP_VERSION aliases (minimum-wp or latest-wp) to a WP-CLI version value.
 resolve_wp_version() {

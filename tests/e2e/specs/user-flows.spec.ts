@@ -1,7 +1,7 @@
+import { execFileSync } from 'node:child_process';
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { METRICOOL_PAGE, ONBOARDING_SUBMIT_SELECTOR } from '../support/constants';
-import { runWpCli } from '../support/wp';
 
 const ACCOUNT_SETTINGS_PAGE = `${METRICOOL_PAGE}#/settings/account`;
 const ACCOUNT_OPTIONS = ['metricool_user_id', 'metricool_auth_token', 'metricool_refresh_token'];
@@ -90,7 +90,7 @@ const readStoredAccountOptions = (): Record<string, boolean> => {
         }
         echo wp_json_encode($stored);
     `;
-    return JSON.parse(runWpCli(['eval', php]));
+    return JSON.parse(execFileSync('wp', ['eval', php], { encoding: 'utf8' }));
 };
 
 test.skip(EMAIL === '' || PASSWORD === '', 'METRICOOL_E2E_EMAIL and METRICOOL_E2E_PASSWORD are not set.');
