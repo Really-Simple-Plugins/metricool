@@ -1,10 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { METRICOOL_PAGE, ONBOARDING_SUBMIT_SELECTOR } from '../support/constants';
 
-const ACCOUNT_SETTINGS_PAGE = `${METRICOOL_PAGE}#/settings/account`;
-const ACCOUNT_OPTIONS = ['metricool_user_id', 'metricool_auth_token', 'metricool_refresh_token'];
 const EMAIL = process.env.METRICOOL_E2E_EMAIL ?? '';
 const PASSWORD = process.env.METRICOOL_E2E_PASSWORD ?? '';
 
@@ -78,14 +75,15 @@ const waitForMetricoolRedirect = async (page: Page, metricoolPagePath: string): 
 };
 
 /**
- * Checks whether each OAuth WordPress option has a non-empty value.
+ * Checks whether each WordPress option has a non-empty value.
  *
+ * @param options WordPress option names to check.
  * @returns Map of option name to boolean indicating whether it is stored.
  */
-const readStoredAccountOptions = (): Record<string, boolean> => {
+const readStoredOptions = (options: string[]): Record<string, boolean> => {
     const php = `
         $stored = [];
-        foreach (${JSON.stringify(ACCOUNT_OPTIONS)} as $option) {
+        foreach (${JSON.stringify(options)} as $option) {
             $stored[$option] = !empty(get_option($option));
         }
         echo wp_json_encode($stored);
@@ -110,9 +108,10 @@ test.describe.configure({ mode: 'serial', retries: 0 });
 test('an administrator connects Metricool with OAuth and sees the dashboard', async ({ page, baseURL }) => {
     test.setTimeout(660_000);
     const apiTimeoutMs = 30_000;
-    const metricoolPagePath = new URL(METRICOOL_PAGE, baseURL).pathname;
+    const metricoolPage = '/wp-admin/admin.php?page=metricool';
+    const metricoolPagePath = new URL(metricoolPage, baseURL).pathname;
 
-    await page.goto(METRICOOL_PAGE);
+    await page.goto(metricoolPage);
     await page.locator('#onboarding-form').getByRole('button', { name: 'Sign in here' }).click();
     await page.locator('#sign-in-step').getByRole('button', { name: 'Sign in on Metricool' }).click();
     await page.waitForURL(/^https:\/\/app\.metricool\.com\//);
@@ -125,8 +124,9 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
     await waitForMetricoolRedirect(page, metricoolPagePath);
     expect(new URL(page.url()).searchParams.get('oauth_error')).toBeNull();
 
-    expect(readStoredAccountOptions()).toEqual(
-        Object.fromEntries(ACCOUNT_OPTIONS.map((option) => [option, true])),
+    const accountOptions = ['metricool_user_id', 'metricool_auth_token', 'metricool_refresh_token'];
+    expect(readStoredOptions(accountOptions)).toEqual(
+        Object.fromEntries(accountOptions.map((option) => [option, true])),
     );
 
     await expect(page.locator('#connect-brand-step')).toBeVisible({ timeout: apiTimeoutMs });
@@ -149,7 +149,7 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
  * successful settings save request, and keeps the updated value after a reload.
  */
 test('an administrator saves the account settings', async ({ page }) => {
-    await page.goto(ACCOUNT_SETTINGS_PAGE);
+    await page.goto('/wp-admin/admin.php?page=metricool#/settings/account');
 
     const alternativeEmailSwitch = page.locator('#send-to-alternative-email-field').getByRole('switch');
     const saveButton = page.locator('#account-settings-form-state button[type="submit"]');
@@ -191,8 +191,8 @@ test('an administrator shares a published post on Metricool', async ({ page, bas
  * account and returns the administrator to the onboarding form.
  */
 test('an administrator logs out of Metricool', async ({ page }) => {
-    await page.goto(ACCOUNT_SETTINGS_PAGE);
+    await page.goto('/wp-admin/admin.php?page=metricool#/settings/account');
     await page.locator('#sign-out').getByRole('button').click();
 
-    await expect(page.locator(ONBOARDING_SUBMIT_SELECTOR)).toBeVisible();
+    await expect(page.locator('#onboarding-form button[type="submit"]')).toBeVisible();
 });
