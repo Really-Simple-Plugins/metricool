@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runtime: starts Apache and PHP-FPM, installs WordPress and activates the plugin (needs MariaDB and built plugin).
+# Runtime: starts Apache and PHP-FPM, installs WordPress and copies the plugin (needs MariaDB and built plugin).
 set -eu
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -49,14 +49,12 @@ start_server
 wp core download --version="$(resolve_wp_version)"
 wp config create --dbhost="$SITE_DB_HOST" --dbname="$MARIADB_DATABASE" --dbpass="$MARIADB_ROOT_PASSWORD"
 
-# Reset the database, install WordPress and enable pretty permalinks.
+# Reset the database and install WordPress.
 wp db drop 2> /dev/null || true
 wp db create
 wp core install --url="https://$SITE_HOSTNAME" \
     --admin_user="$ADMIN_USER" --admin_password="$ADMIN_PASSWORD" \
     --admin_email="$ADMIN_USER@$SITE_HOSTNAME"
-wp rewrite structure '/%postname%/' --hard
 
-# Install and activate the plugin under test.
+# Copy the plugin under test into WordPress (site.setup.ts activates it).
 copy_plugin
-wp plugin activate "$PLUGIN_SLUG"
