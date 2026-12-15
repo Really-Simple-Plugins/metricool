@@ -17,7 +17,10 @@ services:
       dockerfile: local/Dockerfile
       args:
         - PHP_VERSION
-    env_file: ../.env
+    env_file:
+      - ../.env
+      - path: ../.env.local
+        required: false
     environment:
       - PHP_VERSION
       - WP_VERSION

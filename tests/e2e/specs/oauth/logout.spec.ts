@@ -1,7 +1,4 @@
 import { expect, test } from '../../fixtures/fixtures';
-import { skipWithoutOAuth } from '../../utils/oauth';
-
-skipWithoutOAuth();
 
 /**
  * Proves that signing out from Metricool in account settings disconnects the

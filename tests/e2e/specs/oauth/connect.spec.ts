@@ -1,29 +1,40 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../../fixtures/fixtures';
+import { getEnv } from '../../utils/env';
 import { fillSecret } from '../../utils/forms';
-import { skipWithoutOAuth } from '../../utils/oauth';
 import { readStoredOptions } from '../../utils/wp';
 
 /**
  * Completes post-login Metricool prompts until the browser returns to WordPress.
+ * Fails immediately if Metricool asks for an email verification code.
  *
  * @param page Playwright page instance.
  * @param metricoolPagePath Expected WordPress Metricool admin pathname.
  */
 const waitForMetricoolRedirect = async (page: Page, metricoolPagePath: string): Promise<void> => {
-    const emailCodeTimeoutMs = 600_000;
+    const redirectTimeoutMs = 30_000;
     // The test account has no social networks, and its language can be Dutch.
     const continueWithoutNetwork = /Continue without connecting|Doorgaan zonder koppelen/;
     const continueButton = page.getByRole('button', { name: continueWithoutNetwork }).first();
     const grantButton = page.getByRole('button', { name: /Grant access|Toegang verlenen/ }).first();
+    const verificationCodePrompt = page
+        .getByText(/verification code|security code|verificatiecode|beveiligingscode|sent.*code|code.*e-?mail/i)
+        .first();
     const waitForReturn = () =>
-        page.waitForURL((url) => url.pathname === metricoolPagePath, { timeout: emailCodeTimeoutMs }).then(() => 'returned' as const);
+        page.waitForURL((url) => url.pathname === metricoolPagePath, { timeout: redirectTimeoutMs }).then(() => 'returned' as const);
 
     const firstOutcome = await Promise.race([
         waitForReturn(),
-        continueButton.waitFor({ state: 'visible', timeout: emailCodeTimeoutMs }).then(() => 'continue' as const),
-        grantButton.waitFor({ state: 'visible', timeout: emailCodeTimeoutMs }).then(() => 'grant' as const),
+        continueButton.waitFor({ state: 'visible', timeout: redirectTimeoutMs }).then(() => 'continue' as const),
+        grantButton.waitFor({ state: 'visible', timeout: redirectTimeoutMs }).then(() => 'grant' as const),
+        verificationCodePrompt.waitFor({ state: 'visible', timeout: redirectTimeoutMs }).then(() => 'verification-code' as const),
     ]);
+
+    if (firstOutcome === 'verification-code') {
+        throw new Error(
+            'Metricool requested an email verification code for the E2E test account. Ask Metricool to keep email verification disabled for this account.',
+        );
+    }
 
     if (firstOutcome === 'returned') {
         return;
@@ -35,7 +46,7 @@ const waitForMetricoolRedirect = async (page: Page, metricoolPagePath: string): 
 
         const nextOutcome = await Promise.race([
             waitForReturn(),
-            grantButton.waitFor({ state: 'visible', timeout: emailCodeTimeoutMs }).then(() => 'grant' as const),
+            grantButton.waitFor({ state: 'visible', timeout: redirectTimeoutMs }).then(() => 'grant' as const),
         ]);
 
         if (nextOutcome === 'returned') {
@@ -44,19 +55,14 @@ const waitForMetricoolRedirect = async (page: Page, metricoolPagePath: string): 
     }
 
     await grantButton.click();
-    await page.waitForURL((url) => url.pathname === metricoolPagePath);
+    await page.waitForURL((url) => url.pathname === metricoolPagePath, { timeout: redirectTimeoutMs });
 };
-
-skipWithoutOAuth();
 
 /**
  * Proves that an administrator can sign in on Metricool with OAuth, store the
  * account options in WordPress, connect a brand, and reach the dashboard.
- * Metricool sends an email code at each login from a new browser, so a
- * developer runs this locally in a headed browser and enters the code.
  */
 test('an administrator connects Metricool with OAuth and sees the dashboard', async ({ page, baseURL }) => {
-    test.setTimeout(660_000);
     const apiTimeoutMs = 30_000;
     const metricoolPage = '/wp-admin/admin.php?page=metricool';
     const metricoolPagePath = new URL(metricoolPage, baseURL).pathname;
@@ -70,8 +76,8 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
 
     await test.step('sign in on Metricool and return to WordPress', async () => {
         await page.getByText('Access your account').click();
-        await page.getByLabel('E-mail').fill(process.env.METRICOOL_E2E_EMAIL ?? '');
-        await fillSecret(page.getByLabel('Password'), process.env.METRICOOL_E2E_PASSWORD ?? '');
+        await page.getByLabel('E-mail').fill(getEnv('METRICOOL_E2E_EMAIL'));
+        await fillSecret(page.getByLabel('Password'), getEnv('METRICOOL_E2E_PASSWORD'));
         await page.getByRole('button', { name: 'Submit login form' }).click();
 
         await waitForMetricoolRedirect(page, metricoolPagePath);

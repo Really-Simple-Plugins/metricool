@@ -132,7 +132,7 @@ Use environment variables to override the defaults in `tests/e2e/.env`:
 
 Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp npm run docker` or `npm run docker -- specs/smoke.spec.ts` to run one spec.
 
-The OAuth user-flow tests (`specs/oauth/`) run against the real Metricool service. Metricool sends an email code at each login from a new browser, so running them requires a headed browser inside the E2E environment where you can type the code. Playwright skips them when credentials are missing, and in CI (`CI=true`) until Metricool disables the email code for the test account.
+The OAuth specs (`specs/oauth/`) run against the real Metricool service and require `METRICOOL_E2E_EMAIL` and `METRICOOL_E2E_PASSWORD`. For local runs, export them in your shell or save them in a gitignored `tests/e2e/.env.local` file. GitLab CI supplies them via CI/CD variables.
 
 #### GitLab CI
 

@@ -1,7 +1,4 @@
 import { expect, test } from '../../fixtures/fixtures';
-import { skipWithoutOAuth } from '../../utils/oauth';
-
-skipWithoutOAuth();
 
 /**
  * Proves that changing an account setting enables the save button, sends a
@@ -9,9 +6,12 @@ skipWithoutOAuth();
  */
 test('an administrator saves the account settings', async ({ page }) => {
     const alternativeEmailSwitch = page.locator('#send-to-alternative-email-field').getByRole('switch');
+    let expectedChecked = true;
 
     await test.step('toggle alternative email and save settings', async () => {
         await page.goto('/wp-admin/admin.php?page=metricool#/settings/account');
+        await expect(alternativeEmailSwitch).toBeVisible();
+        expectedChecked = !(await alternativeEmailSwitch.isChecked());
 
         const saveButton = page.locator('#account-settings-form-state button[type="submit"]');
         await alternativeEmailSwitch.click();
@@ -26,6 +26,6 @@ test('an administrator saves the account settings', async ({ page }) => {
 
     await test.step('verify the setting persists after reload', async () => {
         await page.reload();
-        await expect(alternativeEmailSwitch).toBeChecked();
+        await expect(alternativeEmailSwitch).toBeChecked({ checked: expectedChecked });
     });
 });
