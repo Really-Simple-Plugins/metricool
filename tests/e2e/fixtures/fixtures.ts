@@ -1,10 +1,4 @@
-import {
-    type Browser,
-    type BrowserContext,
-    type BrowserContextOptions,
-    expect,
-    test as playwrightTest,
-} from '@playwright/test';
+import { type BrowserContext, expect, test as playwrightTest } from '@playwright/test';
 import { clearDebugLog, readDebugLog } from '../utils/debug-log';
 import { type AuthenticatedRole, signInToWordPress } from '../utils/wp';
 
@@ -19,31 +13,6 @@ type TestFixtures = {
 
 type WorkerFixtures = {
     cachedSessions: Map<Role, AuthSession>;
-};
-
-/**
- * Logs in to WordPress as the given role in a temporary browser context and returns the session cookies.
- *
- * @param browser Playwright browser instance.
- * @param role Authenticated WordPress role to log in as.
- * @param contextOptions Context options forwarded to the temporary browser context.
- * @returns Authenticated browser session for the role.
- */
-const loginAs = async (
-    browser: Browser,
-    role: AuthenticatedRole,
-    contextOptions: Pick<BrowserContextOptions, 'baseURL' | 'ignoreHTTPSErrors'>,
-): Promise<AuthSession> => {
-    const context = await browser.newContext(contextOptions);
-
-    try {
-        const page = await context.newPage();
-        await signInToWordPress(page, role);
-
-        return await context.storageState();
-    } finally {
-        await context.close();
-    }
 };
 
 /**
@@ -77,7 +46,17 @@ export const test = playwrightTest.extend<TestFixtures, WorkerFixtures>({
             return;
         }
 
-        const session = await loginAs(browser, role, { baseURL, ignoreHTTPSErrors });
+        const context = await browser.newContext({ baseURL, ignoreHTTPSErrors });
+        let session: AuthSession;
+
+        try {
+            const page = await context.newPage();
+            await signInToWordPress(page, role);
+            session = await context.storageState();
+        } finally {
+            await context.close();
+        }
+
         cachedSessions.set(role, session);
         await use(session);
     },
