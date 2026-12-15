@@ -37,12 +37,12 @@ setup('configure E2E site', async ({ request }) => {
     });
 });
 
-setup('authenticate as admin', async ({ page }) => {
+setup('save authenticated admin session', async ({ page }) => {
     const session = await signInToWordPress(page, 'admin');
     saveAuthenticatedSession(session, 'admin');
 });
 
-setup('authenticate as editor', async ({ page }) => {
+setup('save authenticated editor session', async ({ page }) => {
     const session = await signInToWordPress(page, 'editor');
     saveAuthenticatedSession(session, 'editor');
 });
