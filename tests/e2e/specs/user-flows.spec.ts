@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import type { Locator, Page } from '@playwright/test';
-import { expect, test } from './fixtures';
+import { expect, test } from '../fixtures/fixtures';
 
 const EMAIL = process.env.METRICOOL_E2E_EMAIL ?? '';
 const PASSWORD = process.env.METRICOOL_E2E_PASSWORD ?? '';
@@ -111,37 +111,45 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
     const metricoolPage = '/wp-admin/admin.php?page=metricool';
     const metricoolPagePath = new URL(metricoolPage, baseURL).pathname;
 
-    await page.goto(metricoolPage);
-    await page.locator('#onboarding-form').getByRole('button', { name: 'Sign in here' }).click();
-    await page.locator('#sign-in-step').getByRole('button', { name: 'Sign in on Metricool' }).click();
-    await page.waitForURL(/^https:\/\/app\.metricool\.com\//);
+    await test.step('start Metricool OAuth from onboarding', async () => {
+        await page.goto(metricoolPage);
+        await page.locator('#onboarding-form').getByRole('button', { name: 'Sign in here' }).click();
+        await page.locator('#sign-in-step').getByRole('button', { name: 'Sign in on Metricool' }).click();
+        await page.waitForURL(/^https:\/\/app\.metricool\.com\//);
+    });
 
-    await page.getByText('Access your account').click();
-    await page.getByLabel('E-mail').fill(EMAIL);
-    await fillSecret(page.getByLabel('Password'), PASSWORD);
-    await page.getByRole('button', { name: 'Submit login form' }).click();
+    await test.step('sign in on Metricool and return to WordPress', async () => {
+        await page.getByText('Access your account').click();
+        await page.getByLabel('E-mail').fill(EMAIL);
+        await fillSecret(page.getByLabel('Password'), PASSWORD);
+        await page.getByRole('button', { name: 'Submit login form' }).click();
 
-    await waitForMetricoolRedirect(page, metricoolPagePath);
-    expect(new URL(page.url()).searchParams.get('oauth_error')).toBeNull();
+        await waitForMetricoolRedirect(page, metricoolPagePath);
+        expect(new URL(page.url()).searchParams.get('oauth_error')).toBeNull();
+    });
 
-    const accountOptions = ['metricool_user_id', 'metricool_auth_token', 'metricool_refresh_token'];
-    expect(readStoredOptions(accountOptions)).toEqual(
-        Object.fromEntries(accountOptions.map((option) => [option, true])),
-    );
+    await test.step('verify OAuth options are stored in WordPress', () => {
+        const accountOptions = ['metricool_user_id', 'metricool_auth_token', 'metricool_refresh_token'];
+        expect(readStoredOptions(accountOptions)).toEqual(
+            Object.fromEntries(accountOptions.map((option) => [option, true])),
+        );
+    });
 
-    await expect(page.locator('#connect-brand-step')).toBeVisible({ timeout: apiTimeoutMs });
-    await page.locator('#brand-field').getByRole('combobox').click();
-    await page.getByRole('option').first().click();
+    await test.step('connect a brand and verify the dashboard', async () => {
+        await expect(page.locator('#connect-brand-step')).toBeVisible({ timeout: apiTimeoutMs });
+        await page.locator('#brand-field').getByRole('combobox').click();
+        await page.getByRole('option').first().click();
 
-    const finishResponsePromise = page.waitForResponse(
-        (response) => response.request().method() === 'POST' && response.url().includes('onboarding/finish_onboarding'),
-        { timeout: apiTimeoutMs },
-    );
-    await page.locator('#connect-brand-step button[type="submit"]').click();
-    expect((await finishResponsePromise).ok()).toBe(true);
+        const finishResponsePromise = page.waitForResponse(
+            (response) => response.request().method() === 'POST' && response.url().includes('onboarding/finish_onboarding'),
+            { timeout: apiTimeoutMs },
+        );
+        await page.locator('#connect-brand-step button[type="submit"]').click();
+        expect((await finishResponsePromise).ok()).toBe(true);
 
-    await expect(page.locator('#website-analytics')).toBeVisible({ timeout: apiTimeoutMs });
-    await expect(page.locator('#connected-accounts')).toBeVisible({ timeout: apiTimeoutMs });
+        await expect(page.locator('#website-analytics')).toBeVisible({ timeout: apiTimeoutMs });
+        await expect(page.locator('#connected-accounts')).toBeVisible({ timeout: apiTimeoutMs });
+    });
 });
 
 /**
@@ -149,22 +157,26 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
  * successful settings save request, and keeps the updated value after a reload.
  */
 test('an administrator saves the account settings', async ({ page }) => {
-    await page.goto('/wp-admin/admin.php?page=metricool#/settings/account');
-
     const alternativeEmailSwitch = page.locator('#send-to-alternative-email-field').getByRole('switch');
-    const saveButton = page.locator('#account-settings-form-state button[type="submit"]');
 
-    await alternativeEmailSwitch.click();
-    await expect(saveButton).toBeEnabled();
+    await test.step('toggle alternative email and save settings', async () => {
+        await page.goto('/wp-admin/admin.php?page=metricool#/settings/account');
 
-    const saveResponsePromise = page.waitForResponse(
-        (response) => response.request().method() === 'POST' && response.url().includes('user_settings'),
-    );
-    await saveButton.click();
-    expect((await saveResponsePromise).ok()).toBe(true);
+        const saveButton = page.locator('#account-settings-form-state button[type="submit"]');
+        await alternativeEmailSwitch.click();
+        await expect(saveButton).toBeEnabled();
 
-    await page.reload();
-    await expect(alternativeEmailSwitch).toBeChecked();
+        const saveResponsePromise = page.waitForResponse(
+            (response) => response.request().method() === 'POST' && response.url().includes('user_settings'),
+        );
+        await saveButton.click();
+        expect((await saveResponsePromise).ok()).toBe(true);
+    });
+
+    await test.step('verify the setting persists after reload', async () => {
+        await page.reload();
+        await expect(alternativeEmailSwitch).toBeChecked();
+    });
 });
 
 /**

@@ -1,6 +1,4 @@
-import { expect, test } from './fixtures';
-
-test.use({ role: 'editor' });
+import { expect, testAsEditor } from '../fixtures/fixtures';
 
 /**
  * Proves that a WordPress user without the `metricool_manage` capability gets
@@ -8,7 +6,7 @@ test.use({ role: 'editor' });
  * and later return HTTP 404 because the menu page is not registered for that
  * user. Older WordPress versions return HTTP 403.
  */
-test('an editor cannot open the Metricool page', async ({ page }) => {
+testAsEditor('an editor cannot open the Metricool page', async ({ page }) => {
     const response = await page.goto('/wp-admin/admin.php?page=metricool');
 
     expect([403, 404]).toContain(response?.status());
