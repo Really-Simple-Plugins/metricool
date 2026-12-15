@@ -14,5 +14,7 @@ export const readStoredOptions = (options: string[]): Record<string, boolean> =>
         }
         echo wp_json_encode($stored);
     `;
-    return JSON.parse(execFileSync('wp', ['eval', php], { encoding: 'utf8' }));
+    const output = execFileSync('wp', ['eval', php], { encoding: 'utf8' });
+
+    return JSON.parse(output);
 };
