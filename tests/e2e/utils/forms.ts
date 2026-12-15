@@ -4,7 +4,7 @@ import { expect, type Locator } from '@playwright/test';
  * Sets a secret input value in the page without logging it in Playwright step titles.
  *
  * Uses the native value setter and dispatches `input` and `change` events so
- * React observes the update.
+ * frontend frameworks observe the update.
  *
  * @param field Playwright locator for the input element.
  * @param value Secret value to write into the field.

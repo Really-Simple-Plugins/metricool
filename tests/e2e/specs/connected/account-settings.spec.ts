@@ -1,4 +1,5 @@
 import { expect, test } from '../../fixtures/fixtures';
+import { waitForPostRequest } from '../../utils/api';
 
 /**
  * Proves that changing an account setting enables the save button, sends a
@@ -18,12 +19,9 @@ test('an administrator saves the account settings', async ({ page }) => {
         await alternativeEmailSwitch.click();
         await expect(saveButton).toBeEnabled();
 
-        const saveResponsePromise = page.waitForResponse(
-            (response) => response.request().method() === 'POST' && response.url().includes('user_settings'),
-            { timeout: apiTimeoutMs },
-        );
+        const saveResponse = waitForPostRequest(page, 'user_settings');
         await saveButton.click();
-        expect((await saveResponsePromise).ok()).toBe(true);
+        expect((await saveResponse).ok()).toBe(true);
     });
 
     await test.step('verify the setting persists after reload', async () => {

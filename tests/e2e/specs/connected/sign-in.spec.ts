@@ -1,4 +1,5 @@
 import { expect, test } from '../../fixtures/fixtures';
+import { waitForPostRequest } from '../../utils/api';
 import { getEnv } from '../../utils/env';
 import { fillSecret } from '../../utils/forms';
 import { waitForMetricoolOAuthReturn } from '../../utils/oauth';
@@ -8,10 +9,9 @@ import { getOption } from '../../utils/wp';
  * Proves that an administrator can sign in on Metricool with OAuth, store the
  * account options in WordPress, connect a brand, and reach the dashboard.
  */
-test('an administrator connects Metricool with OAuth and sees the dashboard', async ({ page, baseURL }) => {
+test('an administrator connects Metricool with OAuth and sees the dashboard', async ({ page }) => {
     const apiTimeoutMs = 30_000;
     const metricoolPage = '/wp-admin/admin.php?page=metricool';
-    const metricoolPagePath = new URL(metricoolPage, baseURL).pathname;
 
     await test.step('start Metricool OAuth from onboarding', async () => {
         await page.goto(metricoolPage);
@@ -26,7 +26,7 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
         await fillSecret(page.getByLabel('Password'), getEnv('METRICOOL_E2E_PASSWORD'));
         await page.getByRole('button', { name: 'Submit login form' }).click();
 
-        await waitForMetricoolOAuthReturn(page, metricoolPagePath);
+        await waitForMetricoolOAuthReturn(page, metricoolPage);
         expect(new URL(page.url()).searchParams.get('oauth_error')).toBeNull();
     });
 
@@ -41,12 +41,9 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
         await page.locator('#brand-field').getByRole('combobox').click();
         await page.getByRole('option').first().click();
 
-        const finishResponsePromise = page.waitForResponse(
-            (response) => response.request().method() === 'POST' && response.url().includes('onboarding/finish_onboarding'),
-            { timeout: apiTimeoutMs },
-        );
+        const finishResponse = waitForPostRequest(page, 'onboarding/finish_onboarding');
         await page.locator('#connect-brand-step button[type="submit"]').click();
-        expect((await finishResponsePromise).ok()).toBe(true);
+        expect((await finishResponse).ok()).toBe(true);
 
         await expect(page.locator('#website-analytics')).toBeVisible({ timeout: apiTimeoutMs });
         await expect(page.locator('#connected-accounts')).toBeVisible({ timeout: apiTimeoutMs });

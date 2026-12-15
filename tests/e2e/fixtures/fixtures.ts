@@ -2,7 +2,7 @@ import { type BrowserContext, expect, test as playwrightTest } from '@playwright
 import { clearDebugLog, readDebugLog } from '../utils/debug-log';
 import { type AuthenticatedRole, signInToWordPress } from '../utils/wp';
 
-export type Role = AuthenticatedRole | 'guest';
+type Role = AuthenticatedRole | 'guest';
 type AuthSession = Awaited<ReturnType<BrowserContext['storageState']>>;
 
 type TestFixtures = {
@@ -17,8 +17,8 @@ type WorkerFixtures = {
 
 /**
  * Base test case for E2E specs.
- * Tests run as an administrator by default. Use `testAsEditor`, `testAsGuest`,
- * or `test.use({ role })` when a spec needs a different role.
+ * Tests run as an administrator by default. Use `testAsEditor` or `testAsGuest`
+ * when a spec needs a different role.
  */
 export const test = playwrightTest.extend<TestFixtures, WorkerFixtures>({
     // Active WordPress role for the test.
