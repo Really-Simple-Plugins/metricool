@@ -9,9 +9,6 @@ import {
 } from '@playwright/test';
 import { getEnv } from '../support/env';
 
-const DEBUG_LOG_PATH = join(getEnv('DOCUMENT_ROOT'), 'wp-content', 'debug.log');
-const LOGIN_PAGE = '/wp-login.php';
-
 export type Role = 'admin' | 'editor' | 'guest';
 type AuthenticatedRole = Exclude<Role, 'guest'>;
 type Credentials = { user: string; password: string };
@@ -25,11 +22,6 @@ type TestFixtures = {
 
 type WorkerFixtures = {
     cachedStorageStates: Map<Role, StorageState>;
-};
-
-const EMPTY_STORAGE_STATE: StorageState = {
-    cookies: [],
-    origins: [],
 };
 
 /**
@@ -64,16 +56,17 @@ const createAuthenticatedStorageState = async (
     contextOptions: Pick<BrowserContextOptions, 'baseURL' | 'ignoreHTTPSErrors'>,
 ): Promise<StorageState> => {
     const { user, password } = ROLE_CREDENTIALS[role]();
+    const loginPage = '/wp-login.php';
     const context = await browser.newContext(contextOptions);
 
     try {
         const page = await context.newPage();
 
-        await page.goto(LOGIN_PAGE);
+        await page.goto(loginPage);
         await page.locator('#user_login').fill(user);
         await page.locator('#user_pass').fill(password);
         await page.locator('#wp-submit').click();
-        await page.waitForURL((url) => !url.pathname.endsWith(LOGIN_PAGE));
+        await page.waitForURL((url) => !url.pathname.endsWith(loginPage));
 
         return await context.storageState();
     } finally {
@@ -86,12 +79,13 @@ const createAuthenticatedStorageState = async (
  * The first test also catches PHP errors written during setup and login.
  */
 const readAndClearDebugLog = (): string => {
-    if (!existsSync(DEBUG_LOG_PATH)) {
+    const debugLogPath = join(getEnv('DOCUMENT_ROOT'), 'wp-content', 'debug.log');
+    if (!existsSync(debugLogPath)) {
         return '';
     }
 
-    const content = readFileSync(DEBUG_LOG_PATH, 'utf8');
-    truncateSync(DEBUG_LOG_PATH, 0);
+    const content = readFileSync(debugLogPath, 'utf8');
+    truncateSync(debugLogPath, 0);
     return content;
 };
 
@@ -114,7 +108,7 @@ export const test = playwrightTest.extend<TestFixtures, WorkerFixtures>({
     // Reuse or create the authenticated browser session for the selected role.
     storageState: async ({ browser, baseURL, ignoreHTTPSErrors, role, cachedStorageStates }, use) => {
         if (role === 'guest') {
-            await use(EMPTY_STORAGE_STATE);
+            await use({ cookies: [], origins: [] });
             return;
         }
 

@@ -4,20 +4,9 @@ import { METRICOOL_PAGE, ONBOARDING_SUBMIT_SELECTOR } from '../support/constants
 import { runWpCli } from '../support/wp';
 
 const ACCOUNT_SETTINGS_PAGE = `${METRICOOL_PAGE}#/settings/account`;
-const API_TIMEOUT_MS = 30_000;
-const EMAIL = process.env.METRICOOL_E2E_EMAIL ?? '';
-const EMAIL_CODE_TIMEOUT_MS = 600_000;
-const IS_CI = process.env.CI === 'true';
-const OAUTH_TIMEOUT_MS = 660_000;
-const PASSWORD = process.env.METRICOOL_E2E_PASSWORD ?? '';
-
-/**
- * The test account has no social networks, and its language can be Dutch.
- */
-const CONTINUE_WITHOUT_NETWORK = /Continue without connecting|Doorgaan zonder koppelen/;
-const GRANT_ACCESS = /Grant access|Toegang verlenen/;
-
 const ACCOUNT_OPTIONS = ['metricool_user_id', 'metricool_auth_token', 'metricool_refresh_token'];
+const EMAIL = process.env.METRICOOL_E2E_EMAIL ?? '';
+const PASSWORD = process.env.METRICOOL_E2E_PASSWORD ?? '';
 
 /**
  * Escapes regular-expression metacharacters in a literal text fragment.
@@ -52,15 +41,18 @@ const fillSecret = async (field: Locator, value: string): Promise<void> => {
  * @param metricoolPagePath Expected WordPress Metricool admin pathname.
  */
 const waitForMetricoolRedirect = async (page: Page, metricoolPagePath: string): Promise<void> => {
-    const continueButton = page.getByRole('button', { name: CONTINUE_WITHOUT_NETWORK }).first();
-    const grantButton = page.getByRole('button', { name: GRANT_ACCESS }).first();
+    const emailCodeTimeoutMs = 600_000;
+    // The test account has no social networks, and its language can be Dutch.
+    const continueWithoutNetwork = /Continue without connecting|Doorgaan zonder koppelen/;
+    const continueButton = page.getByRole('button', { name: continueWithoutNetwork }).first();
+    const grantButton = page.getByRole('button', { name: /Grant access|Toegang verlenen/ }).first();
     const waitForReturn = () =>
-        page.waitForURL((url) => url.pathname === metricoolPagePath, { timeout: EMAIL_CODE_TIMEOUT_MS }).then(() => 'returned' as const);
+        page.waitForURL((url) => url.pathname === metricoolPagePath, { timeout: emailCodeTimeoutMs }).then(() => 'returned' as const);
 
     const firstOutcome = await Promise.race([
         waitForReturn(),
-        continueButton.waitFor({ state: 'visible', timeout: EMAIL_CODE_TIMEOUT_MS }).then(() => 'continue' as const),
-        grantButton.waitFor({ state: 'visible', timeout: EMAIL_CODE_TIMEOUT_MS }).then(() => 'grant' as const),
+        continueButton.waitFor({ state: 'visible', timeout: emailCodeTimeoutMs }).then(() => 'continue' as const),
+        grantButton.waitFor({ state: 'visible', timeout: emailCodeTimeoutMs }).then(() => 'grant' as const),
     ]);
 
     if (firstOutcome === 'returned') {
@@ -69,11 +61,11 @@ const waitForMetricoolRedirect = async (page: Page, metricoolPagePath: string): 
 
     if (firstOutcome === 'continue') {
         await continueButton.click();
-        await page.getByRole('dialog').getByRole('button', { name: CONTINUE_WITHOUT_NETWORK }).click();
+        await page.getByRole('dialog').getByRole('button', { name: continueWithoutNetwork }).click();
 
         const nextOutcome = await Promise.race([
             waitForReturn(),
-            grantButton.waitFor({ state: 'visible', timeout: EMAIL_CODE_TIMEOUT_MS }).then(() => 'grant' as const),
+            grantButton.waitFor({ state: 'visible', timeout: emailCodeTimeoutMs }).then(() => 'grant' as const),
         ]);
 
         if (nextOutcome === 'returned') {
@@ -102,7 +94,7 @@ const readStoredAccountOptions = (): Record<string, boolean> => {
 };
 
 test.skip(EMAIL === '' || PASSWORD === '', 'METRICOOL_E2E_EMAIL and METRICOOL_E2E_PASSWORD are not set.');
-test.skip(IS_CI, 'Metricool asks for an email code on a new browser, and CI cannot read it.');
+test.skip(process.env.CI === 'true', 'Metricool asks for an email code on a new browser, and CI cannot read it.');
 
 // The tests share one WordPress site and run in sequence: OAuth sign-in first,
 // logout last. A retry cannot start again from a fresh site, so retries are off.
@@ -116,7 +108,8 @@ test.describe.configure({ mode: 'serial', retries: 0 });
  * suite until Metricool turns the email code off for the test account.
  */
 test('an administrator connects Metricool with OAuth and sees the dashboard', async ({ page, baseURL }) => {
-    test.setTimeout(OAUTH_TIMEOUT_MS);
+    test.setTimeout(660_000);
+    const apiTimeoutMs = 30_000;
     const metricoolPagePath = new URL(METRICOOL_PAGE, baseURL).pathname;
 
     await page.goto(METRICOOL_PAGE);
@@ -136,19 +129,19 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
         Object.fromEntries(ACCOUNT_OPTIONS.map((option) => [option, true])),
     );
 
-    await expect(page.locator('#connect-brand-step')).toBeVisible({ timeout: API_TIMEOUT_MS });
+    await expect(page.locator('#connect-brand-step')).toBeVisible({ timeout: apiTimeoutMs });
     await page.locator('#brand-field').getByRole('combobox').click();
     await page.getByRole('option').first().click();
 
     const finishResponsePromise = page.waitForResponse(
         (response) => response.request().method() === 'POST' && response.url().includes('onboarding/finish_onboarding'),
-        { timeout: API_TIMEOUT_MS },
+        { timeout: apiTimeoutMs },
     );
     await page.locator('#connect-brand-step button[type="submit"]').click();
     expect((await finishResponsePromise).ok()).toBe(true);
 
-    await expect(page.locator('#website-analytics')).toBeVisible({ timeout: API_TIMEOUT_MS });
-    await expect(page.locator('#connected-accounts')).toBeVisible({ timeout: API_TIMEOUT_MS });
+    await expect(page.locator('#website-analytics')).toBeVisible({ timeout: apiTimeoutMs });
+    await expect(page.locator('#connected-accounts')).toBeVisible({ timeout: apiTimeoutMs });
 });
 
 /**

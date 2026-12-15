@@ -2,16 +2,16 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { getEnv } from './env';
 
-const WP_CLI_CONFIG_PATH = fileURLToPath(new URL('../wp-cli.yml', import.meta.url));
-
 /**
  * Runs a WP-CLI command against the E2E WordPress site as `www-data`.
  *
  * @param args WP-CLI command arguments.
  * @returns Standard output from WP-CLI.
  */
-export const runWpCli = (args: string[]): string =>
-    execFileSync(
+export const runWpCli = (args: string[]): string => {
+    const configPath = fileURLToPath(new URL('../wp-cli.yml', import.meta.url));
+
+    return execFileSync(
         'runuser',
         [
             '-u',
@@ -19,7 +19,7 @@ export const runWpCli = (args: string[]): string =>
             '--',
             'env',
             'WP_CLI_CACHE_DIR=/tmp/wp-cli-cache',
-            `WP_CLI_CONFIG_PATH=${WP_CLI_CONFIG_PATH}`,
+            `WP_CLI_CONFIG_PATH=${configPath}`,
             `php${getEnv('PHP_VERSION')}`,
             '-d',
             'memory_limit=512M',
@@ -29,3 +29,4 @@ export const runWpCli = (args: string[]): string =>
         ],
         { encoding: 'utf8' },
     );
+};
