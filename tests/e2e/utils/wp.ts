@@ -1,4 +1,5 @@
 import { execFileSync as runCommand } from 'node:child_process';
+import type { Page } from '@playwright/test';
 import { getEnv } from './env';
 
 export type AuthenticatedRole = 'admin' | 'editor';
@@ -27,6 +28,25 @@ export const getRoleCredentials = (role: AuthenticatedRole): Credentials => {
         user: getEnv(`${prefix}_USER`),
         password: getEnv(`${prefix}_PASSWORD`),
     };
+};
+
+/**
+ * Signs in to WordPress via `/wp-login.php` as the given role.
+ *
+ * Uses the login form so WordPress runs its login hooks and sets session cookies.
+ *
+ * @param page Playwright page instance.
+ * @param role Authenticated WordPress role to sign in as.
+ */
+export const signInToWordPress = async (page: Page, role: AuthenticatedRole): Promise<void> => {
+    const { user, password } = getRoleCredentials(role);
+    const loginPage = '/wp-login.php';
+
+    await page.goto(loginPage);
+    await page.locator('#user_login').fill(user);
+    await page.locator('#user_pass').fill(password);
+    await page.locator('#wp-submit').click();
+    await page.waitForURL((url) => !url.pathname.endsWith(loginPage));
 };
 
 /**

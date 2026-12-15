@@ -6,10 +6,10 @@ import {
     test as playwrightTest,
 } from '@playwright/test';
 import { clearDebugLog, readDebugLog } from '../utils/debug-log';
-import { type AuthenticatedRole, getRoleCredentials } from '../utils/wp';
+import { type AuthenticatedRole, signInToWordPress } from '../utils/wp';
 
 export type Role = AuthenticatedRole | 'guest';
-type StorageState = Awaited<ReturnType<BrowserContext['storageState']>>;
+type AuthSession = Awaited<ReturnType<BrowserContext['storageState']>>;
 
 type TestFixtures = {
     role: Role;
@@ -18,37 +18,27 @@ type TestFixtures = {
 };
 
 type WorkerFixtures = {
-    cachedStorageStates: Map<Role, StorageState>;
+    cachedSessions: Map<Role, AuthSession>;
 };
 
 /**
- * Signs in as a WordPress role in a temporary browser context and returns its storage state.
- *
- * Uses the login form so WordPress runs its login hooks and sets session cookies.
- * Closes the temporary context after capturing the state or when sign-in fails.
+ * Logs in to WordPress as the given role in a temporary browser context and returns the session cookies.
  *
  * @param browser Playwright browser instance.
- * @param role Authenticated WordPress role to sign in as.
+ * @param role Authenticated WordPress role to log in as.
  * @param contextOptions Context options forwarded to the temporary browser context.
- * @returns Authenticated browser storage state for the role.
+ * @returns Authenticated browser session for the role.
  */
-const createAuthenticatedStorageState = async (
+const loginAs = async (
     browser: Browser,
     role: AuthenticatedRole,
     contextOptions: Pick<BrowserContextOptions, 'baseURL' | 'ignoreHTTPSErrors'>,
-): Promise<StorageState> => {
-    const { user, password } = getRoleCredentials(role);
-    const loginPage = '/wp-login.php';
+): Promise<AuthSession> => {
     const context = await browser.newContext(contextOptions);
 
     try {
         const page = await context.newPage();
-
-        await page.goto(loginPage);
-        await page.locator('#user_login').fill(user);
-        await page.locator('#user_pass').fill(password);
-        await page.locator('#wp-submit').click();
-        await page.waitForURL((url) => !url.pathname.endsWith(loginPage));
+        await signInToWordPress(page, role);
 
         return await context.storageState();
     } finally {
@@ -66,7 +56,7 @@ export const test = playwrightTest.extend<TestFixtures, WorkerFixtures>({
     role: ['admin', { option: true }],
 
     // In-memory cache of login sessions shared across tests in one worker.
-    cachedStorageStates: [
+    cachedSessions: [
         async ({}, use) => {
             await use(new Map());
         },
@@ -74,24 +64,22 @@ export const test = playwrightTest.extend<TestFixtures, WorkerFixtures>({
     ],
 
     // Reuse or create the authenticated browser session for the selected role.
-    storageState: async ({ browser, baseURL, ignoreHTTPSErrors, role, cachedStorageStates }, use) => {
+    // Playwright requires this fixture key to be named `storageState` to inject session cookies into each test.
+    storageState: async ({ browser, baseURL, ignoreHTTPSErrors, role, cachedSessions }, use) => {
         if (role === 'guest') {
             await use({ cookies: [], origins: [] });
             return;
         }
 
-        const cachedStorageState = cachedStorageStates.get(role);
-        if (cachedStorageState !== undefined) {
-            await use(cachedStorageState);
+        const cachedSession = cachedSessions.get(role);
+        if (cachedSession !== undefined) {
+            await use(cachedSession);
             return;
         }
 
-        const storageState = await createAuthenticatedStorageState(browser, role, {
-            baseURL,
-            ignoreHTTPSErrors,
-        });
-        cachedStorageStates.set(role, storageState);
-        await use(storageState);
+        const session = await loginAs(browser, role, { baseURL, ignoreHTTPSErrors });
+        cachedSessions.set(role, session);
+        await use(session);
     },
 
     // Fail the test if PHP writes to wp-content/debug.log.
