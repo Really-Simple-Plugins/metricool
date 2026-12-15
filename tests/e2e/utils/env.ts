@@ -1,4 +1,4 @@
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath as urlToFilePath } from 'node:url';
 
 let isEnvLoaded = false;
 
@@ -8,7 +8,7 @@ let isEnvLoaded = false;
  */
 export const getEnv = (name: string): string => {
     if (!isEnvLoaded) {
-        const envFilePath = fileURLToPath(new URL('../.env', import.meta.url));
+        const envFilePath = urlToFilePath(new URL('../.env', import.meta.url));
         process.loadEnvFile(envFilePath);
         isEnvLoaded = true;
     }

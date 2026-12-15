@@ -1,4 +1,8 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync as runCommand } from 'node:child_process';
+import { getEnv } from './env';
+
+export type AuthenticatedRole = 'admin' | 'editor';
+export type Credentials = { user: string; password: string };
 
 /**
  * Runs a WP-CLI command against the E2E WordPress site and returns its trimmed stdout.
@@ -6,22 +10,33 @@ import { execFileSync } from 'node:child_process';
  * @param args WP-CLI arguments (without the leading `wp` binary).
  * @returns Trimmed stdout from WP-CLI.
  */
-export const wp = (...args: string[]): string => execFileSync('wp', args, { encoding: 'utf8' }).trim();
+export const wp = (...args: string[]): string => {
+    return runCommand('wp', args, { encoding: 'utf8' }).trim();
+};
 
 /**
- * Checks whether each WordPress option has a non-empty value.
+ * Returns the WordPress login credentials for an authenticated E2E role.
  *
- * @param options WordPress option names to check.
- * @returns Map of option name to boolean indicating whether it is stored.
+ * @param role Authenticated WordPress role (`admin` or `editor`).
+ * @returns Username and password from the E2E environment.
  */
-export const readStoredOptions = (options: string[]): Record<string, boolean> => {
-    const php = `
-        $stored = [];
-        foreach (${JSON.stringify(options)} as $option) {
-            $stored[$option] = !empty(get_option($option));
-        }
-        echo wp_json_encode($stored);
-    `;
+export const getRoleCredentials = (role: AuthenticatedRole): Credentials => {
+    const prefix = role.toUpperCase();
+
+    return {
+        user: getEnv(`${prefix}_USER`),
+        password: getEnv(`${prefix}_PASSWORD`),
+    };
+};
+
+/**
+ * Reads a WordPress option using `get_option()`.
+ *
+ * @param option WordPress option name.
+ * @returns Decoded option value, or `false` when the option does not exist.
+ */
+export const getOption = (option: string): unknown => {
+    const php = `echo wp_json_encode(get_option(${JSON.stringify(option)}));`;
     const output = wp('eval', php);
 
     return JSON.parse(output);

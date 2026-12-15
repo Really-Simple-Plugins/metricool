@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from '../../fixtures/fixtures';
 import { getEnv } from '../../utils/env';
 import { fillSecret } from '../../utils/forms';
-import { readStoredOptions } from '../../utils/wp';
+import { getOption } from '../../utils/wp';
 
 /**
  * Completes post-login Metricool prompts until the browser returns to WordPress.
@@ -85,10 +85,9 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
     });
 
     await test.step('verify OAuth options are stored in WordPress', () => {
-        const accountOptions = ['metricool_user_id', 'metricool_auth_token', 'metricool_refresh_token'];
-        expect(readStoredOptions(accountOptions)).toEqual(
-            Object.fromEntries(accountOptions.map((option) => [option, true])),
-        );
+        expect(getOption('metricool_user_id')).toBeTruthy();
+        expect(getOption('metricool_auth_token')).toBeTruthy();
+        expect(getOption('metricool_refresh_token')).toBeTruthy();
     });
 
     await test.step('connect a brand and verify the dashboard', async () => {

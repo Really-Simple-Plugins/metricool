@@ -1,5 +1,9 @@
-import { existsSync, readFileSync, truncateSync } from 'node:fs';
-import { join } from 'node:path';
+import {
+    existsSync as fileExists,
+    readFileSync as readFile,
+    truncateSync as truncateFile,
+} from 'node:fs';
+import { join as joinPath } from 'node:path';
 import {
     type Browser,
     type BrowserContext,
@@ -8,10 +12,9 @@ import {
     test as playwrightTest,
 } from '@playwright/test';
 import { getEnv } from '../utils/env';
+import { type AuthenticatedRole, getRoleCredentials } from '../utils/wp';
 
-export type Role = 'admin' | 'editor' | 'guest';
-type AuthenticatedRole = Exclude<Role, 'guest'>;
-type Credentials = { user: string; password: string };
+export type Role = AuthenticatedRole | 'guest';
 type StorageState = Awaited<ReturnType<BrowserContext['storageState']>>;
 
 type TestFixtures = {
@@ -22,21 +25,6 @@ type TestFixtures = {
 
 type WorkerFixtures = {
     cachedStorageStates: Map<Role, StorageState>;
-};
-
-/**
- * Maps each authenticated role to its credentials.
- * Add a new role here, to `Role`, and export a `testAs<Role>` helper for specs.
- */
-const ROLE_CREDENTIALS: Record<AuthenticatedRole, () => Credentials> = {
-    admin: () => ({
-        user: getEnv('ADMIN_USER'),
-        password: getEnv('ADMIN_PASSWORD'),
-    }),
-    editor: () => ({
-        user: getEnv('EDITOR_USER'),
-        password: getEnv('EDITOR_PASSWORD'),
-    }),
 };
 
 /**
@@ -55,7 +43,7 @@ const createAuthenticatedStorageState = async (
     role: AuthenticatedRole,
     contextOptions: Pick<BrowserContextOptions, 'baseURL' | 'ignoreHTTPSErrors'>,
 ): Promise<StorageState> => {
-    const { user, password } = ROLE_CREDENTIALS[role]();
+    const { user, password } = getRoleCredentials(role);
     const loginPage = '/wp-login.php';
     const context = await browser.newContext(contextOptions);
 
@@ -79,13 +67,13 @@ const createAuthenticatedStorageState = async (
  * The first test also catches PHP errors written during setup and login.
  */
 const readAndClearDebugLog = (): string => {
-    const debugLogPath = join(getEnv('DOCUMENT_ROOT'), 'wp-content', 'debug.log');
-    if (!existsSync(debugLogPath)) {
+    const debugLogPath = joinPath(getEnv('DOCUMENT_ROOT'), 'wp-content', 'debug.log');
+    if (!fileExists(debugLogPath)) {
         return '';
     }
 
-    const content = readFileSync(debugLogPath, 'utf8');
-    truncateSync(debugLogPath, 0);
+    const content = readFile(debugLogPath, 'utf8');
+    truncateFile(debugLogPath, 0);
     return content;
 };
 

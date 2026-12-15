@@ -48,11 +48,11 @@ export default defineConfig({
             testIgnore: 'connected/**',
             dependencies: ['site setup'],
         },
-        // Connected specs share one WordPress site: connect first, run connected specs, log out last.
-        // A retry cannot restart from a fresh site, so retries are off. Traces are disabled on connect to avoid storing credentials.
+        // Connected specs share one WordPress site: sign in first, run connected specs, log out last.
+        // A retry cannot restart from a fresh site, so retries are off. Traces are disabled on sign in to avoid storing credentials.
         {
-            name: 'connect',
-            testMatch: 'connected/connect.spec.ts',
+            name: 'sign in',
+            testMatch: 'connected/sign-in.spec.ts',
             retries: 0,
             use: {
                 trace: 'off',
@@ -62,9 +62,9 @@ export default defineConfig({
         {
             name: 'connected',
             testDir: './specs/connected',
-            testIgnore: ['connect.spec.ts', 'logout.spec.ts'],
+            testIgnore: ['sign-in.spec.ts', 'logout.spec.ts'],
             retries: 0,
-            dependencies: ['connect'],
+            dependencies: ['sign in'],
         },
         {
             name: 'logout',
