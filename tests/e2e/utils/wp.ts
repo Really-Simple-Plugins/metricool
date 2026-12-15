@@ -1,4 +1,5 @@
 import { execFileSync as runCommand } from 'node:child_process';
+import { fileURLToPath as urlToFilePath } from 'node:url';
 import type { Page } from '@playwright/test';
 import { getEnv } from './env';
 
@@ -28,6 +29,16 @@ export const getRoleCredentials = (role: AuthenticatedRole): Credentials => {
         user: getEnv(`${prefix}_USER`),
         password: getEnv(`${prefix}_PASSWORD`),
     };
+};
+
+/**
+ * Returns the path to the saved Playwright session file for an authenticated WordPress role.
+ *
+ * @param role Authenticated WordPress role (`admin` or `editor`).
+ * @returns Absolute path to the role's `.auth/<role>.json` file.
+ */
+export const getSessionFilePath = (role: AuthenticatedRole): string => {
+    return urlToFilePath(new URL(`../.auth/${role}.json`, import.meta.url));
 };
 
 /**
