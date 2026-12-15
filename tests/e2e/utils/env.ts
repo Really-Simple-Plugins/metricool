@@ -8,7 +8,8 @@ let isEnvLoaded = false;
  */
 export const getEnv = (name: string): string => {
     if (!isEnvLoaded) {
-        process.loadEnvFile(fileURLToPath(new URL('../.env', import.meta.url)));
+        const envFilePath = fileURLToPath(new URL('../.env', import.meta.url));
+        process.loadEnvFile(envFilePath);
         isEnvLoaded = true;
     }
 
