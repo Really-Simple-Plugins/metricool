@@ -4,49 +4,63 @@ import { getEnv } from '../../utils/env';
 import { fillSecret } from '../../utils/forms';
 import { getOption } from '../../utils/wp';
 
+const REDIRECT_TIMEOUT_MS = 30_000;
+// The test account has no social networks, and its language can be Dutch.
+const CONTINUE_WITHOUT_NETWORK = /Continue without connecting|Doorgaan zonder koppelen/;
+const GRANT_ACCESS = /Grant access|Toegang verlenen/;
+const VERIFICATION_CODE_PROMPT = /verification code|security code|verificatiecode|beveiligingscode|sent.*code|code.*e-?mail/i;
+
+type MetricoolOAuthOutcome = 'returned' | 'continue' | 'grant' | 'verification-code';
+
+const waitForWordPressReturn = async (page: Page, metricoolPagePath: string): Promise<void> => {
+    await page.waitForURL((url) => url.pathname === metricoolPagePath, { timeout: REDIRECT_TIMEOUT_MS });
+};
+
+const detectMetricoolOAuthOutcome = async (page: Page, metricoolPagePath: string): Promise<MetricoolOAuthOutcome> => {
+    const continueButton = page.getByRole('button', { name: CONTINUE_WITHOUT_NETWORK }).first();
+    const grantButton = page.getByRole('button', { name: GRANT_ACCESS }).first();
+    const verificationCodePrompt = page.getByText(VERIFICATION_CODE_PROMPT).first();
+
+    return Promise.race([
+        waitForWordPressReturn(page, metricoolPagePath).then(() => 'returned' as const),
+        continueButton.waitFor({ state: 'visible', timeout: REDIRECT_TIMEOUT_MS }).then(() => 'continue' as const),
+        grantButton.waitFor({ state: 'visible', timeout: REDIRECT_TIMEOUT_MS }).then(() => 'grant' as const),
+        verificationCodePrompt.waitFor({ state: 'visible', timeout: REDIRECT_TIMEOUT_MS }).then(() => 'verification-code' as const),
+    ]);
+};
+
+const dismissConnectNetworkPrompt = async (page: Page): Promise<void> => {
+    await page.getByRole('button', { name: CONTINUE_WITHOUT_NETWORK }).first().click();
+    await page.getByRole('dialog').getByRole('button', { name: CONTINUE_WITHOUT_NETWORK }).click();
+};
+
+const grantMetricoolAccess = async (page: Page): Promise<void> => {
+    await page.getByRole('button', { name: GRANT_ACCESS }).first().click();
+};
+
 /**
  * Completes post-login Metricool prompts until the browser returns to WordPress.
  * Fails immediately if Metricool asks for an email verification code.
- *
- * @param page Playwright page instance.
- * @param metricoolPagePath Expected WordPress Metricool admin pathname.
  */
-const waitForMetricoolRedirect = async (page: Page, metricoolPagePath: string): Promise<void> => {
-    const redirectTimeoutMs = 30_000;
-    // The test account has no social networks, and its language can be Dutch.
-    const continueWithoutNetwork = /Continue without connecting|Doorgaan zonder koppelen/;
-    const continueButton = page.getByRole('button', { name: continueWithoutNetwork }).first();
-    const grantButton = page.getByRole('button', { name: /Grant access|Toegang verlenen/ }).first();
-    const verificationCodePrompt = page
-        .getByText(/verification code|security code|verificatiecode|beveiligingscode|sent.*code|code.*e-?mail/i)
-        .first();
-    const waitForReturn = () =>
-        page.waitForURL((url) => url.pathname === metricoolPagePath, { timeout: redirectTimeoutMs }).then(() => 'returned' as const);
+const completeMetricoolOAuth = async (page: Page, metricoolPagePath: string): Promise<void> => {
+    const outcome = await detectMetricoolOAuthOutcome(page, metricoolPagePath);
 
-    const firstOutcome = await Promise.race([
-        waitForReturn(),
-        continueButton.waitFor({ state: 'visible', timeout: redirectTimeoutMs }).then(() => 'continue' as const),
-        grantButton.waitFor({ state: 'visible', timeout: redirectTimeoutMs }).then(() => 'grant' as const),
-        verificationCodePrompt.waitFor({ state: 'visible', timeout: redirectTimeoutMs }).then(() => 'verification-code' as const),
-    ]);
-
-    if (firstOutcome === 'verification-code') {
+    if (outcome === 'verification-code') {
         throw new Error(
             'Metricool requested an email verification code for the E2E test account. Ask Metricool to keep email verification disabled for this account.',
         );
     }
 
-    if (firstOutcome === 'returned') {
+    if (outcome === 'returned') {
         return;
     }
 
-    if (firstOutcome === 'continue') {
-        await continueButton.click();
-        await page.getByRole('dialog').getByRole('button', { name: continueWithoutNetwork }).click();
+    if (outcome === 'continue') {
+        await dismissConnectNetworkPrompt(page);
 
         const nextOutcome = await Promise.race([
-            waitForReturn(),
-            grantButton.waitFor({ state: 'visible', timeout: redirectTimeoutMs }).then(() => 'grant' as const),
+            waitForWordPressReturn(page, metricoolPagePath).then(() => 'returned' as const),
+            page.getByRole('button', { name: GRANT_ACCESS }).first().waitFor({ state: 'visible', timeout: REDIRECT_TIMEOUT_MS }).then(() => 'grant' as const),
         ]);
 
         if (nextOutcome === 'returned') {
@@ -54,8 +68,8 @@ const waitForMetricoolRedirect = async (page: Page, metricoolPagePath: string): 
         }
     }
 
-    await grantButton.click();
-    await page.waitForURL((url) => url.pathname === metricoolPagePath, { timeout: redirectTimeoutMs });
+    await grantMetricoolAccess(page);
+    await waitForWordPressReturn(page, metricoolPagePath);
 };
 
 /**
@@ -80,7 +94,7 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
         await fillSecret(page.getByLabel('Password'), getEnv('METRICOOL_E2E_PASSWORD'));
         await page.getByRole('button', { name: 'Submit login form' }).click();
 
-        await waitForMetricoolRedirect(page, metricoolPagePath);
+        await completeMetricoolOAuth(page, metricoolPagePath);
         expect(new URL(page.url()).searchParams.get('oauth_error')).toBeNull();
     });
 
