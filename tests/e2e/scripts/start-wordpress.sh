@@ -60,3 +60,6 @@ wp user create "$EDITOR_USER" "$EDITOR_USER@$SITE_HOSTNAME" \
 
 # Copy the plugin under test into WordPress (site.setup.ts activates it).
 copy_plugin
+
+# Create an empty debug.log owned by www-data so test fixtures can always read and clear it.
+runuser -u www-data -- touch "$DOCUMENT_ROOT/wp-content/debug.log"
