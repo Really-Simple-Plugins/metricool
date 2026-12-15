@@ -6,7 +6,8 @@ import { expect, test } from '../../fixtures/fixtures';
  */
 test('an administrator shares a published post on Metricool', async ({ page, baseURL }) => {
     await page.goto('/wp-admin/edit.php');
-    const shareHref = await page.locator('#post-1').getByRole('link', { name: 'Share' }).getAttribute('href');
+    const postRow = page.getByRole('row', { name: /E2E Test Post/ });
+    const shareHref = await postRow.getByRole('link', { name: 'Share' }).getAttribute('href');
     expect(shareHref).toBeTruthy();
 
     const response = await page.request.get(shareHref as string, { maxRedirects: 0 });
@@ -15,6 +16,6 @@ test('an administrator shares a published post on Metricool', async ({ page, bas
     const location = new URL(response.headers().location);
     const postContent = location.searchParams.get('post.content');
     expect(`${location.origin}${location.pathname}`).toBe('https://app.metricool.com/planner/post');
-    expect(postContent).toContain('Hello world!');
-    expect(postContent).toContain(`${baseURL}/hello-world/`);
+    expect(postContent).toContain('E2E Test Post');
+    expect(postContent).toContain(`${baseURL}/e2e-test-post/`);
 });
