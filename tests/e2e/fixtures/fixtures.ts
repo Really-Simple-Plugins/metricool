@@ -1,17 +1,11 @@
 import {
-    existsSync as fileExists,
-    readFileSync as readFile,
-    truncateSync as truncateFile,
-} from 'node:fs';
-import { join as joinPath } from 'node:path';
-import {
     type Browser,
     type BrowserContext,
     type BrowserContextOptions,
     expect,
     test as playwrightTest,
 } from '@playwright/test';
-import { getEnv } from '../utils/env';
+import { clearDebugLog, readDebugLog } from '../utils/debug-log';
 import { type AuthenticatedRole, getRoleCredentials } from '../utils/wp';
 
 export type Role = AuthenticatedRole | 'guest';
@@ -60,34 +54,6 @@ const createAuthenticatedStorageState = async (
     } finally {
         await context.close();
     }
-};
-
-const getDebugLogPath = (): string => {
-    return joinPath(getEnv('DOCUMENT_ROOT'), 'wp-content', 'debug.log');
-};
-
-/**
- * Reads wp-content/debug.log, returning an empty string when the file does not exist.
- */
-const readDebugLog = (): string => {
-    const debugLogPath = getDebugLogPath();
-    if (!fileExists(debugLogPath)) {
-        return '';
-    }
-
-    return readFile(debugLogPath, 'utf8');
-};
-
-/**
- * Clears wp-content/debug.log when it exists so subsequent tests start with a clean log.
- */
-const clearDebugLog = (): void => {
-    const debugLogPath = getDebugLogPath();
-    if (!fileExists(debugLogPath)) {
-        return;
-    }
-
-    truncateFile(debugLogPath, 0);
 };
 
 /**
