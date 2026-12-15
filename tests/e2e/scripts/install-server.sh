@@ -42,11 +42,12 @@ chown www-data:www-data "$DOCUMENT_ROOT"
 
 # Wrap WP-CLI so setup scripts and tests can call `wp` directly with the site's PHP version and document root.
 # Switches to www-data instead of --allow-root so files WP-CLI creates stay writable by PHP-FPM.
+cp "$(dirname "$0")/../wp-cli.yml" /etc/wp-cli.yml
 curl -fsSL -o /usr/local/lib/wp-cli.phar "https://github.com/wp-cli/wp-cli/releases/download/v$WP_CLI_VERSION/wp-cli-$WP_CLI_VERSION.phar"
 cat > /usr/local/bin/wp <<WP
 #!/bin/sh
 set -eu
-exec runuser -u www-data -- env WP_CLI_CACHE_DIR=/tmp/wp-cli-cache \\
+exec runuser -u www-data -- env WP_CLI_CACHE_DIR=/tmp/wp-cli-cache WP_CLI_CONFIG_PATH=/etc/wp-cli.yml \\
     "php\${PHP_VERSION:-$PHP_VERSION}" -d memory_limit=512M \\
     /usr/local/lib/wp-cli.phar --path="\${DOCUMENT_ROOT:-$DOCUMENT_ROOT}" "\$@"
 WP

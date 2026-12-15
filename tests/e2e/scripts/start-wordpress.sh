@@ -16,8 +16,6 @@ run_as_www_data() {
     runuser -u www-data -- "$@"
 }
 
-export WP_CLI_CONFIG_PATH="$SCRIPT_DIR/../wp-cli.yml"
-
 # Resolve WP_VERSION aliases (minimum-wp or latest-wp) to a WP-CLI version value.
 resolve_wp_version() {
     case "$WP_VERSION" in
