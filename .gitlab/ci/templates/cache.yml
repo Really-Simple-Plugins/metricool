@@ -37,9 +37,8 @@
 # --- End of .react_build_cache
 
 ##
-# All branches share this cache. A job that extends this template only reads it.
-# Set `policy: pull-push` only in the one job that saves vendor/. Do not save
-# vendor/ from a job that changes it.
+# All branches share this cache. A job that installs vendor/ also saves it. Do
+# not extend this template in a job that changes vendor/.
 ##
 .vendor_cache:
   cache:
@@ -50,7 +49,6 @@
         - .gitlab/ci/**/*
     paths:
       - vendor/
-    policy: pull
 # --- End of .vendor_cache
 
 ##

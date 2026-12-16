@@ -1,8 +1,6 @@
 ##
 # Runs the PHPUnit unit suite. The tests mock the WordPress functions with Brain
 # Monkey. The job needs no WordPress and no database.
-#
-# This job is the only job that saves vendor/ in the cache.
 ##
 phpunit:unit:
   stage: test
@@ -11,8 +9,6 @@ phpunit:unit:
     - .php_setup
     - .vendor_cache
     - .mr_rules
-  cache:
-    policy: pull-push
   script:
     - vendor/bin/phpunit --testsuite unit --log-junit junit-unit.xml
   artifacts:
