@@ -191,7 +191,6 @@ react:build:
   extends:
     - .mr_rules
     - .npm_cache
-    - .react_build_cache
   image: node:22-bookworm
   script:
     - cd react
@@ -201,7 +200,7 @@ react:build:
         npm ci --prefer-offline --no-audit --no-fund
         npm run build
       fi
-  # extends merges the two cache templates into one cache. This list keeps two caches.
+  # This list replaces the cache from extends, so it also names .npm_cache.
   cache:
     - !reference [.npm_cache, cache]
     - !reference [.react_build_cache, cache]
