@@ -1,9 +1,8 @@
 #!/bin/sh
-# Starts WordPress, installs E2E dependencies when needed, and runs Playwright.
+# Runs the E2E suite: delegates site setup to start-wordpress.sh, syncs node_modules, and runs npm test.
 set -eu
 
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-cd "$SCRIPT_DIR/.."
+cd "$(dirname "$0")/.."
 
 scripts/start-wordpress.sh
 
@@ -12,4 +11,4 @@ if [ ! -f node_modules/.package-lock.json ] || [ package-lock.json -nt node_modu
     npm ci --silent
 fi
 
-exec npx playwright test "$@"
+exec npm test -- "$@"
