@@ -84,10 +84,8 @@ assets/languages/*
 !assets/languages/*.pot
 
 # Ignore PHPCS, PHPStan and PHPMD reports
+/php-static/
 phpcs-report.txt
-phpcs-checkstyle.xml
-phpstan-report.txt
-phpstan-checkstyle.xml
 phpmd-checkstyle.xml
 
 # Ignore PHPCS, PHPStan and PHPMD result caches

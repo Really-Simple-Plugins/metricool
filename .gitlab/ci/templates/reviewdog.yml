@@ -1,7 +1,7 @@
 ##
-# Use this template if a check posts its findings as MR comments. Set
-# REVIEWDOG_NAME (the label on the comments) and CHECKSTYLE_REPORT in the job.
-# End the script with `!reference [.reviewdog_submit, script]`.
+# Use this template if a check posts its findings as MR comments. Start the
+# script with `!reference [.reviewdog_submit, script]`, then call
+# `reviewdog_submit` once for each tool.
 #
 # @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Posts the comments.
 ##
@@ -22,30 +22,46 @@
 # --- End of .reviewdog_setup
 
 ##
-# Posts the findings in $CHECKSTYLE_REPORT as inline MR comments.
+# Defines `reviewdog_submit <name> <exit code of the tool> <checkstyle report>`.
+#
+# It posts the findings in the report as inline MR comments with the name as
+# label. It returns 1 when the MR diff has findings.
 ##
 .reviewdog_submit:
   script:
     - |
-      # A tool that stops with an error writes no report, or an incomplete one
-      grep -q '</checkstyle>' "$CHECKSTYLE_REPORT" || { echo "$REVIEWDOG_NAME did not write a complete report. See the error above."; exit 1; }
+      reviewdog_submit() {
+        name=$1
+        tool_exit=$2
+        report=$3
 
-      # Install git, because reviewdog runs git diff to find the changed lines.
-      # .php_setup already installs git when vendor/ is not in the cache.
-      if ! command -v git > /dev/null; then
-        apt-get update -qq
-        apt-get install -yqq --no-install-recommends git > /dev/null
-      fi
+        if [ "$tool_exit" -eq 0 ]; then
+          echo "$name: clean!"
+          return 0
+        fi
 
-      # Install reviewdog $REVIEWDOG_VERSION
-      curl -sSfL "https://raw.githubusercontent.com/reviewdog/reviewdog/$REVIEWDOG_VERSION/install.sh" | sh -s -- -b /usr/local/bin "$REVIEWDOG_VERSION" >/dev/null
+        # A tool that stops with an error writes no report, or an incomplete one
+        grep -q '</checkstyle>' "$report" || { echo "$name did not write a complete report. See the error above."; exit 1; }
 
-      # Post inline MR comments; FAIL if any finding (warnings or errors) exists
-      reviewdog -f=checkstyle \
-        -name="$REVIEWDOG_NAME" \
-        -reporter=gitlab-mr-discussion \
-        -filter-mode=diff_context \
-        -level=warning \
-        -fail-level=any \
-        < "$CHECKSTYLE_REPORT" >/dev/null
+        if ! command -v reviewdog > /dev/null; then
+          # Install git, because reviewdog runs git diff to find the changed lines.
+          # .php_setup already installs git when vendor/ is not in the cache.
+          if ! command -v git > /dev/null; then
+            apt-get update -qq
+            apt-get install -yqq --no-install-recommends git > /dev/null
+          fi
+
+          # Install reviewdog $REVIEWDOG_VERSION
+          curl -sSfL "https://raw.githubusercontent.com/reviewdog/reviewdog/$REVIEWDOG_VERSION/install.sh" | sh -s -- -b /usr/local/bin "$REVIEWDOG_VERSION" >/dev/null
+        fi
+
+        echo "$name: issues found -> posting the findings with reviewdog."
+        reviewdog -f=checkstyle \
+          -name="$name" \
+          -reporter=gitlab-mr-discussion \
+          -filter-mode=diff_context \
+          -level=warning \
+          -fail-level=any \
+          < "$report" >/dev/null
+      }
 # --- End of .reviewdog_submit
