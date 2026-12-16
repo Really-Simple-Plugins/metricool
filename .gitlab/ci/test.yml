@@ -8,7 +8,8 @@
 #
 # @uses .php_setup PHP, Composer and the project dependencies.
 # @uses .vendor_cache Gets vendor/ from the cache.
-# @uses .mr_rules Merge request pipelines only.
+# @uses .php_mr_rules Merge request pipelines with changes in PHP, Composer
+#       or CI files.
 ##
 phpunit:unit:
   stage: test
@@ -16,7 +17,7 @@ phpunit:unit:
   extends:
     - .php_setup
     - .vendor_cache
-    - .mr_rules
+    - .php_mr_rules
   cache:
     policy: pull-push
   script:

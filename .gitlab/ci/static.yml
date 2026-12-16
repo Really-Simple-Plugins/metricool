@@ -6,12 +6,13 @@
 # conflict with other plugins. Platform requirements (php, ext-*, lib-*,
 # composer-*) are allowed. On a failure the job posts an MR comment.
 #
-# @uses .mr_rules Merge request pipelines only.
+# @uses .php_mr_rules Merge request pipelines with changes in PHP, Composer
+#       or CI files.
 # @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Posts the MR comment.
 ##
 composer:scope:
   stage: static
-  extends: .mr_rules
+  extends: .php_mr_rules
   image: php:8.2-cli
   script:
     - |
