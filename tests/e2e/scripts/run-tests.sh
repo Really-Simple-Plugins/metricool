@@ -11,4 +11,5 @@ if [ ! -f node_modules/.package-lock.json ] || [ package-lock.json -nt node_modu
     npm ci --silent
 fi
 
+# Replace the shell with npm test so signals and exit codes pass through, forwarding any Playwright arguments.
 exec npm test -- "$@"
