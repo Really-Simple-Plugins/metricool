@@ -9,7 +9,6 @@
     key:
       files:
         - react/package-lock.json
-        - tests/e2e/package-lock.json
     paths:
       - .npm/
 # --- End of .npm_cache

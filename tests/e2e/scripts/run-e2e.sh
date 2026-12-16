@@ -13,7 +13,7 @@ scripts/start-wordpress.sh
 
 # Reuse the cached node_modules volume locally; install when missing or lockfile changed.
 if [ ! -f node_modules/.package-lock.json ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
-    npm ci --prefer-offline --no-audit --no-fund --silent
+    npm ci --silent
 fi
 
 # Replace the shell with npm test so signals and exit codes pass through, forwarding any Playwright arguments.

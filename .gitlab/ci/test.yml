@@ -88,7 +88,6 @@ playwright:e2e:
     - react:build
   extends:
     - .manual_mr_rules
-    - .npm_cache
   # Keep this version in sync with @playwright/test in tests/e2e/package.json and tests/e2e/local/Dockerfile.
   image: mcr.microsoft.com/playwright:v1.65.2-noble
   services:
