@@ -202,7 +202,7 @@ react:build:
     - !reference [.npm_cache, cache]
     - !reference [.react_build_cache, cache]
   artifacts:
-    expire_in: 1 day
+    expire_in: 1 week
     paths:
       - react/build/
 # --- End of react:build
