@@ -2,8 +2,6 @@
 # Build-time: installs Apache, PHP-FPM, MariaDB client and WP-CLI (needs no MariaDB server or plugin files).
 set -eu
 
-WP_CLI_VERSION=2.12.0
-
 # Load defaults from .env without overwriting variables set in the shell or CI.
 while IFS='=' read -r key value || [ -n "$key" ]; do
     case "$key" in ''|'#'*) continue ;; esac
