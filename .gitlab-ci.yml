@@ -8,6 +8,13 @@ variables:
   PLUGIN_SLUG: "metricool"
   # PLUGIN_SLUG: $CI_PROJECT_NAME
 
+# Creates pipelines only for MRs and the default branch, so a job without rules
+# does not give a second pipeline for the branch of an MR.
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
 # A new pipeline on the same branch stops the running jobs of the older pipeline.
 default:
   interruptible: true
