@@ -8,14 +8,10 @@ type TestFixtures = {
 };
 
 /**
- * Base test case for E2E specs.
- * Tests run as an administrator by default using the session saved by `site.setup.ts`.
- * Use `testAsEditor` or `testAsGuest` when a spec needs a different role.
+ * Base test case with an unauthenticated browser session.
+ * All role fixtures extend this base so Playwright owns empty session state natively.
  */
-export const test = playwrightTest.extend<TestFixtures>({
-    // Playwright loads the saved session data from this file before each test.
-    storageState: getSavedSessionPath('admin'),
-
+export const testAsGuest = playwrightTest.extend<TestFixtures>({
     // Fail the test if PHP writes to wp-content/debug.log.
     failOnDebugLog: [
         async ({}, use) => {
@@ -44,17 +40,20 @@ export const test = playwrightTest.extend<TestFixtures>({
 });
 
 /**
- * Test case authenticated as a WordPress editor.
+ * Default test case for E2E specs.
+ * Tests run as an administrator by default using the session saved by `site.setup.ts`.
+ * Use `testAsEditor` or `testAsGuest` when a spec needs a different role.
  */
-export const testAsEditor = test.extend({
-    storageState: getSavedSessionPath('editor'),
+export const test = testAsGuest.extend({
+    // Playwright loads the saved session data from this file before each test.
+    storageState: getSavedSessionPath('admin'),
 });
 
 /**
- * Test case with an unauthenticated browser session.
+ * Test case authenticated as a WordPress editor.
  */
-export const testAsGuest = test.extend({
-    storageState: { cookies: [], origins: [] },
+export const testAsEditor = testAsGuest.extend({
+    storageState: getSavedSessionPath('editor'),
 });
 
 export { expect };
