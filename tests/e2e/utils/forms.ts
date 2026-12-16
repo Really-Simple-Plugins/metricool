@@ -1,10 +1,15 @@
 import { expect, type Locator } from '@playwright/test';
 
 /**
- * Sets a secret input value in the page without logging it in Playwright step titles.
+ * Sets a secret input value without recording it in Playwright reports or traces.
  *
- * Uses the native value setter and dispatches `input` and `change` events so
- * React observes the update.
+ * Do not replace this with `locator.fill()` for passwords or tokens: Playwright
+ * records the literal value passed to `locator.fill()` in HTML report step titles
+ * (`Fill "<value>"`) even when `trace: 'off'`, which would expose credentials in
+ * uploaded CI report artifacts (`tests/e2e/artifacts/`).
+ *
+ * Uses the native value setter inside `evaluate()` and dispatches `input` and
+ * `change` events so frontend frameworks (React, Vue/Vuetify) observe the update.
  *
  * @param field Playwright locator for the input element.
  * @param value Secret value to write into the field.

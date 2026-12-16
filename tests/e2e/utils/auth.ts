@@ -26,6 +26,9 @@ export const getRoleCredentials = (role: AuthenticatedRole): Credentials => {
 /**
  * Returns the path where a role's saved Playwright session data is stored.
  *
+ * Pass this path to Playwright's `storageState` fixture option so Playwright
+ * loads the saved cookies and browser storage from disk before each test.
+ *
  * @param role Authenticated WordPress role (`admin` or `editor`).
  * @returns Absolute path to the role's `.auth/<role>.json` file.
  */

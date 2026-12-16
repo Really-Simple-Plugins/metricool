@@ -9,7 +9,6 @@ type TestFixtures = {
 
 /**
  * Base test case with an unauthenticated browser session.
- * All role fixtures extend this base so Playwright owns empty session state natively.
  */
 export const testAsGuest = playwrightTest.extend<TestFixtures>({
     // Fail the test if PHP writes to wp-content/debug.log.
@@ -45,7 +44,6 @@ export const testAsGuest = playwrightTest.extend<TestFixtures>({
  * Use `testAsEditor` or `testAsGuest` when a spec needs a different role.
  */
 export const test = testAsGuest.extend({
-    // Playwright loads the saved session data from this file before each test.
     storageState: getSavedSessionPath('admin'),
 });
 
