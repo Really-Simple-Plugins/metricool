@@ -1,0 +1,52 @@
+##
+# Base for a static check that posts its findings as inline MR comments.
+#
+# The job sets REVIEWDOG_NAME (the label on the comments) and
+# CHECKSTYLE_REPORT (the report file). Its script ends with
+# `!reference [.reviewdog_submit, script]`. The artifacts are kept also when the
+# job fails.
+#
+# @uses .php_setup PHP, Composer and the project dependencies.
+# @uses .vendor_cache Gets vendor/ from the cache.
+# @uses .php_mr_rules Merge request pipelines with changes in PHP, Composer
+#       or CI files.
+# @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Posts the comments.
+##
+.reviewdog_setup:
+  extends:
+    - .php_setup
+    - .vendor_cache
+    - .php_mr_rules
+  artifacts:
+    when: always
+    expire_in: 1 week
+  variables:
+    # reviewdog diffs against the target branch commit, so the clone must reach it.
+    GIT_DEPTH: 100
+    REVIEWDOG_GITLAB_API_SERVER: "$CI_SERVER_URL/api/v4"
+    REVIEWDOG_GITLAB_API_TOKEN: "$MR_REVIEW_GITLAB_API_TOKEN"
+# --- End of .reviewdog_setup
+
+##
+# Posts the findings in $CHECKSTYLE_REPORT as inline MR comments.
+#
+# Installs git (reviewdog runs git diff) and reviewdog first. The job fails
+# when reviewdog reports a finding of level warning or error.
+##
+.reviewdog_submit:
+  script:
+    - |
+      # Install git and reviewdog
+      apt-get update -qq
+      apt-get install -yqq --no-install-recommends git > /dev/null
+      curl -sSfL https://raw.githubusercontent.com/reviewdog/reviewdog/master/install.sh | sh -s -- -b /usr/local/bin >/dev/null
+
+      # Post inline MR comments; FAIL if any finding (warnings or errors) exists
+      reviewdog -f=checkstyle \
+        -name="$REVIEWDOG_NAME" \
+        -reporter=gitlab-mr-discussion \
+        -filter-mode=diff_context \
+        -level=warning \
+        -fail-level=any \
+        < "$CHECKSTYLE_REPORT" >/dev/null
+# --- End of .reviewdog_submit

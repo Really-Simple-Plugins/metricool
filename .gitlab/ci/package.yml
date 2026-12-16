@@ -6,7 +6,7 @@
 # {{TEXT_DOMAIN}} placeholder. It is manual and optional. With `needs: []` it
 # does not wait for the earlier stages.
 #
-# @uses .composer_install (.gitlab/ci/templates.yml) Installs Composer. The
+# @uses .composer_install (.gitlab/ci/templates/php.yml) Installs Composer. The
 #       `!reference` in before_script copies its script lines.
 # @artifacts $PLUGIN_SLUG/ The plugin folder, kept 30 days.
 ##

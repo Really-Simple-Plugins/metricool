@@ -1,0 +1,39 @@
+##
+# Installs Composer in /usr/local/bin.
+#
+# The installer must match its published SHA-384 signature, else the job
+# stops. A job copies these lines into its own script or before_script with
+# `!reference [.composer_install, script]`.
+##
+.composer_install:
+  script:
+    - curl -sSL https://composer.github.io/installer.sig -o installer.sig
+    - php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+    - php -r "if (hash_file('SHA384', 'composer-setup.php') !== trim(file_get_contents('installer.sig'))) { echo 'Invalid composer installer'.PHP_EOL; unlink('composer-setup.php'); exit(1); }"
+    - php composer-setup.php --install-dir=/usr/local/bin --filename=composer
+    - rm -f composer-setup.php installer.sig
+# --- End of .composer_install
+
+##
+# PHP 8.2 image with Composer and the project dependencies.
+#
+# Composer extracts the packages with unzip. When vendor/ is already there, for
+# example from a cache, the job does not install the OS packages and the PHP
+# packages again.
+#
+# @uses .composer_install Installs Composer.
+##
+.php_setup:
+  image: php:8.2-cli
+  before_script:
+    # Composer (verified install)
+    - !reference [.composer_install, script]
+
+    # OS deps for Composer and the PHP deps from the lock file, only when vendor/ is missing
+    - |
+      if [ ! -d vendor ]; then
+        apt-get update -qq
+        apt-get install -yqq --no-install-recommends git unzip > /dev/null
+        composer install --no-interaction --no-progress --prefer-dist --quiet
+      fi
+# --- End of .php_setup
