@@ -47,6 +47,7 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
         );
         await page.locator('#connect-brand-step button[type="submit"]').click();
         expect((await finishResponsePromise).ok()).toBe(true);
+        expect(getOption('metricool_blog_id')).toBeTruthy();
     });
 
     await test.step('verify the dashboard', async () => {
