@@ -9,13 +9,16 @@ test('an administrator saves the account settings', async ({ page }) => {
     const alternativeEmailSwitch = page.locator('#send-to-alternative-email-field').getByRole('switch');
     let expectedChecked = true;
 
-    await test.step('toggle alternative email and save settings', async () => {
+    await test.step('toggle alternative email', async () => {
         await page.goto('/wp-admin/admin.php?page=metricool#/settings/account');
         await expect(alternativeEmailSwitch).toBeVisible({ timeout: apiTimeoutMs });
         expectedChecked = !(await alternativeEmailSwitch.isChecked());
 
-        const saveButton = page.locator('#account-settings-form-state button[type="submit"]');
         await alternativeEmailSwitch.click();
+    });
+
+    await test.step('save account settings', async () => {
+        const saveButton = page.locator('#account-settings-form-state button[type="submit"]');
         await expect(saveButton).toBeEnabled();
 
         const saveResponsePromise = page.waitForResponse(

@@ -36,7 +36,7 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
         expect(getOption('metricool_refresh_token')).toBeTruthy();
     });
 
-    await test.step('connect a brand and verify the dashboard', async () => {
+    await test.step('connect a brand', async () => {
         await expect(page.locator('#connect-brand-step')).toBeVisible({ timeout: apiTimeoutMs });
         await page.locator('#brand-field').getByRole('combobox').click();
         await page.getByRole('option').first().click();
@@ -47,7 +47,9 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
         );
         await page.locator('#connect-brand-step button[type="submit"]').click();
         expect((await finishResponsePromise).ok()).toBe(true);
+    });
 
+    await test.step('verify the dashboard', async () => {
         await expect(page.locator('#website-analytics')).toBeVisible({ timeout: apiTimeoutMs });
         await expect(page.locator('#connected-accounts')).toBeVisible({ timeout: apiTimeoutMs });
     });
