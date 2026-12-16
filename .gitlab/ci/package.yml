@@ -69,7 +69,8 @@ create_package:
 
     # Generate POT file
     - TEXT_DOMAIN=$(sed -n 's/^.*Text Domain:[[:space:]]*//p' "$PLUGIN_SLUG.php" | head -n 1 | tr -d '\r')
-    - wp i18n make-pot "$CI_PROJECT_DIR/$PLUGIN_SLUG/" "$CI_PROJECT_DIR/$PLUGIN_SLUG/assets/languages/$TEXT_DOMAIN.pot" --allow-root
+    # php:8.2-cli has no php.ini, so the PHP memory limit is 128M. make-pot needs more to parse the React build.
+    - php -d memory_limit=-1 /usr/local/bin/wp i18n make-pot "$CI_PROJECT_DIR/$PLUGIN_SLUG/" "$CI_PROJECT_DIR/$PLUGIN_SLUG/assets/languages/$TEXT_DOMAIN.pot" --allow-root
   artifacts:
     name: "$PLUGIN_SLUG-$CI_COMMIT_REF_SLUG"
     expose_as: "Plugin zip of this branch"
