@@ -39,9 +39,7 @@ export const testAsGuest = playwrightTest.extend<TestFixtures>({
 });
 
 /**
- * Default test case for E2E specs.
- * Tests run as an administrator by default using the session saved by `site.setup.ts`.
- * Use `testAsEditor` or `testAsGuest` when a spec needs a different role.
+ * Default test case, authenticated as a WordPress administrator.
  */
 export const test = testAsGuest.extend({
     storageState: getSavedSessionPath('admin'),
