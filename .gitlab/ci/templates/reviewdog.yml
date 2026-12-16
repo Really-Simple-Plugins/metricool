@@ -16,6 +16,7 @@
   variables:
     # reviewdog diffs against the target branch commit, so the clone must reach it.
     GIT_DEPTH: 100
+    REVIEWDOG_VERSION: "v0.21.3"
     REVIEWDOG_GITLAB_API_SERVER: "$CI_SERVER_URL/api/v4"
     REVIEWDOG_GITLAB_API_TOKEN: "$MR_REVIEW_GITLAB_API_TOKEN"
 # --- End of .reviewdog_setup
@@ -29,7 +30,7 @@
       # reviewdog runs git diff
       apt-get update -qq
       apt-get install -yqq --no-install-recommends git > /dev/null
-      curl -sSfL https://raw.githubusercontent.com/reviewdog/reviewdog/master/install.sh | sh -s -- -b /usr/local/bin >/dev/null
+      curl -sSfL "https://raw.githubusercontent.com/reviewdog/reviewdog/$REVIEWDOG_VERSION/install.sh" | sh -s -- -b /usr/local/bin "$REVIEWDOG_VERSION" >/dev/null
 
       # Post inline MR comments; FAIL if any finding (warnings or errors) exists
       reviewdog -f=checkstyle \
