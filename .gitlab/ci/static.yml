@@ -185,7 +185,7 @@ phpmd:reviewdog:
 
 ##
 # Fails when the React app does not build. Without this job, a build error shows
-# only in the manual release job.
+# only in the manual create_package job.
 ##
 react:build:
   stage: static

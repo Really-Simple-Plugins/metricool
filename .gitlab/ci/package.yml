@@ -10,7 +10,7 @@
 #       `!reference` in before_script copies its script lines.
 # @artifacts $PLUGIN_SLUG/ The plugin folder, kept 30 days.
 ##
-create_release:
+create_package:
   stage: package
   image: node:22-bookworm
   needs: []
@@ -71,7 +71,7 @@ create_release:
     paths:
       - $PLUGIN_SLUG/
     expire_in: 30 days
-# --- End of create_release
+# --- End of create_package
 
 ##
 # Deploys the plugin folder to the translations server over SSH.
@@ -82,7 +82,7 @@ create_release:
 # does not stop this job, so the upload does not stop halfway. Only one upload
 # runs at a time, because all uploads write to the same plugin folder.
 #
-# @needs create_release Gives the plugin folder as an artifact.
+# @needs create_package Gives the plugin folder as an artifact.
 # @variable SSH_PRIVATE_KEY Base64-encoded private SSH key.
 # @variable TRANSLATIONS_SSH_HOST Server host name.
 # @variable TRANSLATIONS_SSH_USER SSH user.
@@ -94,7 +94,7 @@ upload_translations:
   interruptible: false
   resource_group: translations-upload
   needs:
-    - job: create_release
+    - job: create_package
       artifacts: true
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'

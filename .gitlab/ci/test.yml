@@ -111,7 +111,7 @@ playwright:e2e:
     - command -v "php$COMPOSER_PHP_VERSION" > /dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -yqq --no-install-recommends "php$COMPOSER_PHP_VERSION-cli" "php$COMPOSER_PHP_VERSION-mbstring" "php$COMPOSER_PHP_VERSION-xml" > /dev/null
     - !reference [.composer_install, script]
   script:
-    # Mirror create_release: build scoped dependencies on COMPOSER_PHP_VERSION, then strip dev packages.
+    # Mirror create_package: build scoped dependencies on COMPOSER_PHP_VERSION, then strip dev packages.
     - php${COMPOSER_PHP_VERSION} /usr/local/bin/composer install --no-interaction --no-progress --prefer-dist --quiet
     - test -f vendor/_scoped/scoper-autoload.php
     - php${COMPOSER_PHP_VERSION} /usr/local/bin/composer install --no-interaction --no-progress --prefer-dist --no-dev --optimize-autoloader --quiet
