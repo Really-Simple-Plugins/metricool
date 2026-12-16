@@ -14,8 +14,9 @@
     when: always
     expire_in: 1 week
   variables:
-    # reviewdog diffs against the target branch commit, so the clone must reach it.
-    GIT_DEPTH: 100
+    # reviewdog diffs against the merge base with the target branch. A full clone
+    # always has that commit, also when a branch is far behind its target.
+    GIT_DEPTH: 0
     REVIEWDOG_VERSION: "v0.21.3"
     REVIEWDOG_GITLAB_API_SERVER: "$CI_SERVER_URL/api/v4"
     REVIEWDOG_GITLAB_API_TOKEN: "$MR_REVIEW_GITLAB_API_TOKEN"
