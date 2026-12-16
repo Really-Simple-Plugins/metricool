@@ -53,6 +53,7 @@ phpunit:integration:
         minimum-wp) WP_VERSION=$(sed -n 's/^ \* Requires at least: *//p' metricool.php) ;;
         latest-wp) WP_VERSION=$(curl -sSf https://api.wordpress.org/core/version-check/1.7/ | php -r 'echo json_decode(stream_get_contents(STDIN))->offers[0]->version;') ;;
       esac
+      [ -n "$WP_VERSION" ] || { echo "Could not find the WordPress version."; exit 1; }
     # wordpress.org names a release x.y (no .0). wp-phpunit always uses x.y.z.
     - |
       case "$WP_VERSION" in
