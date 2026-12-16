@@ -62,6 +62,27 @@
 # --- End of .php_setup
 
 ##
+# Keeps the npm download cache until a package-lock.json file changes.
+#
+# The cache contains only the package files. `npm ci` installs the versions in
+# package-lock.json. It compares each package file with its integrity hash.
+#
+# Use `--prefer-offline` in a job that extends this template. Then npm
+# downloads only the package files that are not in the cache.
+##
+.npm_cache:
+  variables:
+    npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  cache:
+    key:
+      files:
+        - react/package-lock.json
+        - tests/e2e/package-lock.json
+    paths:
+      - .npm/
+# --- End of .npm_cache
+
+##
 # Base for a static check that posts its findings as inline MR comments.
 #
 # The job sets REVIEWDOG_NAME (the label on the comments) and

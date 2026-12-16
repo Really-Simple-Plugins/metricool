@@ -38,7 +38,7 @@ start_server() {
 # Copy the plugin so the site does not need write access to the repository directory.
 copy_plugin() {
     plugin_directory="$DOCUMENT_ROOT/wp-content/plugins/$PLUGIN_SLUG"
-    tar -C "$PLUGIN_DIR" --exclude=.git --exclude=node_modules --exclude=./tests -c . \
+    tar -C "$PLUGIN_DIR" --exclude=.git --exclude=node_modules --exclude=./tests --exclude=./.npm -c . \
         | runuser -u www-data -- sh -c 'mkdir -p "$1" && tar -x -C "$1"' _ "$plugin_directory"
 }
 

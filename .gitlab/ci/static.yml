@@ -190,13 +190,16 @@ phpmd:reviewdog:
 # release job.
 #
 # @uses .mr_rules Merge request pipelines only.
+# @uses .npm_cache Keeps the npm download cache.
 ##
 react:build:
   stage: static
-  extends: .mr_rules
+  extends:
+    - .mr_rules
+    - .npm_cache
   image: node:22-bookworm
   script:
     - cd react
-    - npm ci
+    - npm ci --prefer-offline --no-audit --no-fund
     - npm run build
 # --- End of react:build
