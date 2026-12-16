@@ -77,3 +77,16 @@
     paths:
       - .phpstan-cache/
 # --- End of .phpstan_cache
+
+##
+# Each branch has its own PHPMD result cache.
+##
+.phpmd_cache:
+  cache:
+    key:
+      prefix: phpmd-$CI_COMMIT_REF_SLUG
+      files:
+        - .gitlab/ci/**/*
+    paths:
+      - .phpmd-cache.php
+# --- End of .phpmd_cache

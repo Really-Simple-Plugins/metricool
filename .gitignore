@@ -90,9 +90,10 @@ phpstan-report.txt
 phpstan-checkstyle.xml
 phpmd-checkstyle.xml
 
-# Ignore PHPCS and PHPStan result caches
+# Ignore PHPCS, PHPStan and PHPMD result caches
 .phpcs-cache
 .phpstan-cache/
+.phpmd-cache.php
 
 # Ignore PHPCS, PHPStan and PHPMD local configs
 phpcs.xml

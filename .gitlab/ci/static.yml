@@ -147,6 +147,10 @@ phpmd:reviewdog:
   variables:
     REVIEWDOG_NAME: "PHPMD"
     CHECKSTYLE_REPORT: "phpmd-checkstyle.xml"
+  # This list replaces the cache from extends, so it also names .vendor_cache.
+  cache:
+    - !reference [.vendor_cache, cache]
+    - !reference [.phpmd_cache, cache]
   script:
     - |
       echo "PHPMD: Starting.."
@@ -156,6 +160,7 @@ phpmd:reviewdog:
 
       # Create checkstyle report with PHPMD for reviewdog
       vendor/bin/phpmd app,bootstrap,metricool.php,tests checkstyle phpmd.xml.dist \
+      --cache --cache-file .phpmd-cache.php --cache-strategy content \
       --report-file "$CHECKSTYLE_REPORT"
 
       # Remember the PHPMD result
