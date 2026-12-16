@@ -51,7 +51,7 @@ phpcs:reviewdog:
   variables:
     REVIEWDOG_NAME: "PHPCS"
     CHECKSTYLE_REPORT: "phpcs-checkstyle.xml"
-  # A cache list replaces the cache of the templates. The list names each cache.
+  # This list replaces the cache from extends, so it also names .vendor_cache.
   cache:
     - !reference [.vendor_cache, cache]
     - key: "phpcs-$CI_COMMIT_REF_SLUG"
@@ -101,7 +101,7 @@ phpstan:reviewdog:
   variables:
     REVIEWDOG_NAME: "PHPStan"
     CHECKSTYLE_REPORT: "phpstan-checkstyle.xml"
-  # A cache list replaces the cache of the templates. The list names each cache.
+  # This list replaces the cache from extends, so it also names .vendor_cache.
   cache:
     - !reference [.vendor_cache, cache]
     - key: "phpstan-$CI_COMMIT_REF_SLUG"
@@ -201,7 +201,7 @@ react:build:
         npm ci --prefer-offline --no-audit --no-fund
         npm run build
       fi
-  # A cache list replaces the cache of the templates. The list names each cache.
+  # extends merges the two cache templates into one cache. This list keeps two caches.
   cache:
     - !reference [.npm_cache, cache]
     - !reference [.react_build_cache, cache]
