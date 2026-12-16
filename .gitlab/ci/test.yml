@@ -106,7 +106,8 @@ phpunit:integration:
 # @uses .manual_mr_rules Manual job in merge request pipelines only.
 # @uses .npm_cache Keeps the npm download cache.
 # @uses react:build (.gitlab/ci/static.yml) The React build in react/build/.
-# @artifacts tests/e2e/artifacts/ (7 days).
+# @artifacts tests/e2e/artifacts/ (7 days). It contains junit.xml, the JUnit
+#            report for the MR Tests tab, also when a test fails.
 ##
 playwright:e2e:
   stage: test
@@ -146,4 +147,6 @@ playwright:e2e:
     expire_in: 7 days
     paths:
       - tests/e2e/artifacts/
+    reports:
+      junit: tests/e2e/artifacts/junit.xml
 # --- End of playwright:e2e
