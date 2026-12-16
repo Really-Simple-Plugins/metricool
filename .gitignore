@@ -90,6 +90,10 @@ phpstan-report.txt
 phpstan-checkstyle.xml
 phpmd-checkstyle.xml
 
+# Ignore PHPCS and PHPStan result caches
+.phpcs-cache
+.phpstan-cache/
+
 # Ignore PHPCS, PHPStan and PHPMD local configs
 phpcs.xml
 phpstan.neon
@@ -99,3 +103,4 @@ phpmd.xml
 phpunit.xml
 phpunit-integration.xml
 .phpunit.result.cache
+junit-*.xml
