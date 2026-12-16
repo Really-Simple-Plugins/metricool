@@ -36,8 +36,8 @@
     key:
       prefix: vendor
       files:
-        - composer.lock
-        - composer-scoped.lock
+        - composer.*
+        - composer-scoped.*
     paths:
       - vendor/
     policy: pull
