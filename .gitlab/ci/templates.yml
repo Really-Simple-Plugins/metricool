@@ -126,13 +126,15 @@
 ##
 # Posts the findings in $CHECKSTYLE_REPORT as inline MR comments.
 #
-# Installs reviewdog first. The job fails when reviewdog reports a finding of
-# level warning or error.
+# Installs git (reviewdog runs git diff) and reviewdog first. The job fails
+# when reviewdog reports a finding of level warning or error.
 ##
 .reviewdog_submit:
   script:
     - |
-      # Install reviewdog
+      # Install git and reviewdog
+      apt-get update -qq
+      apt-get install -yqq --no-install-recommends git > /dev/null
       curl -sSfL https://raw.githubusercontent.com/reviewdog/reviewdog/master/install.sh | sh -s -- -b /usr/local/bin >/dev/null
 
       # Post inline MR comments; FAIL if any finding (warnings or errors) exists
