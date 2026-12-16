@@ -94,8 +94,12 @@ phpcs:reviewdog:
 ##
 # Runs the static analysis in phpstan.neon.dist with PHPStan.
 #
+# PHPStan keeps its result cache in .phpstan-cache/ for each branch. Then it
+# analyses again only the changed files and the files that use them.
+#
 # @uses .reviewdog_setup Base setup for the MR comments.
 # @uses .reviewdog_submit Posts the findings and fails the job.
+# @uses .vendor_cache Gets vendor/ from the cache.
 # @artifacts phpstan-checkstyle.xml for reviewdog.
 ##
 phpstan:reviewdog:
@@ -104,6 +108,11 @@ phpstan:reviewdog:
   variables:
     REVIEWDOG_NAME: "PHPStan"
     CHECKSTYLE_REPORT: "phpstan-checkstyle.xml"
+  cache:
+    - !reference [.vendor_cache, cache]
+    - key: "phpstan-$CI_COMMIT_REF_SLUG"
+      paths:
+        - .phpstan-cache/
   script:
     - |
       echo "PHPStan: Starting.."
@@ -111,8 +120,10 @@ phpstan:reviewdog:
       # Run PHPStan but don't abort the shell on non-zero
       set +e
 
-      # Create reports with PHPStan - checkstyle for reviewdog
-      vendor/bin/phpstan analyse --configuration=phpstan.neon.dist \
+      # Create reports with PHPStan - checkstyle for reviewdog.
+      # PHPStan keeps its cache in the system temporary directory (TMPDIR).
+      mkdir -p .phpstan-cache
+      TMPDIR="$CI_PROJECT_DIR/.phpstan-cache" vendor/bin/phpstan analyse --configuration=phpstan.neon.dist \
       --memory-limit=2048M \
       --error-format=checkstyle \
       --no-progress > "$CHECKSTYLE_REPORT"
