@@ -35,9 +35,10 @@
 # --- End of .composer_install
 
 ##
-# PHP 8.2 image with the zip extension, Composer and the project dependencies.
+# PHP 8.2 image with Composer and the project dependencies.
 #
-# The vendor/ folder is cached for each branch.
+# Composer extracts the packages with unzip. The vendor/ folder is cached for
+# each branch.
 #
 # @uses .composer_install Installs Composer.
 ##
@@ -46,9 +47,7 @@
   before_script:
     # OS deps for Composer (needed for dist/source installs)
     - apt-get update -qq
-    - apt-get install -yqq --no-install-recommends git unzip libzip-dev > /dev/null
-    - docker-php-ext-configure zip >/dev/null
-    - docker-php-ext-install -j"$(nproc)" zip >/dev/null
+    - apt-get install -yqq --no-install-recommends git unzip > /dev/null
 
     # Composer (verified install)
     - !reference [.composer_install, script]
