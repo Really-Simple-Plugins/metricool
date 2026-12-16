@@ -10,6 +10,8 @@
 # @uses .vendor_cache Gets vendor/ from the cache.
 # @uses .php_mr_rules Merge request pipelines with changes in PHP, Composer
 #       or CI files.
+# @artifacts junit-unit.xml (7 days). The JUnit report for the MR Tests tab,
+#            also when a test fails.
 ##
 phpunit:unit:
   stage: test
@@ -21,7 +23,12 @@ phpunit:unit:
   cache:
     policy: pull-push
   script:
-    - vendor/bin/phpunit --testsuite unit
+    - vendor/bin/phpunit --testsuite unit --log-junit junit-unit.xml
+  artifacts:
+    when: always
+    expire_in: 7 days
+    reports:
+      junit: junit-unit.xml
 # --- End of phpunit:unit
 
 ##
