@@ -14,7 +14,7 @@ export type AuthenticatedSession = Awaited<ReturnType<BrowserContext['storageSta
  * @param role Authenticated WordPress role (`admin` or `editor`).
  * @returns Username and password from the E2E environment.
  */
-export const getRoleCredentials = (role: AuthenticatedRole): Credentials => {
+export const getLoginCredentials = (role: AuthenticatedRole): Credentials => {
     const prefix = role.toUpperCase();
 
     return {
@@ -58,7 +58,7 @@ export const saveAuthenticatedSession = (session: AuthenticatedSession, role: Au
  * @returns Authenticated browser session data (cookies and storage).
  */
 export const signInToWordPress = async (page: Page, role: AuthenticatedRole): Promise<AuthenticatedSession> => {
-    const { user, password } = getRoleCredentials(role);
+    const { user, password } = getLoginCredentials(role);
     const loginPage = '/wp-login.php';
 
     await page.goto(loginPage);
