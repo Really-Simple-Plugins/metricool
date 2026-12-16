@@ -1,8 +1,6 @@
 import type { Page } from '@playwright/test';
 
 const DEFAULT_OAUTH_TIMEOUT_MS = 30_000;
-const ACTIVE_STEPPER_ITEM_SELECTOR = '.v-stepper-item--selected';
-const EMAIL_VERIFICATION_STEP_KEY = 'emailVerification';
 
 type OAuthOutcome = 'returned-to-wordpress' | 'email-verification-required';
 
@@ -30,8 +28,8 @@ const waitForEmailVerificationStep = async (
     page: Page,
     timeoutMs: number,
 ): Promise<OAuthOutcome> => {
-    const emailVerificationStep = page.locator(ACTIVE_STEPPER_ITEM_SELECTOR, {
-        hasText: EMAIL_VERIFICATION_STEP_KEY,
+    const emailVerificationStep = page.locator('.v-stepper-item--selected', {
+        hasText: 'emailVerification',
     });
     await emailVerificationStep.waitFor({ state: 'attached', timeout: timeoutMs });
 
