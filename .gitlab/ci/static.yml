@@ -185,7 +185,8 @@ phpmd:reviewdog:
 
 ##
 # Fails when the React app does not build. Without this job, a build error shows
-# only in the manual create_package job.
+# only in the manual create_package job. Only playwright:e2e uses the build
+# artifact, so the MR download list does not show it.
 ##
 react:build:
   stage: static
@@ -206,6 +207,7 @@ react:build:
     - !reference [.npm_cache, cache]
     - !reference [.react_build_cache, cache]
   artifacts:
+    access: none
     expire_in: 1 week
     paths:
       - react/build/
