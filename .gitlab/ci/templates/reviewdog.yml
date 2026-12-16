@@ -9,7 +9,7 @@
   extends:
     - .php_setup
     - .vendor_cache
-    - .php_mr_rules
+    - .mr_rules
   artifacts:
     when: always
     expire_in: 1 week

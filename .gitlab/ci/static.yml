@@ -9,7 +9,7 @@
 ##
 composer:scope:
   stage: static
-  extends: .php_mr_rules
+  extends: .mr_rules
   image: php:8.2-cli
   script:
     - |

@@ -10,7 +10,7 @@ phpunit:unit:
   extends:
     - .php_setup
     - .vendor_cache
-    - .php_mr_rules
+    - .mr_rules
   cache:
     policy: pull-push
   script:

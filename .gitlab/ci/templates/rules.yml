@@ -17,29 +17,3 @@
       allow_failure: true
     - when: never
 # --- End of .manual_mr_rules
-
-##
-# Runs a job in merge request pipelines only when the PHP code, its tools or the
-# CI change.
-##
-.php_mr_rules:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      changes:
-        - "**/*.php"
-        - tests/Unit/**/*
-        - tests/Integration/**/*
-        - composer.json
-        - composer.lock
-        - composer-scoped.json
-        - composer-scoped.lock
-        - phpcs.xml.dist
-        - phpstan.neon.dist
-        - phpmd.xml.dist
-        - phpmd.baseline.xml
-        - phpunit.xml.dist
-        - phpunit-integration.xml.dist
-        - .gitlab-ci.yml
-        - .gitlab/ci/**/*
-    - when: never
-# --- End of .php_mr_rules
