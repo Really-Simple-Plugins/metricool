@@ -8,6 +8,10 @@ variables:
   PLUGIN_SLUG: "metricool"
   # PLUGIN_SLUG: $CI_PROJECT_NAME
 
+# A new pipeline on the same branch stops the running jobs of the older pipeline.
+default:
+  interruptible: true
+
 # Each stage has its own file. The shared job templates are in templates/.
 include:
   - local: .gitlab/ci/templates/rules.yml

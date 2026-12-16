@@ -88,6 +88,8 @@ create_release:
 upload_translations:
   stage: package
   image: alpine:3.20
+  # Do not stop the upload halfway
+  interruptible: false
   needs:
     - job: create_release
       artifacts: true
