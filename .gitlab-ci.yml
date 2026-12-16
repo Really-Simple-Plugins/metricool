@@ -8,8 +8,7 @@ variables:
   PLUGIN_SLUG: "metricool"
   # PLUGIN_SLUG: $CI_PROJECT_NAME
 
-# Each stage has its own file. The shared job templates are in templates/, one
-# file for each subject.
+# Each stage has its own file. The shared job templates are in templates/.
 include:
   - local: .gitlab/ci/templates/rules.yml
   - local: .gitlab/ci/templates/cache.yml

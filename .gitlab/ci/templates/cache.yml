@@ -1,9 +1,4 @@
 ##
-# Keeps the npm download cache until a package-lock.json file changes.
-#
-# The cache contains only the package files. `npm ci` installs the versions in
-# package-lock.json. It compares each package file with its integrity hash.
-#
 # Use `--prefer-offline` in a job that extends this template. Then npm
 # downloads only the package files that are not in the cache.
 ##
@@ -20,10 +15,7 @@
 # --- End of .npm_cache
 
 ##
-# Keeps the React build in react/build/ until a file in react/ changes.
-#
-# The cache key is a hash of the content of the files in react/. A job that
-# extends this template gets the React build of the same react/ files.
+# A job that extends this template gets the React build of the same react/ files.
 ##
 .react_build_cache:
   cache:
@@ -36,13 +28,9 @@
 # --- End of .react_build_cache
 
 ##
-# Gets vendor/ from the cache until composer.lock or composer-scoped.lock
-# changes.
-#
-# vendor/ contains the installed and the scoped packages. All branches share the
-# cache. A job that extends this template only reads the cache. Set
-# `cache: policy: pull-push` in the one job that saves vendor/ after a cache
-# miss. Do not save vendor/ from a job that changes it.
+# All branches share this cache. A job that extends this template only reads it.
+# Set `policy: pull-push` only in the one job that saves vendor/. Do not save
+# vendor/ from a job that changes it.
 ##
 .vendor_cache:
   cache:

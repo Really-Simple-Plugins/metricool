@@ -19,8 +19,8 @@
 # --- End of .manual_mr_rules
 
 ##
-# Runs a job in merge request pipelines when a PHP file, a Composer file, a
-# configuration file of a PHP tool or a CI file changes.
+# Runs a job in merge request pipelines only when the PHP code, its tools or the
+# CI change.
 ##
 .php_mr_rules:
   rules:

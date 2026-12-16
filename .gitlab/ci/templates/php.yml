@@ -1,9 +1,5 @@
 ##
-# Installs Composer in /usr/local/bin.
-#
-# The installer must match its published SHA-384 signature, else the job
-# stops. A job copies these lines into its own script or before_script with
-# `!reference [.composer_install, script]`.
+# Use `!reference [.composer_install, script]` to install Composer in a script.
 ##
 .composer_install:
   script:
@@ -15,13 +11,8 @@
 # --- End of .composer_install
 
 ##
-# PHP 8.2 image with Composer and the project dependencies.
-#
-# Composer extracts the packages with unzip. When vendor/ is already there, for
-# example from a cache, the job does not install the OS packages and the PHP
-# packages again.
-#
-# @uses .composer_install Installs Composer.
+# A job that extends this template gets PHP, Composer and vendor/. When vendor/
+# is already there, for example from a cache, the job does not install it again.
 ##
 .php_setup:
   image: php:8.2-cli
@@ -29,7 +20,7 @@
     # Composer (verified install)
     - !reference [.composer_install, script]
 
-    # OS deps for Composer and the PHP deps from the lock file, only when vendor/ is missing
+    # Composer needs git and unzip
     - |
       if [ ! -d vendor ]; then
         apt-get update -qq

@@ -1,17 +1,8 @@
 ##
-# Runs the PHPUnit unit suite (testsuite "unit" in phpunit.xml.dist).
+# Runs the PHPUnit unit suite. The tests mock the WordPress functions with Brain
+# Monkey. The job needs no WordPress and no database.
 #
-# The tests mock the WordPress functions with Brain Monkey, so the job needs
-# no WordPress and no database. The job is required: a failed test fails the
-# pipeline. With `needs: []` the job does not wait for the static stage. After
-# a cache miss, the job saves vendor/ in the cache (.vendor_cache).
-#
-# @uses .php_setup PHP, Composer and the project dependencies.
-# @uses .vendor_cache Gets vendor/ from the cache.
-# @uses .php_mr_rules Merge request pipelines with changes in PHP, Composer
-#       or CI files.
-# @artifacts junit-unit.xml (7 days). The JUnit report for the MR Tests tab,
-#            also when a test fails.
+# This job is the only job that saves vendor/ in the cache.
 ##
 phpunit:unit:
   stage: test
@@ -32,16 +23,8 @@ phpunit:unit:
 # --- End of phpunit:unit
 
 ##
-# Runs the integration tests with wp-phpunit, WordPress core and MariaDB.
-#
-# The values of the test WordPress are in tests/Integration/wp-config.php. The
-# job is manual and optional, so it does not block the merge. With `needs: []`
-# the job does not wait for the static stage.
-#
-# @uses .php_setup PHP, Composer and the project dependencies.
-# @uses .manual_mr_rules Manual job in merge request pipelines only.
-# @artifacts junit-integration.xml (7 days). The JUnit report for the MR Tests
-#            tab, also when a test fails.
+# Runs the integration tests with wp-phpunit, WordPress core and MariaDB. The
+# settings of the test WordPress are in tests/Integration/wp-config.php.
 ##
 phpunit:integration:
   stage: test
@@ -97,17 +80,7 @@ phpunit:integration:
 # Runs the Playwright E2E tests on Apache, PHP-FPM, HTTPS and MariaDB.
 #
 # The runners do not allow Docker in Docker. Apache and PHP-FPM run inside the
-# Playwright job container against the MariaDB service. The matrix tests PHP 8.2
-# with the latest WordPress and PHP 7.4 with the minimum WordPress version. The
-# job is manual and optional so it does not block merges. The plugin uses the
-# React build of the react:build job. The job waits only for react:build.
-#
-# @uses .composer_install Installs Composer to build the scoped dependencies.
-# @uses .manual_mr_rules Manual job in merge request pipelines only.
-# @uses .npm_cache Keeps the npm download cache.
-# @uses react:build (.gitlab/ci/static.yml) The React build in react/build/.
-# @artifacts tests/e2e/artifacts/ (7 days). It contains junit.xml, the JUnit
-#            report for the MR Tests tab, also when a test fails.
+# Playwright job container.
 ##
 playwright:e2e:
   stage: test

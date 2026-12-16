@@ -1,13 +1,10 @@
 ##
-# Fails when composer.json requires a package (a name with "/") at runtime.
+# Fails when composer.json requires a runtime package (a name with "/").
 #
-# Runtime packages must be in composer-scoped.json, so that wpify/scoper
-# prefixes them into vendor/_scoped/. Unscoped packages ship to users and can
-# conflict with other plugins. Platform requirements (php, ext-*, lib-*,
-# composer-*) are allowed. On a failure the job posts an MR comment.
+# Runtime packages must be in composer-scoped.json. wpify/scoper then prefixes
+# them into vendor/_scoped/. Unscoped packages ship to users and can conflict
+# with other plugins.
 #
-# @uses .php_mr_rules Merge request pipelines with changes in PHP, Composer
-#       or CI files.
 # @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Posts the MR comment.
 ##
 composer:scope:
@@ -46,15 +43,7 @@ composer:scope:
 # --- End of composer:scope
 
 ##
-# Checks the coding standard in phpcs.xml.dist with PHPCS.
-#
-# PHPCS keeps its result cache in .phpcs-cache for each branch. Then it checks
-# again only the changed files.
-#
-# @uses .reviewdog_setup Base setup for the MR comments.
-# @uses .reviewdog_submit Posts the findings and fails the job.
-# @uses .vendor_cache Gets vendor/ from the cache.
-# @artifacts phpcs-checkstyle.xml for reviewdog, phpcs-report.txt to read.
+# Checks the coding standard with PHPCS.
 ##
 phpcs:reviewdog:
   stage: static
@@ -103,15 +92,7 @@ phpcs:reviewdog:
 # --- End of phpcs:reviewdog
 
 ##
-# Runs the static analysis in phpstan.neon.dist with PHPStan.
-#
-# PHPStan keeps its result cache in .phpstan-cache/ for each branch. Then it
-# analyses again only the changed files and the files that use them.
-#
-# @uses .reviewdog_setup Base setup for the MR comments.
-# @uses .reviewdog_submit Posts the findings and fails the job.
-# @uses .vendor_cache Gets vendor/ from the cache.
-# @artifacts phpstan-checkstyle.xml for reviewdog.
+# Runs the static analysis with PHPStan.
 ##
 phpstan:reviewdog:
   stage: static
@@ -160,11 +141,7 @@ phpstan:reviewdog:
 # --- End of phpstan:reviewdog
 
 ##
-# Checks app/, bootstrap/, metricool.php and tests/ with PHPMD (phpmd.xml.dist).
-#
-# @uses .reviewdog_setup Base setup for the MR comments.
-# @uses .reviewdog_submit Posts the findings and fails the job.
-# @artifacts phpmd-checkstyle.xml for reviewdog.
+# Checks the code with PHPMD.
 ##
 phpmd:reviewdog:
   stage: static
@@ -204,16 +181,8 @@ phpmd:reviewdog:
 # --- End of phpmd:reviewdog
 
 ##
-# Fails when the React app in react/ does not build (`tsc -b && vite build`).
-#
-# Without this job, a TypeScript or build error shows only in the manual
-# release job. The E2E jobs use the build from the artifact. When the cache has
-# the build of the current react/ files, the job uses that build.
-#
-# @uses .mr_rules Merge request pipelines only.
-# @uses .npm_cache Keeps the npm download cache.
-# @uses .react_build_cache Keeps the React build.
-# @artifacts react/build/ The React build, kept 1 day.
+# Fails when the React app does not build. Without this job, a build error shows
+# only in the manual release job.
 ##
 react:build:
   stage: static

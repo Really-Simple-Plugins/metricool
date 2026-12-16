@@ -1,15 +1,8 @@
 ##
-# Base for a static check that posts its findings as inline MR comments.
+# A job that extends this template sets REVIEWDOG_NAME (the label on the
+# comments) and CHECKSTYLE_REPORT. Its script ends with
+# `!reference [.reviewdog_submit, script]`.
 #
-# The job sets REVIEWDOG_NAME (the label on the comments) and
-# CHECKSTYLE_REPORT (the report file). Its script ends with
-# `!reference [.reviewdog_submit, script]`. The artifacts are kept also when the
-# job fails.
-#
-# @uses .php_setup PHP, Composer and the project dependencies.
-# @uses .vendor_cache Gets vendor/ from the cache.
-# @uses .php_mr_rules Merge request pipelines with changes in PHP, Composer
-#       or CI files.
 # @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Posts the comments.
 ##
 .reviewdog_setup:
@@ -29,14 +22,11 @@
 
 ##
 # Posts the findings in $CHECKSTYLE_REPORT as inline MR comments.
-#
-# Installs git (reviewdog runs git diff) and reviewdog first. The job fails
-# when reviewdog reports a finding of level warning or error.
 ##
 .reviewdog_submit:
   script:
     - |
-      # Install git and reviewdog
+      # reviewdog runs git diff
       apt-get update -qq
       apt-get install -yqq --no-install-recommends git > /dev/null
       curl -sSfL https://raw.githubusercontent.com/reviewdog/reviewdog/master/install.sh | sh -s -- -b /usr/local/bin >/dev/null
