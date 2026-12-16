@@ -15,16 +15,16 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
 
     await test.step('start Metricool OAuth from onboarding', async () => {
         await page.goto(metricoolPage);
-        await page.locator('#onboarding-form').getByRole('button', { name: 'Sign in here' }).click();
-        await page.locator('#sign-in-step').getByRole('button', { name: 'Sign in on Metricool' }).click();
+        await page.locator('#onboarding-form button[type="button"]:not([role="switch"])').click();
+        await page.locator('#sign-in-step').getByRole('button').click();
         await page.waitForURL(/^https:\/\/app\.metricool\.com\//);
     });
 
     await test.step('sign in on Metricool and return to WordPress', async () => {
         await page.getByText('Access your account').click();
-        await page.getByLabel('E-mail').fill(getEnv('METRICOOL_E2E_EMAIL'));
-        await fillSecret(page.getByLabel('Password'), getEnv('METRICOOL_E2E_PASSWORD'));
-        await page.getByRole('button', { name: 'Submit login form' }).click();
+        await page.locator('input[name="email"]').fill(getEnv('METRICOOL_E2E_EMAIL'));
+        await fillSecret(page.locator('input[name="password"]'), getEnv('METRICOOL_E2E_PASSWORD'));
+        await page.locator('form:has(input[name="password"]) button[type="submit"]').click();
 
         await waitForMetricoolOAuthReturn(page, metricoolPagePath);
         expect(new URL(page.url()).searchParams.get('oauth_error')).toBeNull();
