@@ -14,6 +14,7 @@
     npm_config_cache: "$CI_PROJECT_DIR/.npm"
   cache:
     key:
+      prefix: npm
       files:
         - react/package-lock.json
         - .gitlab/ci/**/*
