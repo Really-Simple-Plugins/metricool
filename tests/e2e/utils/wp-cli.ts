@@ -24,8 +24,8 @@ export const getOption = (option: string): unknown => {
 };
 
 /**
- * Returns only whether a WordPress option exists. Use it for a secret option, so
- * that a failed assertion does not show the value in the logs or reports.
+ * Returns only whether a WordPress option exists. Can also be used to assert if
+ * a secret option exists to prevent the value from showing in the logs or reports.
  *
  * @param option WordPress option name.
  * @returns `true` when `get_option()` does not return `false`.
