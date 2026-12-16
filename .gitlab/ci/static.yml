@@ -47,8 +47,12 @@ composer:scope:
 ##
 # Checks the coding standard in phpcs.xml.dist with PHPCS.
 #
+# PHPCS keeps its result cache in .phpcs-cache for each branch. Then it checks
+# again only the changed files.
+#
 # @uses .reviewdog_setup Base setup for the MR comments.
 # @uses .reviewdog_submit Posts the findings and fails the job.
+# @uses .vendor_cache Gets vendor/ from the cache.
 # @artifacts phpcs-checkstyle.xml for reviewdog, phpcs-report.txt to read.
 ##
 phpcs:reviewdog:
@@ -57,6 +61,11 @@ phpcs:reviewdog:
   variables:
     REVIEWDOG_NAME: "PHPCS"
     CHECKSTYLE_REPORT: "phpcs-checkstyle.xml"
+  cache:
+    - !reference [.vendor_cache, cache]
+    - key: "phpcs-$CI_COMMIT_REF_SLUG"
+      paths:
+        - .phpcs-cache
   script:
     - |
       echo "PHPCS: Starting.."
@@ -67,6 +76,7 @@ phpcs:reviewdog:
       # Create reports with PHPCS - checkstyle for reviewdog
       vendor/bin/phpcs -q \
       --standard=phpcs.xml.dist \
+      --cache=.phpcs-cache \
       --report=full --report-file=phpcs-report.txt \
       --report-checkstyle="$CHECKSTYLE_REPORT"
 
