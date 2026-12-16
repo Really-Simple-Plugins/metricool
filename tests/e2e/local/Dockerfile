@@ -1,5 +1,5 @@
-# Keep this version in sync with @playwright/test in tests/e2e/package.json and .gitlab/ci/test.yml.
-FROM mcr.microsoft.com/playwright:v1.65.2-noble
+ARG PLAYWRIGHT_VERSION
+FROM mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-noble
 
 # Empty by default; install-server.sh falls back to tests/e2e/.env when PHP_VERSION is empty.
 ARG PHP_VERSION=

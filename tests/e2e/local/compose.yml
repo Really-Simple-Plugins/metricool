@@ -16,6 +16,7 @@ services:
       context: ..
       dockerfile: local/Dockerfile
       args:
+        - PLAYWRIGHT_VERSION
         - PHP_VERSION
     env_file:
       - ../.env
