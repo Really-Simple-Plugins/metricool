@@ -32,7 +32,7 @@ services:
       - node_modules:/workspace/tests/e2e/node_modules
       - wp_cli_cache:/tmp/wp-cli-cache
     working_dir: /workspace/tests/e2e
-    entrypoint: [scripts/run-tests.sh]
+    entrypoint: [scripts/run-e2e.sh]
     depends_on:
       mariadb:
         condition: service_healthy

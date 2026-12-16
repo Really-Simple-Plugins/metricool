@@ -119,7 +119,7 @@ cd tests/e2e
 npm run docker
 ```
 
-Docker Compose uses `tests/e2e/local/` to start MariaDB, build a cached image with Apache and PHP-FPM (`scripts/install-server.sh`) and run `scripts/run-tests.sh` (which starts WordPress via `scripts/start-wordpress.sh`, syncs E2E dependencies and runs `npm test`). Reports are saved in `tests/e2e/artifacts/`. Run `npm run typecheck` to check TypeScript types, and stop MariaDB with `npm run docker:down`.
+Docker Compose uses `tests/e2e/local/` to start MariaDB, build a cached image with Apache and PHP-FPM (`scripts/install-server.sh`) and run `scripts/run-e2e.sh` (which starts WordPress via `scripts/start-wordpress.sh`, syncs E2E dependencies and runs `npm test`). Reports are saved in `tests/e2e/artifacts/`. Run `npm run typecheck` to check TypeScript types, and stop MariaDB with `npm run docker:down`.
 
 Use environment variables to override the defaults in `tests/e2e/.env`:
 
@@ -153,7 +153,7 @@ Specs share one WordPress site and run in project order:
 
 #### GitLab CI
 
-GitLab CI runs the manual `playwright:e2e` job (`.gitlab/ci/test.yml`) in the Playwright image with a `mariadb:11` service. It does not use `tests/e2e/local/`. Instead, it runs the shared `tests/e2e/scripts/install-server.sh` and `tests/e2e/scripts/run-tests.sh` scripts for both `PHP 8.2 / latest-wp` and `PHP 7.4 / minimum-wp`.
+GitLab CI runs the manual `playwright:e2e` job (`.gitlab/ci/test.yml`) in the Playwright image with a `mariadb:11` service. It does not use `tests/e2e/local/`. Instead, it runs the shared `tests/e2e/scripts/install-server.sh` and `tests/e2e/scripts/run-e2e.sh` scripts for both `PHP 8.2 / latest-wp` and `PHP 7.4 / minimum-wp`.
 
 #### Directory layout
 
