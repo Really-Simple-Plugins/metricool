@@ -1,5 +1,5 @@
 import { expect, test } from '../../fixtures/fixtures';
-import { getOption } from '../../utils/wp-cli';
+import { hasOption } from '../../utils/wp-cli';
 
 /**
  * Proves that signing out from Metricool in account settings disconnects the
@@ -15,9 +15,9 @@ test('an administrator logs out of Metricool', async ({ page }) => {
     });
 
     await test.step('verify Metricool options are removed from WordPress', () => {
-        expect(getOption('metricool_user_id')).toBe(false);
-        expect(getOption('metricool_blog_id')).toBe(false);
-        expect(getOption('metricool_auth_token')).toBe(false);
-        expect(getOption('metricool_refresh_token')).toBe(false);
+        expect(hasOption('metricool_user_id')).toBe(false);
+        expect(hasOption('metricool_blog_id')).toBe(false);
+        expect(hasOption('metricool_auth_token')).toBe(false);
+        expect(hasOption('metricool_refresh_token')).toBe(false);
     });
 });

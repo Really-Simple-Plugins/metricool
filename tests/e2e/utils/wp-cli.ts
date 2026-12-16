@@ -22,3 +22,16 @@ export const getOption = (option: string): unknown => {
 
     return JSON.parse(output);
 };
+
+/**
+ * Returns only whether a WordPress option exists. Use it for a secret option, so
+ * that a failed assertion does not show the value in the logs or reports.
+ *
+ * @param option WordPress option name.
+ * @returns `true` when `get_option()` does not return `false`.
+ */
+export const hasOption = (option: string): boolean => {
+    const php = `echo get_option(${JSON.stringify(option)}) === false ? 'false' : 'true';`;
+
+    return wp('eval', php) === 'true';
+};
