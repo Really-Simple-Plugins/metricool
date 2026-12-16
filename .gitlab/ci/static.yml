@@ -106,9 +106,8 @@ php:static:
 # --- End of php:static
 
 ##
-# Fails when the React app does not build. Without this job, a build error shows
-# only in the manual create_package job. Only playwright:e2e uses the build
-# artifact, so the MR download list does not show it.
+# Fails when the React app does not build. Only playwright:e2e and
+# create_package use the build artifact, so the MR download list does not show it.
 ##
 react:build:
   stage: static

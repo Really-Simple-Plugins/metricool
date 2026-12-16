@@ -3,9 +3,10 @@
 #
 # The folder has the React build, the scoped dependencies without dev
 # packages and only the files that ship. The job fails when react/src has a
-# {{TEXT_DOMAIN}} placeholder. It is manual and optional. With `needs: []` it
-# does not wait for the earlier stages.
+# {{TEXT_DOMAIN}} placeholder. It is manual and optional.
 #
+# @needs react:build Gives react/build/, the build that CI checked in this
+#        pipeline. GitLab deletes it after 1 week. Then retry react:build first.
 # @uses .composer_install (.gitlab/ci/templates/php.yml) Installs Composer. The
 #       `!reference` in before_script copies its script lines.
 # @artifacts metricool/ The plugin folder, kept 30 days. The MR shows it as the
@@ -14,8 +15,10 @@
 ##
 create_package:
   stage: package
-  image: node:22-bookworm
-  needs: []
+  image: php:8.2-cli
+  needs:
+    - job: react:build
+      artifacts: true
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: manual
@@ -24,9 +27,9 @@ create_package:
       when: manual
       allow_failure: true
   before_script:
-    # Install OS deps for packaging
+    # Composer needs unzip. rsync copies the files that ship.
     - apt-get update -qq
-    - apt-get install -yqq --no-install-recommends unzip zip rsync php-cli php-zip php-xml php-mbstring php-curl > /dev/null
+    - apt-get install -yqq --no-install-recommends unzip rsync > /dev/null
 
     # Install Composer
     - !reference [.composer_install, script]
@@ -46,7 +49,6 @@ create_package:
       fi
 
     # Build plugin
-    - (cd react && npm ci && npm run build)
     - composer install --no-interaction --no-progress --prefer-dist
     - test -f vendor/_scoped/scoper-autoload.php
     - composer install --no-interaction --no-progress --prefer-dist --no-dev --optimize-autoloader
