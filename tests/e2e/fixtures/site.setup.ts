@@ -15,11 +15,13 @@ setup('configure E2E site', async ({ request }) => {
         wp('rewrite', 'structure', '/%postname%/', '--hard');
     });
 
-    await setup.step('activate plugin and verify REST namespace', async () => {
+    await setup.step('activate plugin', () => {
         const pluginSlug = getEnv('PLUGIN_SLUG');
         wp('plugin', 'activate', pluginSlug);
         wp('plugin', 'is-active', pluginSlug);
+    });
 
+    await setup.step('verify plugin REST namespace', async () => {
         const restIndex = await request.get('/wp-json/metricool/v1');
         expect(restIndex.ok()).toBe(true);
     });
