@@ -117,10 +117,7 @@ playwright:e2e:
     - php${COMPOSER_PHP_VERSION} /usr/local/bin/composer install --no-interaction --no-progress --prefer-dist --quiet
     - test -f vendor/_scoped/scoper-autoload.php
     - php${COMPOSER_PHP_VERSION} /usr/local/bin/composer install --no-interaction --no-progress --prefer-dist --no-dev --optimize-autoloader --quiet
-    - tests/e2e/scripts/start-wordpress.sh
-    - cd tests/e2e
-    - npm ci
-    - npm test
+    - tests/e2e/scripts/run-tests.sh
   artifacts:
     when: always
     expire_in: 7 days
