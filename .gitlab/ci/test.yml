@@ -85,7 +85,8 @@ phpunit:integration:
 playwright:e2e:
   stage: test
   needs:
-    - react:build
+    - job: react:build
+      artifacts: true
   extends:
     - .manual_mr_rules
   # Keep this version in sync with @playwright/test in tests/e2e/package.json and tests/e2e/local/Dockerfile.
