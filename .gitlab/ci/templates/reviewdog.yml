@@ -14,7 +14,7 @@
     when: always
     expire_in: 1 week
   variables:
-    # reviewdog needs the merge base with the target branch. The project clones 20 commits.
+    # 0 means a full clone. reviewdog needs it to find the merge base with the target branch.
     GIT_DEPTH: 0
     REVIEWDOG_VERSION: "v0.21.3"
     REVIEWDOG_GITLAB_API_SERVER: "$CI_SERVER_URL/api/v4"
