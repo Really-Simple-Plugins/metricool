@@ -26,5 +26,8 @@
         apt-get update -qq
         apt-get install -yqq --no-install-recommends git unzip > /dev/null
         composer install --no-interaction --no-progress --prefer-dist --quiet
+      else
+        # The class map in a cached vendor/ can be from a different commit
+        composer dump-autoload --no-interaction --quiet
       fi
 # --- End of .php_setup
