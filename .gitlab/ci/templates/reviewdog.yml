@@ -27,6 +27,9 @@
 .reviewdog_submit:
   script:
     - |
+      # A tool that stops with an error writes no report, or an incomplete one
+      grep -q '</checkstyle>' "$CHECKSTYLE_REPORT" || { echo "$REVIEWDOG_NAME did not write a complete report. See the error above."; exit 1; }
+
       # reviewdog runs git diff
       apt-get update -qq
       apt-get install -yqq --no-install-recommends git > /dev/null
