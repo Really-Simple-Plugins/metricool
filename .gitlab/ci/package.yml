@@ -9,7 +9,7 @@
 # @uses .composer_install (.gitlab/ci/templates/php.yml) Installs Composer. The
 #       `!reference` in before_script copies its script lines.
 # @artifacts metricool/ The plugin folder, kept 30 days. The MR shows it as the
-#            "Plugin package" link. The path must be literal, because
+#            "Plugin zip of this branch" link. The path must be literal, because
 #            expose_as shows no link for a path with a variable.
 ##
 create_package:
@@ -70,7 +70,7 @@ create_package:
     - wp i18n make-pot "$CI_PROJECT_DIR/$PLUGIN_SLUG/" "$CI_PROJECT_DIR/$PLUGIN_SLUG/assets/languages/$TEXT_DOMAIN.pot" --allow-root
   artifacts:
     name: "$PLUGIN_SLUG-$CI_COMMIT_REF_SLUG"
-    expose_as: "Plugin package"
+    expose_as: "Plugin zip of this branch"
     paths:
       - metricool/
     expire_in: 30 days
