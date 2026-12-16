@@ -54,9 +54,7 @@ phpcs:reviewdog:
   # This list replaces the cache from extends, so it also names .vendor_cache.
   cache:
     - !reference [.vendor_cache, cache]
-    - key: "phpcs-$CI_COMMIT_REF_SLUG"
-      paths:
-        - .phpcs-cache
+    - !reference [.phpcs_cache, cache]
   script:
     - |
       echo "PHPCS: Starting.."
@@ -104,9 +102,7 @@ phpstan:reviewdog:
   # This list replaces the cache from extends, so it also names .vendor_cache.
   cache:
     - !reference [.vendor_cache, cache]
-    - key: "phpstan-$CI_COMMIT_REF_SLUG"
-      paths:
-        - .phpstan-cache/
+    - !reference [.phpstan_cache, cache]
   script:
     - |
       echo "PHPStan: Starting.."

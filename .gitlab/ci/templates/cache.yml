@@ -1,4 +1,11 @@
 ##
+# Every cache key also uses the files in .gitlab/ci/. A change to the CI, for
+# example to an image, then starts with empty caches. Add `.gitlab/ci/**/*` to
+# the key files of each new cache. GitLab allows only two key files, so use one
+# pattern for the other files.
+##
+
+##
 # Use `--prefer-offline` in a job that extends this template. Then npm
 # downloads only the package files that are not in the cache.
 ##
@@ -9,6 +16,7 @@
     key:
       files:
         - react/package-lock.json
+        - .gitlab/ci/**/*
     paths:
       - .npm/
 # --- End of .npm_cache
@@ -22,6 +30,7 @@
       prefix: react-build
       files:
         - react/**/*
+        - .gitlab/ci/**/*
     paths:
       - react/build/
 # --- End of .react_build_cache
@@ -36,9 +45,35 @@
     key:
       prefix: vendor
       files:
-        - composer.*
-        - composer-scoped.*
+        - composer*
+        - .gitlab/ci/**/*
     paths:
       - vendor/
     policy: pull
 # --- End of .vendor_cache
+
+##
+# Each branch has its own PHPCS result cache.
+##
+.phpcs_cache:
+  cache:
+    key:
+      prefix: phpcs-$CI_COMMIT_REF_SLUG
+      files:
+        - .gitlab/ci/**/*
+    paths:
+      - .phpcs-cache
+# --- End of .phpcs_cache
+
+##
+# Each branch has its own PHPStan result cache.
+##
+.phpstan_cache:
+  cache:
+    key:
+      prefix: phpstan-$CI_COMMIT_REF_SLUG
+      files:
+        - .gitlab/ci/**/*
+    paths:
+      - .phpstan-cache/
+# --- End of .phpstan_cache
