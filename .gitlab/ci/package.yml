@@ -77,7 +77,8 @@ create_release:
 #
 # The current plugin folder on the server moves to
 # wp-content/plugins-backup/$PLUGIN_SLUG/ first. The job fails when one of the
-# CI/CD variables below is not set. It is manual and optional.
+# CI/CD variables below is not set. It is manual and optional. A new pipeline
+# does not stop this job, so the upload does not stop halfway.
 #
 # @needs create_release Gives the plugin folder as an artifact.
 # @variable SSH_PRIVATE_KEY Base64-encoded private SSH key.
@@ -88,7 +89,6 @@ create_release:
 upload_translations:
   stage: package
   image: alpine:3.20
-  # Do not stop the upload halfway
   interruptible: false
   needs:
     - job: create_release
