@@ -54,6 +54,9 @@
       - vendor/
 # --- End of .vendor_cache
 
+##
+# PHPCS checks again only the files that changed.
+##
 .phpcs_cache:
   cache:
     key:
@@ -64,6 +67,9 @@
       - .phpcs-cache
 # --- End of .phpcs_cache
 
+##
+# PHPStan analyses again only the changed files and the files that use them.
+##
 .phpstan_cache:
   cache:
     key:
@@ -74,6 +80,9 @@
       - .phpstan-cache/
 # --- End of .phpstan_cache
 
+##
+# PHPMD checks again only the files with changed content.
+##
 .phpmd_cache:
   cache:
     key:
