@@ -1,4 +1,10 @@
 ##
+# GitLab makes each cache key from the exact content of its key files. A job in
+# any branch or MR gets a cache only when these files are exactly the same.
+# Otherwise it gets a different cache, or an empty one. For example, two MRs
+# with the same Composer files and the same .gitlab/ci/ files get the same
+# vendor/. A branch name in the key prefix gives each branch its own cache.
+#
 # Every cache key also uses the files in .gitlab/ci/. A change to the CI, for
 # example to an image, then starts with empty caches. Add `.gitlab/ci/**/*` to
 # the key files of each new cache. GitLab allows only two key files, so use one
@@ -51,9 +57,6 @@
       - vendor/
 # --- End of .vendor_cache
 
-##
-# Each branch has its own PHPCS result cache.
-##
 .phpcs_cache:
   cache:
     key:
@@ -64,9 +67,6 @@
       - .phpcs-cache
 # --- End of .phpcs_cache
 
-##
-# Each branch has its own PHPStan result cache.
-##
 .phpstan_cache:
   cache:
     key:
@@ -77,9 +77,6 @@
       - .phpstan-cache/
 # --- End of .phpstan_cache
 
-##
-# Each branch has its own PHPMD result cache.
-##
 .phpmd_cache:
   cache:
     key:
