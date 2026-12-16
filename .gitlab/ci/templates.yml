@@ -82,6 +82,22 @@
 # --- End of .npm_cache
 
 ##
+# Keeps the React build in react/build/ until a file in react/ changes.
+#
+# The cache key is a hash of the content of the files in react/. A job that
+# extends this template gets the React build of the same react/ files.
+##
+.react_build_cache:
+  cache:
+    key:
+      prefix: react-build
+      files:
+        - react/**/*
+    paths:
+      - react/build/
+# --- End of .react_build_cache
+
+##
 # Base for a static check that posts its findings as inline MR comments.
 #
 # The job sets REVIEWDOG_NAME (the label on the comments) and

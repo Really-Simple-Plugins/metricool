@@ -185,10 +185,12 @@ phpmd:reviewdog:
 # Fails when the React app in react/ does not build (`tsc -b && vite build`).
 #
 # Without this job, a TypeScript or build error shows only in the manual
-# release job. The E2E jobs use the build from the artifact.
+# release job. The E2E jobs use the build from the artifact. When the cache has
+# the build of the current react/ files, the job uses that build.
 #
 # @uses .mr_rules Merge request pipelines only.
 # @uses .npm_cache Keeps the npm download cache.
+# @uses .react_build_cache Keeps the React build.
 # @artifacts react/build/ The React build, kept 1 day.
 ##
 react:build:
@@ -196,11 +198,18 @@ react:build:
   extends:
     - .mr_rules
     - .npm_cache
+    - .react_build_cache
   image: node:22-bookworm
   script:
     - cd react
-    - npm ci --prefer-offline --no-audit --no-fund
-    - npm run build
+    - |
+      if [ ! -d build ]; then
+        npm ci --prefer-offline --no-audit --no-fund
+        npm run build
+      fi
+  cache:
+    - !reference [.npm_cache, cache]
+    - !reference [.react_build_cache, cache]
   artifacts:
     expire_in: 1 day
     paths:
