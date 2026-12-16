@@ -10,7 +10,6 @@ import { wp } from '../utils/wp-cli';
  */
 setup('configure E2E site', async ({ request }) => {
     await setup.step('configure site settings and permalinks', () => {
-        wp('option', 'update', 'blogname', 'Metricool E2E');
         wp('option', 'update', 'timezone_string', 'Europe/Amsterdam');
         wp('option', 'update', 'date_format', 'Y-m-d');
         wp('rewrite', 'structure', '/%postname%/', '--hard');
