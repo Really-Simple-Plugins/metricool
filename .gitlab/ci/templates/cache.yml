@@ -37,8 +37,8 @@
 # --- End of .react_build_cache
 
 ##
-# All branches share this cache. A job that installs vendor/ also saves it. Do
-# not extend this template in a job that changes vendor/.
+# A job that installs vendor/ also saves it. Do not extend this template in a
+# job that changes vendor/.
 ##
 .vendor_cache:
   cache:
