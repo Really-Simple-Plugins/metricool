@@ -1,7 +1,7 @@
 ##
-# A job that extends this template sets REVIEWDOG_NAME (the label on the
-# comments) and CHECKSTYLE_REPORT. Its script ends with
-# `!reference [.reviewdog_submit, script]`.
+# Use this template if a check posts its findings as MR comments. Set
+# REVIEWDOG_NAME (the label on the comments) and CHECKSTYLE_REPORT in the job.
+# End the script with `!reference [.reviewdog_submit, script]`.
 #
 # @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Posts the comments.
 ##

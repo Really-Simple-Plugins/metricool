@@ -1,5 +1,5 @@
 ##
-# Use `!reference [.composer_install, script]` to install Composer in a script.
+# Use `!reference [.composer_install, script]` if you use Composer in a script.
 ##
 .composer_install:
   script:
