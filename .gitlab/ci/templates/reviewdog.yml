@@ -30,9 +30,12 @@
       # A tool that stops with an error writes no report, or an incomplete one
       grep -q '</checkstyle>' "$CHECKSTYLE_REPORT" || { echo "$REVIEWDOG_NAME did not write a complete report. See the error above."; exit 1; }
 
-      # Install git, because reviewdog runs git diff to find the changed lines
-      apt-get update -qq
-      apt-get install -yqq --no-install-recommends git > /dev/null
+      # Install git, because reviewdog runs git diff to find the changed lines.
+      # .php_setup already installs git when vendor/ is not in the cache.
+      if ! command -v git > /dev/null; then
+        apt-get update -qq
+        apt-get install -yqq --no-install-recommends git > /dev/null
+      fi
 
       # Install reviewdog $REVIEWDOG_VERSION
       curl -sSfL "https://raw.githubusercontent.com/reviewdog/reviewdog/$REVIEWDOG_VERSION/install.sh" | sh -s -- -b /usr/local/bin "$REVIEWDOG_VERSION" >/dev/null
