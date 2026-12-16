@@ -5,8 +5,8 @@
   "scripts": {
     "test": "playwright test",
     "typecheck": "tsc --noEmit",
-    "docker": "docker compose -f local/compose.yml run --rm --build e2e",
-    "docker:down": "docker compose -f local/compose.yml down -v"
+    "docker": "docker compose --env-file .env -f local/compose.yml run --rm --build e2e",
+    "docker:down": "docker compose --env-file .env -f local/compose.yml down -v"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
