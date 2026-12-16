@@ -79,17 +79,19 @@ phpunit:integration:
 # The runners do not allow Docker in Docker. Apache and PHP-FPM run inside the
 # Playwright job container against the MariaDB service. The matrix tests PHP 8.2
 # with the latest WordPress and PHP 7.4 with the minimum WordPress version. The
-# job is manual and optional so it does not block merges. With `needs: []` the
-# job starts without waiting for the static stage.
+# job is manual and optional so it does not block merges. The plugin uses the
+# React build of the react:build job. The job waits only for react:build.
 #
 # @uses .composer_install Installs Composer to build the scoped dependencies.
 # @uses .manual_mr_rules Manual job in merge request pipelines only.
 # @uses .npm_cache Keeps the npm download cache.
+# @uses react:build (.gitlab/ci/static.yml) The React build in react/build/.
 # @artifacts tests/e2e/artifacts/ (7 days).
 ##
 playwright:e2e:
   stage: test
-  needs: []
+  needs:
+    - react:build
   extends:
     - .manual_mr_rules
     - .npm_cache
@@ -114,7 +116,6 @@ playwright:e2e:
     - command -v "php$COMPOSER_PHP_VERSION" > /dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -yqq --no-install-recommends "php$COMPOSER_PHP_VERSION-cli" "php$COMPOSER_PHP_VERSION-mbstring" "php$COMPOSER_PHP_VERSION-xml" > /dev/null
     - !reference [.composer_install, script]
   script:
-    - (cd react && npm ci && npm run build)
     # Mirror create_release: build scoped dependencies on COMPOSER_PHP_VERSION, then strip dev packages.
     - php${COMPOSER_PHP_VERSION} /usr/local/bin/composer install --no-interaction --no-progress --prefer-dist --quiet
     - test -f vendor/_scoped/scoper-autoload.php
