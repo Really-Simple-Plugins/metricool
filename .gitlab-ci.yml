@@ -8,7 +8,8 @@ variables:
   PLUGIN_SLUG: "metricool"
   # PLUGIN_SLUG: $CI_PROJECT_NAME
 
-# A push to the branch of an MR gives only the MR pipeline, not a second branch pipeline.
+# With these default workflow rules we make sure that a push to the branch of an
+# MR gives only the MR pipeline, not a second branch pipeline.
 workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
