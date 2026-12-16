@@ -40,6 +40,8 @@ phpunit:unit:
 #
 # @uses .php_setup PHP, Composer and the project dependencies.
 # @uses .manual_mr_rules Manual job in merge request pipelines only.
+# @artifacts junit-integration.xml (7 days). The JUnit report for the MR Tests
+#            tab, also when a test fails.
 ##
 phpunit:integration:
   stage: test
@@ -83,7 +85,12 @@ phpunit:integration:
     # Install the test library for the same WordPress version, without scoping (--no-plugins)
     - composer require --dev --no-plugins --no-interaction --no-progress --quiet -W "wp-phpunit/wp-phpunit:$WP_PHPUNIT_VERSION"
     # Run the tests
-    - vendor/bin/phpunit -c phpunit-integration.xml.dist
+    - vendor/bin/phpunit -c phpunit-integration.xml.dist --log-junit junit-integration.xml
+  artifacts:
+    when: always
+    expire_in: 7 days
+    reports:
+      junit: junit-integration.xml
 # --- End of phpunit:integration
 
 ##
