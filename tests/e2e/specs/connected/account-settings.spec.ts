@@ -15,6 +15,7 @@ test('an administrator saves the account settings', async ({ page }) => {
         expectedChecked = !(await alternativeEmailSwitch.isChecked());
 
         await alternativeEmailSwitch.click();
+        await expect(alternativeEmailSwitch).toBeChecked({ checked: expectedChecked });
     });
 
     await test.step('save account settings', async () => {
