@@ -51,6 +51,7 @@ phpcs:reviewdog:
   variables:
     REVIEWDOG_NAME: "PHPCS"
     CHECKSTYLE_REPORT: "phpcs-checkstyle.xml"
+  # A cache list replaces the cache of the templates. The list names each cache.
   cache:
     - !reference [.vendor_cache, cache]
     - key: "phpcs-$CI_COMMIT_REF_SLUG"
@@ -100,6 +101,7 @@ phpstan:reviewdog:
   variables:
     REVIEWDOG_NAME: "PHPStan"
     CHECKSTYLE_REPORT: "phpstan-checkstyle.xml"
+  # A cache list replaces the cache of the templates. The list names each cache.
   cache:
     - !reference [.vendor_cache, cache]
     - key: "phpstan-$CI_COMMIT_REF_SLUG"
@@ -193,11 +195,13 @@ react:build:
   image: node:22-bookworm
   script:
     - cd react
+    # Only the cache gives react/build/
     - |
       if [ ! -d build ]; then
         npm ci --prefer-offline --no-audit --no-fund
         npm run build
       fi
+  # A cache list replaces the cache of the templates. The list names each cache.
   cache:
     - !reference [.npm_cache, cache]
     - !reference [.react_build_cache, cache]

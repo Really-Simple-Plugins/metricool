@@ -14,7 +14,7 @@
 # --- End of .npm_cache
 
 ##
-# A job that extends this template gets the React build of the same react/ files.
+# A job that extends this template gets the React build of the current react/ files.
 ##
 .react_build_cache:
   cache:
