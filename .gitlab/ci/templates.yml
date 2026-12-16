@@ -37,27 +37,25 @@
 ##
 # PHP 8.2 image with Composer and the project dependencies.
 #
-# Composer extracts the packages with unzip. The vendor/ folder is cached for
-# each branch.
+# Composer extracts the packages with unzip. When vendor/ is already there, for
+# example from a cache, the job does not install the OS packages and the PHP
+# packages again.
 #
 # @uses .composer_install Installs Composer.
 ##
 .php_setup:
   image: php:8.2-cli
   before_script:
-    # OS deps for Composer (needed for dist/source installs)
-    - apt-get update -qq
-    - apt-get install -yqq --no-install-recommends git unzip > /dev/null
-
     # Composer (verified install)
     - !reference [.composer_install, script]
 
-    # Install PHP deps (fast & deterministic with lock file from repo)
-    - composer install --no-interaction --no-progress --prefer-dist --quiet
-  cache:
-    key: "$CI_COMMIT_REF_SLUG-composer"
-    paths:
-      - vendor/
+    # OS deps for Composer and the PHP deps from the lock file, only when vendor/ is missing
+    - |
+      if [ ! -d vendor ]; then
+        apt-get update -qq
+        apt-get install -yqq --no-install-recommends git unzip > /dev/null
+        composer install --no-interaction --no-progress --prefer-dist --quiet
+      fi
 # --- End of .php_setup
 
 ##
@@ -98,6 +96,27 @@
 # --- End of .react_build_cache
 
 ##
+# Gets vendor/ from the cache until composer.lock or composer-scoped.lock
+# changes.
+#
+# vendor/ contains the installed and the scoped packages. All branches share the
+# cache. A job that extends this template only reads the cache. Set
+# `cache: policy: pull-push` in the one job that saves vendor/ after a cache
+# miss. Do not save vendor/ from a job that changes it.
+##
+.vendor_cache:
+  cache:
+    key:
+      prefix: vendor
+      files:
+        - composer.lock
+        - composer-scoped.lock
+    paths:
+      - vendor/
+    policy: pull
+# --- End of .vendor_cache
+
+##
 # Base for a static check that posts its findings as inline MR comments.
 #
 # The job sets REVIEWDOG_NAME (the label on the comments) and
@@ -106,12 +125,14 @@
 # job fails.
 #
 # @uses .php_setup PHP, Composer and the project dependencies.
+# @uses .vendor_cache Gets vendor/ from the cache.
 # @uses .mr_rules Merge request pipelines only.
 # @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Posts the comments.
 ##
 .reviewdog_setup:
   extends:
     - .php_setup
+    - .vendor_cache
     - .mr_rules
   artifacts:
     when: always

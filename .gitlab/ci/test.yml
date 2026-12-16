@@ -3,9 +3,11 @@
 #
 # The tests mock the WordPress functions with Brain Monkey, so the job needs
 # no WordPress and no database. The job is required: a failed test fails the
-# pipeline. With `needs: []` the job does not wait for the static stage.
+# pipeline. With `needs: []` the job does not wait for the static stage. After
+# a cache miss, the job saves vendor/ in the cache (.vendor_cache).
 #
 # @uses .php_setup PHP, Composer and the project dependencies.
+# @uses .vendor_cache Gets vendor/ from the cache.
 # @uses .mr_rules Merge request pipelines only.
 ##
 phpunit:unit:
@@ -13,7 +15,10 @@ phpunit:unit:
   needs: []
   extends:
     - .php_setup
+    - .vendor_cache
     - .mr_rules
+  cache:
+    policy: pull-push
   script:
     - vendor/bin/phpunit --testsuite unit
 # --- End of phpunit:unit
