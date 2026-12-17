@@ -2,7 +2,7 @@ import { expect, type Page } from '@playwright/test';
 
 /**
  * Opens the Metricool page through the admin menu, so the test also covers the
- * menu item.
+ * menu item. Use this instead of `page.goto()` to the Metricool page.
  */
 export const openMetricoolPage = async (page: Page): Promise<void> => {
     await page.goto('/wp-admin/');
@@ -11,8 +11,9 @@ export const openMetricoolPage = async (page: Page): Promise<void> => {
 };
 
 /**
- * Opens the account settings through the app navigation. Requires a connected
- * Metricool account: the app shows its header only after the onboarding.
+ * Opens the account settings through the app navigation. Use this in connected
+ * specs. It requires a connected Metricool account, because the app shows its
+ * header only after the onboarding.
  */
 export const openAccountSettings = async (page: Page): Promise<void> => {
     await openMetricoolPage(page);
