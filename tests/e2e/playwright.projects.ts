@@ -3,6 +3,8 @@ import type { Project } from '@playwright/test';
 /**
  * A group of tests with its own settings. Playwright calls a group a project.
  * The name is required, so other groups can refer to it in `dependencies`.
+ *
+ * @see https://playwright.dev/docs/test-projects
  */
 type TestGroup = Project & { name: string };
 
