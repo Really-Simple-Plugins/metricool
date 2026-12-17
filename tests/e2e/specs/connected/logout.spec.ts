@@ -2,6 +2,10 @@ import { expect, test } from '../../fixtures/fixtures';
 import { openAccountSettings } from '../../utils/navigation';
 import { hasOption } from '../../utils/wp-cli';
 
+/**
+ * Proves that logging out removes the Metricool options from WordPress. Runs as
+ * the last connected spec, because it ends the connection.
+ */
 test('an administrator logs out of Metricool', async ({ page }) => {
     await test.step('sign out from account settings', async () => {
         await openAccountSettings(page);
