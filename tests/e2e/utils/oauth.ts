@@ -37,7 +37,8 @@ const waitForEmailVerificationStep = async (
 /**
  * Waits until Metricool OAuth sends the browser back to WordPress. Fails at
  * once with a clear message when Metricool asks for an email verification code,
- * instead of after a navigation timeout.
+ * instead of after a navigation timeout. Use this after a test submits the
+ * Metricool login form.
  *
  * @param targetPath WordPress pathname after the OAuth callback, for example
  *                   `/wp-admin/admin.php`.
