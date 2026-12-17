@@ -1,4 +1,5 @@
 import { expect, test } from '../../fixtures/fixtures';
+import { openAccountSettings } from '../../utils/navigation';
 import { hasOption } from '../../utils/wp-cli';
 
 /**
@@ -8,7 +9,7 @@ import { hasOption } from '../../utils/wp-cli';
  */
 test('an administrator logs out of Metricool', async ({ page }) => {
     await test.step('sign out from account settings', async () => {
-        await page.goto('/wp-admin/admin.php?page=metricool#/settings/account');
+        await openAccountSettings(page);
         await page.locator('#sign-out').getByRole('button').click();
 
         await expect(page.locator('#onboarding-form button[type="submit"]')).toBeVisible();
