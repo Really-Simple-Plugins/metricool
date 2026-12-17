@@ -68,4 +68,10 @@ const logout: TestGroup = {
  * All test groups. A group starts only when the groups in its `dependencies`
  * have passed, so the order of this list does not set the run order.
  */
-export const testGroups: TestGroup[] = [siteSetup, notConnected, signIn, connected, logout];
+export const testGroups: TestGroup[] = [
+    siteSetup,
+    notConnected,
+    signIn,
+    connected,
+    logout,
+];
