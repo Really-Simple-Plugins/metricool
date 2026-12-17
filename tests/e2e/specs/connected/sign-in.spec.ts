@@ -6,8 +6,11 @@ import { waitForMetricoolOAuthReturn } from '../../utils/oauth';
 import { getOption } from '../../utils/wp-cli';
 
 /**
- * Connects the site to the Metricool test account. The other connected specs
- * run after this spec and use this connection.
+ * Proves that an administrator can sign in on Metricool with OAuth, store the
+ * account options in WordPress, connect a brand, and see the dashboard with its
+ * Metricool data.
+ *
+ * The other connected specs run after this spec and use this connection.
  */
 test('an administrator connects Metricool with OAuth and sees the dashboard', async ({ page, baseURL }) => {
     const apiTimeoutMs = 30_000;
