@@ -2,6 +2,7 @@ import { execFileSync as runCommand } from 'node:child_process';
 
 /**
  * Runs a WP-CLI command on the E2E site, for example `wp('option', 'get', 'home')`.
+ * Use this for site setup, not for steps that a user does in the browser.
  *
  * @param args WP-CLI arguments, without the leading `wp`.
  * @returns The trimmed stdout of WP-CLI.
@@ -11,7 +12,8 @@ export const wp = (...args: string[]): string => {
 };
 
 /**
- * Reads a WordPress option with `get_option()`.
+ * Reads a WordPress option with `get_option()`. Use this to check a value that
+ * the plugin stored. For secret options, use {@link hasOption}.
  *
  * @param option WordPress option name.
  * @returns The decoded option value, or `false` when the option does not exist.
