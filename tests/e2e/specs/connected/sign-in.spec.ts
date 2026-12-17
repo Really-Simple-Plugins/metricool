@@ -5,11 +5,6 @@ import { openMetricoolPage } from '../../utils/navigation';
 import { waitForMetricoolOAuthReturn } from '../../utils/oauth';
 import { getOption } from '../../utils/wp-cli';
 
-/**
- * Proves that an administrator can sign in on Metricool with OAuth, store the
- * account options in WordPress, connect a brand, and see the dashboard with its
- * Metricool data.
- */
 test('an administrator connects Metricool with OAuth and sees the dashboard', async ({ page, baseURL }) => {
     const apiTimeoutMs = 30_000;
     const metricoolPagePath = new URL('/wp-admin/admin.php', baseURL).pathname;
