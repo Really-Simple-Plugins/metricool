@@ -1,13 +1,8 @@
 import { expect, type Page } from '@playwright/test';
 
 /**
- * Opens the Metricool page the way an administrator does: from the WordPress
- * dashboard through the "Metricool" item in the admin menu.
- *
- * Use this instead of `page.goto()` to the Metricool page, so the test also
- * proves that the admin menu item exists and links to the app.
- *
- * @param page Playwright page instance with an authenticated session.
+ * Opens the Metricool page through the admin menu, so the test also covers the
+ * menu item.
  */
 export const openMetricoolPage = async (page: Page): Promise<void> => {
     await page.goto('/wp-admin/');
@@ -16,13 +11,8 @@ export const openMetricoolPage = async (page: Page): Promise<void> => {
 };
 
 /**
- * Opens the Metricool account settings through the app navigation: the
- * "Settings" tab in the app header, then "Account Settings" in the settings menu.
- *
- * Requires a connected Metricool account, because the app shows the header
- * only after the onboarding.
- *
- * @param page Playwright page instance with an authenticated session.
+ * Requires a connected Metricool account: the app shows its header only after
+ * the onboarding.
  */
 export const openAccountSettings = async (page: Page): Promise<void> => {
     await openMetricoolPage(page);
