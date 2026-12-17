@@ -1,14 +1,16 @@
 import type { Project } from '@playwright/test';
 
 /**
- * The Playwright projects and their run order.
+ * Groups of tests with their own settings and run order. Playwright calls a
+ * group a project. A group starts only when the groups in its `dependencies`
+ * have passed.
  *
  * The connected specs share one Metricool connection: "sign in" makes it,
  * "connected" uses it, and "logout" ends it, so logout runs last. A retry
- * cannot restart from a fresh site, so retries are off for these projects.
+ * cannot restart from a fresh site, so retries are off for these groups.
  * Traces are off on sign in, so they do not store the login.
  */
-export const projects: Project[] = [
+export const testGroups: Project[] = [
     {
         name: 'site setup',
         testDir: './fixtures',

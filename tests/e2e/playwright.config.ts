@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { projects } from './projects';
+import { testGroups } from './playwright.projects';
 import { getEnv } from './utils/env';
 
 const TEST_TIMEOUT_MS = 60_000;
@@ -38,5 +38,5 @@ export default defineConfig({
         video: 'retain-on-failure',
         trace: 'retain-on-failure',
     },
-    projects,
+    projects: testGroups,
 });
