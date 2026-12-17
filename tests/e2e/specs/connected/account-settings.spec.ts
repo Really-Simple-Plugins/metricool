@@ -1,10 +1,6 @@
 import { expect, test } from '../../fixtures/fixtures';
 import { openAccountSettings } from '../../utils/navigation';
 
-/**
- * Proves that changing an account setting enables the save button, sends a
- * successful settings save request, and keeps the updated value after a reload.
- */
 test('an administrator saves the account settings', async ({ page }) => {
     const apiTimeoutMs = 30_000;
     const alternativeEmailSwitch = page.locator('#send-to-alternative-email-field').getByRole('switch');
