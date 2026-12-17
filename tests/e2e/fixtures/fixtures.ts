@@ -11,7 +11,8 @@ type TestFixtures = {
  * Base test case with an unauthenticated browser session.
  */
 export const testAsGuest = playwrightTest.extend<TestFixtures>({
-    // Fail the test if PHP writes to wp-content/debug.log.
+    // Fail the test if PHP writes to wp-content/debug.log. All tests share the log, so empty it
+    // after each test.
     failOnDebugLog: [
         async ({}, use) => {
             await use();
