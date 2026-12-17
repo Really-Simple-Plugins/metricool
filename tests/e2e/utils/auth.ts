@@ -21,12 +21,17 @@ export const getLoginCredentials = (role: AuthenticatedRole): Credentials => {
 };
 
 /**
- * Pass the path to Playwright's `storageState` option to load the saved session.
+ * Returns the file of a role's saved session. Pass it to Playwright's
+ * `storageState` option to start a test signed in as that role.
  */
 export const getSavedSessionPath = (role: AuthenticatedRole): string => {
     return urlToFilePath(new URL(`../.auth/${role}.json`, import.meta.url));
 };
 
+/**
+ * Saves a session from {@link signInToWordPress}, so tests can start signed in
+ * without the login form.
+ */
 export const saveAuthenticatedSession = (session: AuthenticatedSession, role: AuthenticatedRole): void => {
     const sessionPath = getSavedSessionPath(role);
     makeDirectory(directoryOf(sessionPath), { recursive: true });
@@ -34,7 +39,8 @@ export const saveAuthenticatedSession = (session: AuthenticatedSession, role: Au
 };
 
 /**
- * Uses the login form, so WordPress runs its login hooks and sets the cookies.
+ * Signs in as a role and returns the session. Uses the login form, so WordPress
+ * runs its login hooks and sets the cookies.
  */
 export const signInToWordPress = async (page: Page, role: AuthenticatedRole): Promise<AuthenticatedSession> => {
     const { user, password } = getLoginCredentials(role);
