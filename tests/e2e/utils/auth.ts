@@ -9,7 +9,8 @@ export type Credentials = { user: string; password: string };
 export type AuthenticatedSession = Awaited<ReturnType<BrowserContext['storageState']>>;
 
 /**
- * Reads `<ROLE>_USER` and `<ROLE>_PASSWORD` from the E2E environment.
+ * Reads `<ROLE>_USER` and `<ROLE>_PASSWORD` from the E2E environment. Use this
+ * when a test fills the WordPress login form itself.
  */
 export const getLoginCredentials = (role: AuthenticatedRole): Credentials => {
     const prefix = role.toUpperCase();
@@ -21,8 +22,9 @@ export const getLoginCredentials = (role: AuthenticatedRole): Credentials => {
 };
 
 /**
- * Returns the file of a role's saved session. Pass it to Playwright's
- * `storageState` option to start a test signed in as that role.
+ * Returns the file of a role's saved session. Use this in a fixture that starts
+ * signed in as a role: pass it to Playwright's `storageState` option, as `test`
+ * and `testAsEditor` do.
  */
 export const getSavedSessionPath = (role: AuthenticatedRole): string => {
     return urlToFilePath(new URL(`../.auth/${role}.json`, import.meta.url));
@@ -30,7 +32,7 @@ export const getSavedSessionPath = (role: AuthenticatedRole): string => {
 
 /**
  * Saves a session from {@link signInToWordPress}, so tests can start signed in
- * without the login form.
+ * without the login form. Use this only in `site.setup.ts`.
  */
 export const saveAuthenticatedSession = (session: AuthenticatedSession, role: AuthenticatedRole): void => {
     const sessionPath = getSavedSessionPath(role);
@@ -40,7 +42,8 @@ export const saveAuthenticatedSession = (session: AuthenticatedSession, role: Au
 
 /**
  * Signs in as a role and returns the session. Uses the login form, so WordPress
- * runs its login hooks and sets the cookies.
+ * runs its login hooks and sets the cookies. Use this to save a session in
+ * `site.setup.ts`. Specs start signed in through the fixtures.
  */
 export const signInToWordPress = async (page: Page, role: AuthenticatedRole): Promise<AuthenticatedSession> => {
     const { user, password } = getLoginCredentials(role);
