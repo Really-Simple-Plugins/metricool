@@ -1,4 +1,5 @@
 import { expect, test } from '../../fixtures/fixtures';
+import { openAccountSettings } from '../../utils/navigation';
 
 /**
  * Proves that changing an account setting enables the save button, sends a
@@ -10,7 +11,7 @@ test('an administrator saves the account settings', async ({ page }) => {
     let expectedChecked = true;
 
     await test.step('toggle alternative email', async () => {
-        await page.goto('/wp-admin/admin.php?page=metricool#/settings/account');
+        await openAccountSettings(page);
         await expect(alternativeEmailSwitch).toBeVisible({ timeout: apiTimeoutMs });
         expectedChecked = !(await alternativeEmailSwitch.isChecked());
 
