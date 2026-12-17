@@ -4,6 +4,9 @@ const DEFAULT_OAUTH_TIMEOUT_MS = 30_000;
 
 type OAuthOutcome = 'returned-to-wordpress' | 'email-verification-required';
 
+/**
+ * Waits until Metricool sends the browser back to WordPress.
+ */
 const waitForWordPressReturn = async (
     page: Page,
     targetPath: string,
@@ -15,8 +18,9 @@ const waitForWordPressReturn = async (
 };
 
 /**
- * The step keys of the Metricool login stepper are not translated. The stepper
- * header can be hidden with CSS, so this waits until the step is attached.
+ * Waits until Metricool asks for an email verification code. The step keys of
+ * the login stepper are not translated, and the stepper header can be hidden
+ * with CSS, so this waits until the step is attached.
  */
 const waitForEmailVerificationStep = async (
     page: Page,
@@ -31,8 +35,9 @@ const waitForEmailVerificationStep = async (
 };
 
 /**
- * Fails at once with a clear message when Metricool asks for an email
- * verification code, instead of after a navigation timeout.
+ * Waits until Metricool OAuth sends the browser back to WordPress. Fails at
+ * once with a clear message when Metricool asks for an email verification code,
+ * instead of after a navigation timeout.
  *
  * @param targetPath WordPress pathname after the OAuth callback, for example
  *                   `/wp-admin/admin.php`.
