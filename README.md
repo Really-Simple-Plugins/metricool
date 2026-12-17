@@ -119,7 +119,7 @@ cd tests/e2e
 npm run docker
 ```
 
-Docker Compose uses `tests/e2e/local/` to start MariaDB, build a cached image with Apache and PHP-FPM (`scripts/install-server.sh`) and run `scripts/run-e2e.sh` (which starts WordPress via `scripts/start-wordpress.sh`, syncs E2E dependencies and runs `npm test`). Reports are saved in `tests/e2e/artifacts/`. Run `npm run typecheck` to check TypeScript types, and stop MariaDB with `npm run docker:down`.
+This starts MariaDB and a fresh WordPress site in Docker, and runs all specs. Reports are saved in `tests/e2e/artifacts/`. Run `npm run typecheck` to check TypeScript types, and stop MariaDB with `npm run docker:down`.
 
 Use environment variables to override the defaults in `tests/e2e/.env`:
 
