@@ -1,6 +1,8 @@
 import { execFileSync as runCommand } from 'node:child_process';
 
 /**
+ * Runs a WP-CLI command on the E2E site, for example `wp('option', 'get', 'home')`.
+ *
  * @returns The trimmed stdout of WP-CLI.
  */
 export const wp = (...args: string[]): string => {
@@ -8,6 +10,8 @@ export const wp = (...args: string[]): string => {
 };
 
 /**
+ * Reads a WordPress option with `get_option()`.
+ *
  * @returns The decoded option value, or `false` when the option does not exist.
  */
 export const getOption = (option: string): unknown => {
@@ -18,7 +22,8 @@ export const getOption = (option: string): unknown => {
 };
 
 /**
- * Use this for secret options, so the value does not show in logs or reports.
+ * Returns whether a WordPress option exists. Use this for secret options, so the
+ * value does not show in logs or reports.
  */
 export const hasOption = (option: string): boolean => {
     const php = `echo get_option(${JSON.stringify(option)}) === false ? 'false' : 'true';`;
