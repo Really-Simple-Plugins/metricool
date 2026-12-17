@@ -4,9 +4,6 @@ const DEFAULT_OAUTH_TIMEOUT_MS = 30_000;
 
 type OAuthOutcome = 'returned-to-wordpress' | 'email-verification-required';
 
-/**
- * Waits until Metricool redirects the browser back to the expected WordPress pathname.
- */
 const waitForWordPressReturn = async (
     page: Page,
     targetPath: string,
@@ -18,11 +15,8 @@ const waitForWordPressReturn = async (
 };
 
 /**
- * Waits until Metricool's login stepper activates the `emailVerification` step.
- *
- * Metricool renders a Vuetify stepper whose internal step keys (`login`, `2fa`,
- * `emailVerification`, `loginSuccess`) are not localized. The stepper header can
- * be hidden with CSS, so this waits for the active item to attach in the DOM.
+ * The step keys of the Metricool login stepper are not translated. The stepper
+ * header can be hidden with CSS, so this waits until the step is attached.
  */
 const waitForEmailVerificationStep = async (
     page: Page,
@@ -37,15 +31,11 @@ const waitForEmailVerificationStep = async (
 };
 
 /**
- * Waits for Metricool to complete OAuth and redirect back to WordPress.
+ * Fails at once with a clear message when Metricool asks for an email
+ * verification code, instead of after a navigation timeout.
  *
- * Races the WordPress callback redirect against Metricool's email verification
- * step so the test fails immediately with an actionable message instead of
- * waiting for a generic navigation timeout.
- *
- * @param page Playwright page instance currently on Metricool's login flow.
- * @param targetPath Expected WordPress pathname after the OAuth callback (for example `/wp-admin/admin.php`).
- * @param timeoutMs Maximum time to wait for the OAuth redirect in milliseconds.
+ * @param targetPath WordPress pathname after the OAuth callback, for example
+ *                   `/wp-admin/admin.php`.
  */
 export const waitForMetricoolOAuthReturn = async (
     page: Page,
