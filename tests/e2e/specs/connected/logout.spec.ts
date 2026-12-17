@@ -6,8 +6,6 @@ import { hasOption } from '../../utils/wp-cli';
  * Proves that signing out from Metricool in account settings disconnects the
  * account, clears Metricool options in WordPress, and returns the administrator
  * to the onboarding form.
- *
- * Runs as the last connected spec, because it ends the connection.
  */
 test('an administrator logs out of Metricool', async ({ page }) => {
     await test.step('sign out from account settings', async () => {
