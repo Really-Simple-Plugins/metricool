@@ -5,6 +5,10 @@ import { openMetricoolPage } from '../../utils/navigation';
 import { waitForMetricoolOAuthReturn } from '../../utils/oauth';
 import { getOption } from '../../utils/wp-cli';
 
+/**
+ * Connects the site to the Metricool test account. The other connected specs
+ * run after this spec and use this connection.
+ */
 test('an administrator connects Metricool with OAuth and sees the dashboard', async ({ page, baseURL }) => {
     const apiTimeoutMs = 30_000;
     const metricoolPagePath = new URL('/wp-admin/admin.php', baseURL).pathname;
