@@ -1,6 +1,7 @@
 import { expect, test } from '../../fixtures/fixtures';
 import { getEnv } from '../../utils/env';
 import { fillSecret } from '../../utils/forms';
+import { openMetricoolPage } from '../../utils/navigation';
 import { waitForMetricoolOAuthReturn } from '../../utils/oauth';
 import { getOption } from '../../utils/wp-cli';
 
@@ -11,11 +12,10 @@ import { getOption } from '../../utils/wp-cli';
  */
 test('an administrator connects Metricool with OAuth and sees the dashboard', async ({ page, baseURL }) => {
     const apiTimeoutMs = 30_000;
-    const metricoolPage = '/wp-admin/admin.php?page=metricool';
-    const metricoolPagePath = new URL(metricoolPage, baseURL).pathname;
+    const metricoolPagePath = new URL('/wp-admin/admin.php', baseURL).pathname;
 
     await test.step('start Metricool OAuth from onboarding', async () => {
-        await page.goto(metricoolPage);
+        await openMetricoolPage(page);
         await page.locator('#onboarding-form button[type="button"]:not([role="switch"])').click();
         await page.locator('#sign-in-step').getByRole('button').click();
         await page.waitForURL(/^https:\/\/app\.metricool\.com\//);
