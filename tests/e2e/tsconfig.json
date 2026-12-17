@@ -10,6 +10,7 @@
   },
   "include": [
     "playwright.config.ts",
+    "projects.ts",
     "fixtures/**/*.ts",
     "specs/**/*.ts",
     "utils/**/*.ts"
