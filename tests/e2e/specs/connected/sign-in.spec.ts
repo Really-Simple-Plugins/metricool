@@ -52,7 +52,7 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
     });
 
     await test.step('verify the dashboard shows the Metricool data', async () => {
-        // Each block shows a loading icon until Metricool returns its data. On an error, it shows an alert with a retry button.
+        // A block shows a loading icon while it loads, and an alert with a retry button on an error.
         for (const block of [page.locator('#website-analytics'), page.locator('#connected-accounts')]) {
             await expect(block).toBeVisible({ timeout: apiTimeoutMs });
             await expect(block.locator('.animate-spin')).toHaveCount(0, { timeout: apiTimeoutMs });
