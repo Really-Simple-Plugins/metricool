@@ -6,7 +6,8 @@ import { getOption } from '../../utils/wp-cli';
 
 /**
  * Proves that an administrator can sign in on Metricool with OAuth, store the
- * account options in WordPress, connect a brand, and reach the dashboard.
+ * account options in WordPress, connect a brand, and see the dashboard with its
+ * Metricool data.
  */
 test('an administrator connects Metricool with OAuth and sees the dashboard', async ({ page, baseURL }) => {
     const apiTimeoutMs = 30_000;
@@ -50,8 +51,13 @@ test('an administrator connects Metricool with OAuth and sees the dashboard', as
         expect(getOption('metricool_blog_id')).toBeTruthy();
     });
 
-    await test.step('verify the dashboard', async () => {
-        await expect(page.locator('#website-analytics')).toBeVisible({ timeout: apiTimeoutMs });
-        await expect(page.locator('#connected-accounts')).toBeVisible({ timeout: apiTimeoutMs });
+    await test.step('verify the dashboard shows the Metricool data', async () => {
+        // Each block shows a loading icon until Metricool returns its data. On an error, it shows an alert with a retry button.
+        for (const block of [page.locator('#website-analytics'), page.locator('#connected-accounts')]) {
+            await expect(block).toBeVisible({ timeout: apiTimeoutMs });
+            await expect(block.locator('.animate-spin')).toHaveCount(0, { timeout: apiTimeoutMs });
+            await expect(block.locator('[role="alert"] button')).toHaveCount(0);
+        }
+        await expect(page.locator('#connected-accounts .grid > *').first()).toBeVisible();
     });
 });
