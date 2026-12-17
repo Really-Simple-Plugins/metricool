@@ -38,11 +38,19 @@ setup('configure E2E site', async ({ request }) => {
     });
 });
 
+/**
+ * Signs in as the administrator once and saves the session for the `test`
+ * fixture.
+ */
 setup('save authenticated admin session', async ({ page }) => {
     const session = await signInToWordPress(page, 'admin');
     saveAuthenticatedSession(session, 'admin');
 });
 
+/**
+ * Signs in as the editor once and saves the session for the `testAsEditor`
+ * fixture.
+ */
 setup('save authenticated editor session', async ({ page }) => {
     const session = await signInToWordPress(page, 'editor');
     saveAuthenticatedSession(session, 'editor');
