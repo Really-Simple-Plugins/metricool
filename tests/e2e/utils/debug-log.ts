@@ -17,10 +17,8 @@ const getDebugLogPath = (): string => {
 
 /**
  * Reads the PHP debug log of the E2E site. A PHP notice does not break the page,
- * so the log is the only place where a test can see it.
- *
- * The `failOnDebugLog` fixture already fails a test on any log entry, so use
- * this only to check a specific entry.
+ * so the log is the only place where a test can see it. Use this to fail a test
+ * on PHP errors, or to check a specific entry.
  *
  * @returns The log, or an empty string when the file does not exist.
  */
@@ -35,10 +33,8 @@ export const readDebugLog = (): string => {
 
 /**
  * Empties the PHP debug log. All tests share one WordPress site and one log, so
- * without this, an entry from one test would also fail the tests after it.
- *
- * The `failOnDebugLog` fixture calls this after each test, so specs do not need
- * it.
+ * call this after each test, or an entry from one test also fails the tests
+ * after it.
  */
 export const clearDebugLog = (): void => {
     const debugLogPath = getDebugLogPath();
