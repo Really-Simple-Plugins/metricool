@@ -11,8 +11,8 @@ export const openMetricoolPage = async (page: Page): Promise<void> => {
 };
 
 /**
- * Requires a connected Metricool account: the app shows its header only after
- * the onboarding.
+ * Opens the account settings through the app navigation. Requires a connected
+ * Metricool account: the app shows its header only after the onboarding.
  */
 export const openAccountSettings = async (page: Page): Promise<void> => {
     await openMetricoolPage(page);
