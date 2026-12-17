@@ -1,6 +1,8 @@
 import { expect, type Locator } from '@playwright/test';
 
 /**
+ * Fills a password or token field without showing the value in the report.
+ *
  * Do not use `locator.fill()` for passwords or tokens: Playwright shows the
  * value in the report step title (`Fill "<value>"`), also with `trace: 'off'`.
  */
