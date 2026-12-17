@@ -151,7 +151,7 @@ Specs share one WordPress site and run in project order:
 1. `tests/e2e/specs/` — specs that run before the site is connected to Metricool (for example onboarding and permissions).
 2. `tests/e2e/specs/connected/` — specs that require a connected Metricool account. Playwright connects the site first, runs every spec in this directory, and logs out last. Place new feature specs here when they expect an active Metricool connection.
 
-Specs act like a user: they open screens through the WordPress admin menu and the app navigation, and click buttons and links. Use the helpers in `tests/e2e/utils/navigation.ts` (for example `openMetricoolPage()`) instead of `page.goto()` to a deep URL. Use `page.goto()` or `page.request` only when the test checks direct URL access, and WP-CLI only for site setup and to read stored data.
+Specs click through the admin menu and the app like a user, with the helpers in `tests/e2e/utils/navigation.ts`. Use `page.goto()` to a deep URL only when the test checks direct access.
 
 #### GitLab CI
 
