@@ -4,9 +4,8 @@ import { getEnv } from '../utils/env';
 import { wp } from '../utils/wp-cli';
 
 /**
- * Configures the shared E2E WordPress baseline before test projects run.
- * Add site-level setup steps here (settings, plugin activation, seed content)
- * so individual specs stay focused and isolated.
+ * Configures the shared E2E WordPress site: settings, plugin activation and
+ * seed content. Add site-level setup steps here, so specs stay focused.
  */
 setup('configure E2E site', async ({ request }) => {
     await setup.step('configure site settings and permalinks', () => {
@@ -39,8 +38,8 @@ setup('configure E2E site', async ({ request }) => {
 });
 
 /**
- * Signs in as the administrator once and saves the session for the `test`
- * fixture.
+ * Signs in as the administrator and saves the session, so tests can start
+ * signed in.
  */
 setup('save authenticated admin session', async ({ page }) => {
     const session = await signInToWordPress(page, 'admin');
@@ -48,8 +47,7 @@ setup('save authenticated admin session', async ({ page }) => {
 });
 
 /**
- * Signs in as the editor once and saves the session for the `testAsEditor`
- * fixture.
+ * Signs in as the editor and saves the session, so tests can start signed in.
  */
 setup('save authenticated editor session', async ({ page }) => {
     const session = await signInToWordPress(page, 'editor');
