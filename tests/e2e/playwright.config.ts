@@ -48,8 +48,9 @@ export default defineConfig({
             testIgnore: 'connected/**',
             dependencies: ['site setup'],
         },
-        // Connected specs share one WordPress site: sign in first, run connected specs, log out last.
-        // A retry cannot restart from a fresh site, so retries are off. Traces are disabled on sign in to avoid storing credentials.
+        // The connected specs share one Metricool connection: "sign in" makes it, "connected" uses it,
+        // and "logout" ends it, so logout runs last. A retry cannot restart from a fresh site, so
+        // retries are off. Traces are off on sign in, so they do not store the login.
         {
             name: 'sign in',
             testMatch: 'connected/sign-in.spec.ts',
