@@ -23,8 +23,7 @@ export const getLoginCredentials = (role: AuthenticatedRole): Credentials => {
 
 /**
  * Returns the file of a role's saved session. Use this in a fixture that starts
- * signed in as a role: pass it to Playwright's `storageState` option, as `test`
- * and `testAsEditor` do.
+ * signed in as a role: pass it to Playwright's `storageState` option.
  */
 export const getSavedSessionPath = (role: AuthenticatedRole): string => {
     return urlToFilePath(new URL(`../.auth/${role}.json`, import.meta.url));
@@ -42,8 +41,9 @@ export const saveAuthenticatedSession = (session: AuthenticatedSession, role: Au
 
 /**
  * Signs in as a role and returns the session. Uses the login form, so WordPress
- * runs its login hooks and sets the cookies. Use this to save a session in
- * `site.setup.ts`. Specs start signed in through the fixtures.
+ * runs its login hooks and sets the cookies. Use this once per role in
+ * `site.setup.ts`, and start the tests with the saved session, because the
+ * login form makes each test slower.
  */
 export const signInToWordPress = async (page: Page, role: AuthenticatedRole): Promise<AuthenticatedSession> => {
     const { user, password } = getLoginCredentials(role);
