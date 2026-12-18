@@ -15,7 +15,7 @@
 ##
 create_package:
   stage: package
-  image: php:8.2-cli
+  image: ${DOCKER_HUB_PROXY}/library/php:8.2-cli
   needs:
     - job: react:build
       artifacts: true
@@ -96,7 +96,7 @@ create_package:
 ##
 upload_translations:
   stage: package
-  image: alpine:3.20
+  image: ${DOCKER_HUB_PROXY}/library/alpine:3.20
   interruptible: false
   resource_group: translations-upload
   needs:

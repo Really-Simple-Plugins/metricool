@@ -10,7 +10,7 @@
 composer:scope:
   stage: static
   extends: .mr_rules
-  image: php:8.2-cli
+  image: ${DOCKER_HUB_PROXY}/library/php:8.2-cli
   script:
     - |
       # Flag remote packages (contain "/") in `require`; 
@@ -114,7 +114,7 @@ react:build:
   extends:
     - .mr_rules
     - .npm_cache
-  image: node:22-bookworm
+  image: ${DOCKER_HUB_PROXY}/library/node:22-bookworm
   script:
     - cd react
     # Only the cache gives react/build/

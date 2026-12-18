@@ -15,7 +15,7 @@
 # is already there, for example from a cache, the job does not install it again.
 ##
 .php_setup:
-  image: php:8.2-cli
+  image: ${DOCKER_HUB_PROXY}/library/php:8.2-cli
   before_script:
     # Composer (verified install)
     - !reference [.composer_install, script]
