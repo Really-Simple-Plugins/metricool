@@ -7,9 +7,9 @@ variables:
   # Manually set plugin slug, Metricool's repository name is different from plugin slug
   PLUGIN_SLUG: "metricool"
   # PLUGIN_SLUG: $CI_PROJECT_NAME
+
   # Pull Docker Hub images through the team.blue Harbor cache, so the Docker Hub rate limit
   # of the shared runners cannot fail a job. Official images need the library/ segment.
-  # https://teamdotblue.atlassian.net/wiki/spaces/TB1STT2/pages/2649260169/Container+image+pull+through+cache
   DOCKER_HUB_PROXY: "registry.teamblue-ops.net/docker-hub-proxy-cache"
 
 # With these default workflow rules we make sure that a push to the branch of an
