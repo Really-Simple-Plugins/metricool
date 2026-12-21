@@ -1,0 +1,184 @@
+##
+# Fails when composer.json requires a package (a name with "/") at runtime.
+#
+# Runtime packages must be in composer-scoped.json, so that wpify/scoper
+# prefixes them into vendor/_scoped/. Unscoped packages ship to users and can
+# conflict with other plugins. Platform requirements (php, ext-*, lib-*,
+# composer-*) are allowed. On a failure the job posts an MR comment.
+#
+# @uses .mr_rules Merge request pipelines only.
+# @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Posts the MR comment.
+##
+composer:scope:
+  stage: static
+  extends: .mr_rules
+  image: php:8.2-cli
+  before_script:
+    - apt-get update -qq && apt-get install -yqq --no-install-recommends curl > /dev/null
+  script:
+    - |
+      # Flag remote packages (contain "/") in `require`; 
+      # platform reqs (php, ext-*, lib-*, composer-*) pass through.
+      # $allowlist is for rare exceptions, example: ['some-vendor/some-plugin'].
+      OFFENDERS=$(php -r '
+        $allowlist = [];
+        $require = json_decode(file_get_contents("composer.json"), true)["require"] ?? [];
+        echo implode(", ", array_filter(array_keys($require), fn($key) => strpos($key, "/") !== false && !in_array($key, $allowlist, true)));
+      ')
+
+      if [ -z "$OFFENDERS" ]; then
+        echo "Composer scope guard: clean."
+        exit 0
+      fi
+
+      echo "Composer scope guard: found runtime deps in composer.json: $OFFENDERS"
+
+      NOTE="**Composer scope guard**: runtime dependencies detected in \`composer.json\`: \`${OFFENDERS}\`. Please move them to \`composer-scoped.json\` so \`wpify/scoper\` prefixes them into \`vendor/_scoped/\`, then run \`composer update\` and commit the updated lock files. Unscoped runtime dependencies ship to end users and collide with other plugins."
+      JSON=$(php -r 'echo json_encode(["body" => $argv[1]]);' "$NOTE")
+
+      curl -sS --request POST \
+        --header "PRIVATE-TOKEN: $MR_REVIEW_GITLAB_API_TOKEN" \
+        --header "Content-Type: application/json" \
+        --data "$JSON" \
+        "$CI_SERVER_URL/api/v4/projects/$CI_PROJECT_ID/merge_requests/$CI_MERGE_REQUEST_IID/discussions" \
+        > /dev/null || true
+
+      exit 1
+# --- End of composer:scope
+
+##
+# Checks the coding standard in phpcs.xml.dist with PHPCS.
+#
+# @uses .reviewdog_setup Base setup for the MR comments.
+# @uses .reviewdog_submit Posts the findings and fails the job.
+# @artifacts phpcs-checkstyle.xml for reviewdog, phpcs-report.txt to read.
+##
+phpcs:reviewdog:
+  stage: static
+  extends: .reviewdog_setup
+  variables:
+    REVIEWDOG_NAME: "PHPCS"
+    CHECKSTYLE_REPORT: "phpcs-checkstyle.xml"
+  script:
+    - |
+      echo "PHPCS: Starting.."
+
+      # Run PHPCS but don't abort the shell on non-zero
+      set +e
+
+      # Create reports with PHPCS - checkstyle for reviewdog
+      vendor/bin/phpcs -q \
+      --standard=phpcs.xml.dist \
+      --report=full --report-file=phpcs-report.txt \
+      --report-checkstyle="$CHECKSTYLE_REPORT"
+
+      # Remember the PHPCS result
+      PHPCS_EXIT=$?
+      set -e
+
+      # If no errors were reported, exit successfully
+      if [ "$PHPCS_EXIT" -eq 0 ]; then
+        echo "PHPCS: clean!"
+        exit 0
+      fi
+
+      echo "PHPCS: issues found -> posting the findings with reviewdog."
+
+      # Add line and column to the message in the checkstyle report
+      sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*column="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4\5\6 (line:\2:\4)"|g' "$CHECKSTYLE_REPORT" || true
+    - !reference [.reviewdog_submit, script]
+  artifacts:
+    paths:
+      - $CHECKSTYLE_REPORT
+      - phpcs-report.txt
+# --- End of phpcs:reviewdog
+
+##
+# Runs the static analysis in phpstan.neon.dist with PHPStan.
+#
+# @uses .reviewdog_setup Base setup for the MR comments.
+# @uses .reviewdog_submit Posts the findings and fails the job.
+# @artifacts phpstan-checkstyle.xml for reviewdog.
+##
+phpstan:reviewdog:
+  stage: static
+  extends: .reviewdog_setup
+  variables:
+    REVIEWDOG_NAME: "PHPStan"
+    CHECKSTYLE_REPORT: "phpstan-checkstyle.xml"
+  script:
+    - |
+      echo "PHPStan: Starting.."
+
+      # Run PHPStan but don't abort the shell on non-zero
+      set +e
+
+      # Create reports with PHPStan - checkstyle for reviewdog
+      vendor/bin/phpstan analyse --configuration=phpstan.neon.dist \
+      --memory-limit=2048M \
+      --error-format=checkstyle \
+      --no-progress > "$CHECKSTYLE_REPORT"
+      
+      # Remember the PHPStan result
+      PHPSTAN_EXIT=$?
+      set -e
+
+      # Exit silently if all clean
+      if [ "$PHPSTAN_EXIT" -eq 0 ]; then
+        echo "PHPStan: clean!"
+        exit 0
+      fi
+
+      echo "PHPStan: issues found -> posting the findings with reviewdog."
+
+      # Add line to the message in the checkstyle report (no column, that is always "1" for phpstan)
+      sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4 (line:\2)"|g' "$CHECKSTYLE_REPORT" || true
+    - !reference [.reviewdog_submit, script]
+  artifacts:
+    paths:
+      - $CHECKSTYLE_REPORT
+# --- End of phpstan:reviewdog
+
+##
+# Checks app/, bootstrap/ and metricool.php with PHPMD (phpmd.xml.dist).
+#
+# @uses .reviewdog_setup Base setup for the MR comments.
+# @uses .reviewdog_submit Posts the findings and fails the job.
+# @artifacts phpmd-checkstyle.xml for reviewdog.
+##
+phpmd:reviewdog:
+  stage: static
+  extends: .reviewdog_setup
+  variables:
+    REVIEWDOG_NAME: "PHPMD"
+    CHECKSTYLE_REPORT: "phpmd-checkstyle.xml"
+  script:
+    - |
+      echo "PHPMD: Starting.."
+
+      # Run PHPMD but don't abort the shell on non-zero
+      set +e
+
+      # Create checkstyle report with PHPMD for reviewdog
+      vendor/bin/phpmd app,bootstrap,metricool.php checkstyle phpmd.xml.dist \
+      --report-file "$CHECKSTYLE_REPORT"
+
+      # Remember the PHPMD result
+      PHPMD_EXIT=$?
+      set -e
+
+      # Exit silently if all clean
+      if [ "$PHPMD_EXIT" -eq 0 ]; then
+        echo "PHPMD: clean!"
+        exit 0
+      fi
+
+      echo "PHPMD: issues found -> posting the findings with reviewdog."
+
+      # Add line to the message in the checkstyle report (no column for PHPMD)
+      sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4 (line:\2)"|g' "$CHECKSTYLE_REPORT" || true
+    - !reference [.reviewdog_submit, script]
+  artifacts:
+    paths:
+      - $CHECKSTYLE_REPORT
+# --- End of phpmd:reviewdog
