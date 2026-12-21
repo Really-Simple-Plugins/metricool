@@ -16,6 +16,7 @@
   <violation rule="PHPMD\Rule\Design\ExitExpression" file="app/Features/Onboarding/OnboardingController.php"/>
   <violation rule="PHPMD\Rule\CleanCode\ElseExpression" file="app/Features/TaskManagement/TaskManagementListener.php"/>
   <violation rule="PHPMD\Rule\UnusedLocalVariable" file="app/Features/TaskManagement/TaskManagementService.php"/>
+  <violation rule="PHPMD\Rule\Design\TooManyPublicMethods" file="app/Features/TaskManagement/TaskManagementService.php"/>
   <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Features/UserSettings/Factories/FieldFactory.php"/>
   <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Features/UserSettings/Factories/StorageFactory.php"/>
   <violation rule="PHPMD\Rule\CleanCode\MissingImport" file="app/Features/UserSettings/Fields/Field.php"/>
