@@ -97,6 +97,7 @@ const DataTableColumnHeader = <TData, TValue>({
 
 
 interface DataTableProps<TData> {
+    id: string,
     columns: ColumnDef<TData, TData[keyof TData]>[],
     data: TData[],
     isLoading?: boolean,
@@ -120,6 +121,7 @@ interface DataTableProps<TData> {
  * @version 1.0.0
  */
 const DataTable = <TData, >({
+    id,
     data,
     columns,
     isLoading,
@@ -154,7 +156,7 @@ const DataTable = <TData, >({
     const columnWidth = (size?: number) => size ? `${size}px` : "auto";
 
     return (
-        <FlexContainer direction={"column"} className={cn(
+        <FlexContainer id={id} direction={"column"} className={cn(
             "gap-2! grow justify-between",
             {
                 "opacity-45": isLoading,
@@ -248,6 +250,7 @@ const DataTable = <TData, >({
             </div>
             {!tableSettings?.hidePagination && (
                 <Pagination
+                    id={`${id}-pagination`}
                     currentPage={table.getPageCount() === 0 ? 0 : table.getState().pagination.pageIndex + 1}
                     totalPages={table.getPageCount()}
                     onNext={() => table.nextPage()}

@@ -11,7 +11,7 @@ const SignInStep = () => {
     } = useAuthenticationData();
 
     return (
-        <FlexContainer direction={"column"} className={"md:mx-8 mt-8 w-full"}>
+        <FlexContainer id={"sign-in-step"} direction={"column"} className={"md:mx-8 mt-8 w-full"}>
             <DialogHeader className={"gap-8! justify-center items-center"}>
                 <img src={`${pluginData.assets_url}img/logo.svg`} className={"h-11 w-auto"} alt={__("Metricool logo", "metricool")}/>
                 <FlexContainer direction={"column"} className={"justify-center items-center"}>
@@ -27,12 +27,12 @@ const SignInStep = () => {
                 </FlexContainer>
 
                 {pluginData.onboarding.mode.lost_connection &&
-                    (<Alert variant={"warning"}>
+                    (<Alert id={"lost-connection-alert"} variant={"warning"}>
                         {__("We've lost connection to your Metricool account, please sign in again.", "metricool")}
                     </Alert>)
                 }
 
-                {error && (<Alert variant={"error"}>{error.message}</Alert>)}
+                {error && (<Alert id={"sign-in-error-alert"} variant={"error"}>{error.message}</Alert>)}
                 <Button
                     variant={"black"}
                     onClick={() => getRedirectUrl()}

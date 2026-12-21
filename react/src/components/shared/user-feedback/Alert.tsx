@@ -11,6 +11,7 @@ import { alertVariants } from "@/support/helpers/Variants";
 type AlertVariantsProps = VariantProps<typeof alertVariants>;
 
 type AlertProps = {
+    id: string,
     action?: React.ReactNode,
     title?: string,
 };
@@ -24,6 +25,7 @@ type AlertProps = {
  * @version 1.0.0
  */
 const Alert = ({
+    id,
     action,
     children,
     variant,
@@ -34,6 +36,7 @@ const Alert = ({
 
     return (
         <PrimitiveAlert
+            id={id}
             className={cn(alertVariants({ variant, className }))}
             {...props}
         >

@@ -30,6 +30,7 @@ export type TaskProps = {
 
 const Task = ({
     task: {
+        id,
         status,
         text,
         action,
@@ -48,7 +49,7 @@ const Task = ({
     const taskIsDismissable = type === "optional" && ["open", "urgent"].includes(status);
 
     return (
-        <FlexContainer direction={"row"} className={"justify-between"}>
+        <FlexContainer id={`task-${id}`} direction={"row"} className={"justify-between"}>
             <FlexContainer direction={"row"} className={"items-center"}>
                 <TaskStatusBadge
                     status={status}

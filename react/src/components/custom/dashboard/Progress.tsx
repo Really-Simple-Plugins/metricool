@@ -66,15 +66,17 @@ const Progress = () => {
     };
 
     return (
-        <Block className={"min-h-125 max-h-125"}>
+        <Block id={"progress"} className={"min-h-125 max-h-125"}>
             <BlockHeader
+                id={"progress-header"}
                 title={__("Progress", "metricool")}
                 action={taskData && (
-                    <TabNavigation activeTab={activeTab} onTabClick={onTabChange} separator={true} tabs={tabs}/>
+                    <TabNavigation id={"progress-tab-navigation"} activeTab={activeTab} onTabClick={onTabChange} separator={true} tabs={tabs}/>
                 )}
             />
             {!taskData ? (
                 <EmptyDataState
+                    id={"progress-empty-data-state"}
                     error={error}
                     isLoading={(isLoading || !connectedAccountsLoaded)}
                     errorUpdateCount={errorUpdateCount}

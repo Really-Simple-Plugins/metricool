@@ -6,12 +6,14 @@ import { FieldLabel as PrimitiveFieldLabel } from "@/components/shared/primitive
 import { __ } from "@wordpress/i18n";
 
 type SignOutProps = {
+    id: string,
     onSignOut: () => void,
     currentUserEmail: string,
     isPending?: boolean,
 };
 
 const SignOut = ({
+    id,
     onSignOut,
     currentUserEmail,
     isPending = false,
@@ -21,7 +23,7 @@ const SignOut = ({
             <PrimitiveFieldLabel htmlFor={"current-user-email"} className={"text-md font-semibold"}>
                 {__("Currently logged in as", "metricool")}
             </PrimitiveFieldLabel>
-            <PrimitiveButtonGroup className={"w-full"}>
+            <PrimitiveButtonGroup id={id} className={"w-full"}>
                 <Input id={"current-user-email"} readOnly={true} aria-readonly={true} value={currentUserEmail}/>
                 <Button
                     variant={"primary"}

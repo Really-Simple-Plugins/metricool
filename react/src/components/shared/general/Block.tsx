@@ -49,6 +49,7 @@ const BlockDescription = ({ className, children }: React.ComponentProps<"div">) 
  * dark bottom border as a separator, often used with the "transparent" variant.
  */
 type BlockHeaderProps = {
+    id: string,
     title: string,
     description?: string,
     action?: React.ReactNode,
@@ -65,6 +66,7 @@ type BlockHeaderProps = {
  * @version 1.0.0
  */
 const BlockHeader = ({
+    id,
     className,
     title,
     description,
@@ -73,6 +75,7 @@ const BlockHeader = ({
 }: React.ComponentProps<"div"> & BlockHeaderProps) => {
     return (
         <PrimitiveCardHeader
+            id={id}
             className={cn(
                 className,
                 "p-0 pb-0.5 gap-1! w-full",
@@ -103,13 +106,15 @@ const BlockHeader = ({
  * @version 1.0.0
  */
 const Block = ({
+    id,
     className,
     variant,
     children,
     ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof blockVariants>) => {
+}: React.ComponentProps<"div"> & VariantProps<typeof blockVariants> & { id: string }) => {
     return (
         <PrimitiveCard
+            id={id}
             className={cn(blockVariants({ variant, className }))}
             {...props}
         >

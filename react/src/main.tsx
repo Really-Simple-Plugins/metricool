@@ -41,6 +41,7 @@ const router = createRouter({
         return (
             <>
                 <ErrorBoundary
+                    id={"app-error-boundary"}
                     error={error}
                     supportTicketLink={METRICOOL_SUPPORT_TICKET_LINK}
                 />

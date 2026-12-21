@@ -48,6 +48,7 @@ type FieldComponentProps = {
 
 
 type FieldWrapperProps<T extends FieldValues> = {
+    id: string,
     label: string | ReactNode,
     hideLabel?: boolean,
     flexDirection?: "row" | "column" | "row-reverse" | "column-reverse",
@@ -62,6 +63,7 @@ type FieldWrapperProps<T extends FieldValues> = {
  * @version 1.0.0
  */
 const FieldWrapper = <T extends FieldValues>({
+    id,
     required,
     flexDirection,
     name,
@@ -82,6 +84,7 @@ const FieldWrapper = <T extends FieldValues>({
             render={({ field, fieldState }) => {
                 return (
                     <PrimitiveField
+                        id={id}
                         data-invalid={fieldState.invalid}
                         className={cn(
                             "gap-0 transition-all ease-in-out duration-300 justify-center",

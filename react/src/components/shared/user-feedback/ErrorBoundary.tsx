@@ -9,10 +9,11 @@ const copyError = (error: Error) => {
 };
 
 type ErrorBoundaryProps = {
+    id: string,
     error: Error | unknown,
     supportTicketLink: string,
 };
-const ErrorBoundary = ({ error, supportTicketLink }: ErrorBoundaryProps) => {
+const ErrorBoundary = ({ error, supportTicketLink, id }: ErrorBoundaryProps) => {
     let baseError = error as Error;
 
     if (!(error instanceof Error)) {
@@ -26,7 +27,7 @@ const ErrorBoundary = ({ error, supportTicketLink }: ErrorBoundaryProps) => {
     }
 
     return (
-        <div className={"rounded-md bg-white p-5 text-black shadow-md"}>
+        <div id={id} className={"rounded-md bg-white p-5 text-black shadow-md"}>
             <h3 className={"mb-4 text-xl font-bold text-black"}>
                 {__("Uh-oh! We stumbled upon an error.", "metricool")}
             </h3>

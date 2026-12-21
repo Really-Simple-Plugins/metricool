@@ -6,6 +6,7 @@ import { Alert } from "@/components/shared/user-feedback/Alert";
 import { __ } from "@wordpress/i18n";
 
 type EmptyDataStateProps = Pick<UseQueryResult, "isLoading" | "error" | "errorUpdateCount" | "refetch"> & {
+    id: string,
     supportTicketLink: string,
 } & ({
     customEmptyState?: React.ReactNode | React.ReactNode[],
@@ -18,6 +19,7 @@ type EmptyDataStateProps = Pick<UseQueryResult, "isLoading" | "error" | "errorUp
 });
 
 const EmptyDataState = ({
+    id,
     isLoading,
     error,
     errorUpdateCount,
@@ -30,7 +32,7 @@ const EmptyDataState = ({
 
     if (isLoading) {
         return (
-            <FlexContainer direction={"row"} className={"justify-center items-center w-full grow"}>
+            <FlexContainer id={id} direction={"row"} className={"justify-center items-center w-full grow"}>
                 <Icon icon={"loading"} className={"size-5"}/>
             </FlexContainer>
         );
@@ -38,21 +40,21 @@ const EmptyDataState = ({
 
     if (error) {
         return (
-            <FetchingErrorAlert errorUpdateCount={errorUpdateCount} refetch={refetch} supportTicketLink={supportTicketLink}/>
+            <FetchingErrorAlert id={id} errorUpdateCount={errorUpdateCount} refetch={refetch} supportTicketLink={supportTicketLink}/>
         );
     }
 
     if (customEmptyState) {
         return (
-            <>
+            <div id={id}>
                 {customEmptyState}
-            </>
+            </div>
         );
     }
 
     return (
-        <FlexContainer direction={"row"} className={"justify-center items-end w-full grow"}>
-            <Alert variant={"warning"} title={emptyStateTitle ?? __("No data found", "metricool")}>
+        <FlexContainer id={id} direction={"row"} className={"justify-center items-end w-full grow"}>
+            <Alert id={`${id}-alert`} variant={"warning"} title={emptyStateTitle ?? __("No data found", "metricool")}>
                 {emptyStateDescription ?? __("There appears to be no data available", "metricool")}
             </Alert>
         </FlexContainer>

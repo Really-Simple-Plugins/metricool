@@ -40,6 +40,7 @@ const Overlay = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(fu
 });
 
 type DialogProps = {
+    id: string,
     renderRadixDialogOverlayForce?: boolean,
 } & VariantProps<typeof dialogVariants>
 
@@ -55,6 +56,7 @@ type DialogProps = {
  * @version 1.0.0
  */
 const Dialog = ({
+    id,
     open,
     onOpenChange,
     className,
@@ -91,6 +93,7 @@ const Dialog = ({
                 <Overlay data-state={open ? "open" : "closed"}/>
                 <RemoveScroll>
                     <RadixDialog.Content
+                        id={id}
                         data-slot={"dialog-content"}
                         className={cn(dialogVariants({ variant, className }))}
                         onOpenAutoFocus={(event: Event) => {

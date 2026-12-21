@@ -74,11 +74,11 @@ const AccountSettings = () => {
     });
 
     return (
-        <form onSubmit={handleSubmit((values) => onSubmit(values))} className={"flex flex-col min-w-full md:min-w-[50%]"}>
+        <form id={"account-settings"} onSubmit={handleSubmit((values) => onSubmit(values))} className={"flex flex-col min-w-full md:min-w-[50%]"}>
             <FlexContainer direction={"column"}>
-                <Block className={"rounded-md"}>
-                    <BlockHeader title={__("Account settings", "metricool")}/>
-                    <SignOut onSignOut={() => logoutUser()} currentUserEmail={pluginData.account?.user.mail ?? ""}/>
+                <Block id={"account"} className={"rounded-md"}>
+                    <BlockHeader id={"account-header"} title={__("Account settings", "metricool")}/>
+                    <SignOut id={"sign-out"} onSignOut={() => logoutUser()} currentUserEmail={pluginData.account?.user.mail ?? ""}/>
                     <Link
                         variant={"primary-ghost"}
                         href={dynamicPluginUrl.withPath("user-settings/access")}
@@ -87,10 +87,11 @@ const AccountSettings = () => {
                         <Icon icon={"external-link"}/>
                     </Link>
                 </Block>
-                <Block className={"rounded-t-md rounded-b-none"}>
-                    <BlockHeader title={__("Monthly summary", "metricool")}/>
+                <Block id={"monthly-summary"} className={"rounded-t-md rounded-b-none"}>
+                    <BlockHeader id={"monthly-summary-header"} title={__("Monthly summary", "metricool")}/>
                     {!settingsData ? (
                         <EmptyDataState
+                            id={"account-settings-empty-data-state"}
                             error={queryError}
                             isLoading={isLoading}
                             errorUpdateCount={errorUpdateCount}
@@ -102,6 +103,7 @@ const AccountSettings = () => {
                     ) : (
                         <FlexContainer direction={"column"}>
                             <FieldWrapper
+                                id={"send-to-alternative-email-field"}
                                 flexDirection={"row"}
                                 className={"justify-between"}
                                 label={__("Receive monthly summary", "metricool")}
@@ -129,6 +131,7 @@ const AccountSettings = () => {
                             {getValues().sendToAlternativeEmail && (
                                 <FlexContainer direction={"column"} className={"gap-1!"}>
                                     <FieldWrapper
+                                        id={"alternative-email-field"}
                                         label={__("Custom e-mail for the monthly summary", "metricool")}
                                         control={control}
                                         name={"alternativeEmail"}
@@ -153,8 +156,8 @@ const AccountSettings = () => {
                     )}
                 </Block>
             </FlexContainer>
-            <SettingsFooter>
-                <FormFooterState formHasUnsavedChanges={isDirty} formIsSubmitting={isPending} formHasErrors={Object.keys(formValidationErrors).length > 0}/>
+            <SettingsFooter id={"account-settings-footer"}>
+                <FormFooterState id={"account-settings-form-state"} formHasUnsavedChanges={isDirty} formIsSubmitting={isPending} formHasErrors={Object.keys(formValidationErrors).length > 0}/>
             </SettingsFooter>
         </form>
     );

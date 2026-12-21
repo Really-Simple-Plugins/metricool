@@ -52,11 +52,12 @@ const WebsiteAnalytics = () => {
     };
 
     return (
-        <Block className={"min-h-125 max-h-125 xl:max-w-[calc(50%-(--spacing(2)))]"}>
+        <Block id={"website-analytics"} className={"min-h-125 max-h-125 xl:max-w-[calc(50%-(--spacing(2)))]"}>
             <BlockHeader
+                id={"website-analytics-header"}
                 title={__("Website Analytics", "metricool")}
                 action={(
-                    <TabNavigation activeTab={activeTab} onTabClick={onTabChange} tabs={tabs}/>
+                    <TabNavigation id={"website-analytics-tab-navigation"} activeTab={activeTab} onTabClick={onTabChange} tabs={tabs}/>
                 )}
             />
             {tabs[activeTab].component}

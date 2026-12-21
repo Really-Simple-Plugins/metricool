@@ -7,6 +7,7 @@ import { notificationVariants } from "@/support/helpers/Variants";
 type NotificationVariantsProps = VariantProps<typeof notificationVariants>;
 
 type NotificationProps = {
+    id: string,
     title: string,
 }
 
@@ -26,6 +27,7 @@ type NotificationProps = {
  * @version 1.0.0
  */
 const Notification = ({
+    id,
     className,
     title,
     variant,
@@ -35,10 +37,11 @@ const Notification = ({
 
     return (
         <PrimitiveAlert
+            id={id}
             className={cn(notificationVariants({ variant, className }))}
             {...props}
         >
-            <SingleAccordion title={title}>
+            <SingleAccordion id={`${id}-accordion`} title={title}>
                 {children}
             </SingleAccordion>
         </PrimitiveAlert>

@@ -42,9 +42,10 @@ const OnboardingForm = ({ onSubmit, isSignUpPending, onSignInClick }: Onboarding
     });
 
     return (
-        <form onSubmit={handleSubmit((values) => onSubmit(values))} className={"flex flex-col gap-7.5"}>
+        <form id={"onboarding-form"} onSubmit={handleSubmit((values) => onSubmit(values))} className={"flex flex-col gap-7.5"}>
             <FlexContainer direction={"column"}>
                 <FieldWrapper
+                    id={"email-field"}
                     required
                     label={__("Email", "metricool")}
                     control={control}
@@ -60,6 +61,7 @@ const OnboardingForm = ({ onSubmit, isSignUpPending, onSignInClick }: Onboarding
                     )}
                 />
                 <FieldWrapper
+                    id={"password-field"}
                     required
                     label={__("Password", "metricool")}
                     control={control}
@@ -90,6 +92,7 @@ const OnboardingForm = ({ onSubmit, isSignUpPending, onSignInClick }: Onboarding
             </FlexContainer>
             <FlexContainer direction={"column"}>
                 <FieldWrapper
+                    id={"terms-field"}
                     control={control}
                     name={"terms"}
                     flexDirection={"row-reverse"}
@@ -123,6 +126,7 @@ const OnboardingForm = ({ onSubmit, isSignUpPending, onSignInClick }: Onboarding
                     )}
                 />
                 <FieldWrapper
+                    id={"marketing-field"}
                     flexDirection={"row-reverse"}
                     className={"gap-3! justify-end sm:max-w-5/6"}
                     label={__("I wish to receive communications about news and/or promotions from Metricool Software.", "metricool")}

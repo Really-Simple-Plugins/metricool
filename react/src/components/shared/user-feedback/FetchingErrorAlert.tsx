@@ -5,6 +5,7 @@ import DOMPurify from "dompurify";
 import { Button } from "@/components/shared/forms/Button";
 
 type FetchingErrorFeedbackNoticeProps = {
+    id: string,
     errorUpdateCount: number,
     refetch: () => void,
     supportTicketLink: string,
@@ -14,10 +15,11 @@ type FetchingErrorFeedbackNoticeProps = {
  *
  * @version 1.0.0
  */
-const FetchingErrorAlert = ({ errorUpdateCount, refetch, supportTicketLink }: FetchingErrorFeedbackNoticeProps) => {
+const FetchingErrorAlert = ({ errorUpdateCount, refetch, supportTicketLink, id }: FetchingErrorFeedbackNoticeProps) => {
     return (
-        <FlexContainer direction={"column"} className={"justify-center items-center w-full grow"}>
+        <FlexContainer id={id} direction={"column"} className={"justify-center items-center w-full grow"}>
             <Alert
+                id={`${id}-alert`}
                 variant={"error"}
                 action={(
                     <>
