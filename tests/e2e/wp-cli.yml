@@ -19,5 +19,5 @@ db drop:
   yes: true
 
 core install:
-  title: E2E
+  title: Metricool E2E
   skip-email: true

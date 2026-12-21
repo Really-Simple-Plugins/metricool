@@ -119,7 +119,7 @@ cd tests/e2e
 npm run docker
 ```
 
-Docker Compose uses `tests/e2e/local/` to start MariaDB, build a cached image with Apache and PHP-FPM (`scripts/install-server.sh`), start WordPress (`scripts/start-wordpress.sh`) and run Playwright. Reports are saved in `tests/e2e/artifacts/`. Stop MariaDB with `npm run docker:down`.
+This starts MariaDB and a fresh WordPress site in Docker, and runs all specs. Reports are saved in `tests/e2e/artifacts/`. Run `npm run typecheck` to check TypeScript types, and stop MariaDB with `npm run docker:down`.
 
 Use environment variables to override the defaults in `tests/e2e/.env`:
 
@@ -127,19 +127,43 @@ Use environment variables to override the defaults in `tests/e2e/.env`:
 | - | - | - |
 | `PHP_VERSION` | `8.2` | A PHP version from the `ondrej/php` PPA, for example `7.4` |
 | `WP_VERSION` | `latest-wp` | `minimum-wp` (the "Requires at least" header), `latest-wp` or a version number, for example `6.6` |
+| `METRICOOL_E2E_EMAIL` | *(empty)* | Email address of the Metricool test account for the connected tests |
+| `METRICOOL_E2E_PASSWORD` | *(empty)* | Password of the Metricool test account for the connected tests |
 
-Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp npm run docker`.
+Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp npm run docker` or `npm run docker -- specs/smoke.spec.ts` to run one spec.
+
+The specs under `tests/e2e/specs/connected/` run against the real Metricool service and require `METRICOOL_E2E_EMAIL` and `METRICOOL_E2E_PASSWORD`. For local runs, export them in your shell or save them in a gitignored `tests/e2e/.env.local` file. GitLab CI supplies them via CI/CD variables.
+
+#### Adding and expanding tests
+
+Before any spec runs, the `site setup` project (`tests/e2e/fixtures/site.setup.ts`) configures the WordPress site, activates the plugin, verifies the REST namespace, seeds baseline test content and saves pre-authenticated `admin` and `editor` sessions under gitignored `tests/e2e/.auth/`.
+
+All specs import fixtures from `tests/e2e/fixtures/fixtures.ts`:
+
+- `test` — authenticated as an administrator (default).
+- `testAsEditor` — authenticated as an editor.
+- `testAsGuest` — unauthenticated browser session.
+
+Every fixture fails the test if PHP writes to `wp-content/debug.log` or if the browser throws an uncaught JavaScript error.
+
+Specs share one WordPress site and run in project order:
+
+1. `tests/e2e/specs/` — specs that run before the site is connected to Metricool (for example onboarding and permissions).
+2. `tests/e2e/specs/connected/` — specs that require a connected Metricool account. Playwright connects the site first, runs every spec in this directory, and logs out last. Place new feature specs here when they expect an active Metricool connection.
+
+Specs click through the admin menu and the app like a user, with the helpers in `tests/e2e/utils/navigation.ts`. Use `page.goto()` to a deep URL only when the test checks direct access.
 
 #### GitLab CI
 
-GitLab CI runs the manual `playwright:e2e` job (`.gitlab/ci/test.yml`) in the Playwright image with a `mariadb:11` service. It does not use `tests/e2e/local/`. Instead, it runs the shared `tests/e2e/scripts/install-server.sh` and `tests/e2e/scripts/start-wordpress.sh` scripts for both `PHP 8.2 / latest-wp` and `PHP 7.4 / minimum-wp`.
+GitLab CI runs the manual `playwright:e2e` job (`.gitlab/ci/test.yml`) in the Playwright image with a `mariadb:11` service. It does not use `tests/e2e/local/`. Instead, it runs the shared `tests/e2e/scripts/install-server.sh` and `tests/e2e/scripts/run-e2e.sh` scripts for both `PHP 8.2 / latest-wp` and `PHP 7.4 / minimum-wp`.
 
 #### Directory layout
 
-- `tests/e2e/local/` — local-only Docker files (`Dockerfile`, `compose.yml`).
-- `tests/e2e/scripts/` — server and WordPress scripts shared by local runs and CI.
-- `tests/e2e/support/` — shared test helpers (`env.ts`).
-- `tests/e2e/specs/` — Playwright fixtures (`fixtures.ts`) and specs (`*.spec.ts`).
+- `tests/e2e/local/` — local-only Docker setup.
+- `tests/e2e/scripts/` — server, WordPress and test runner scripts shared by local runs and CI.
+- `tests/e2e/utils/` — shared test helpers.
+- `tests/e2e/fixtures/` — Playwright fixtures and baseline site setup.
+- `tests/e2e/specs/` — Playwright specs.
 - `tests/e2e/.env` — default configuration for local runs and CI.
 - `tests/e2e/wp-cli.yml` — static WP-CLI defaults (`mod_rewrite` and WordPress setup flags).
 
