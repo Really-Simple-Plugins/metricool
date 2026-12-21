@@ -17,3 +17,58 @@ phpunit:unit:
   script:
     - vendor/bin/phpunit --testsuite unit
 # --- End of phpunit:unit
+
+##
+# Runs the integration tests with wp-phpunit, WordPress core and MariaDB.
+#
+# The values of the test WordPress are in tests/Integration/wp-config.php. The
+# job is manual and optional, so it does not block the merge. With `needs: []`
+# the job does not wait for the static stage.
+#
+# @uses .php_setup PHP, Composer and the project dependencies.
+# @uses .manual_mr_rules Manual job in merge request pipelines only.
+##
+phpunit:integration:
+  stage: test
+  needs: []
+  extends:
+    - .php_setup
+    - .manual_mr_rules
+  services:
+    - name: mariadb:11
+      alias: mariadb
+  variables:
+    # Same database, password and core directory as in tests/Integration/wp-config.php
+    MARIADB_ROOT_PASSWORD: root
+    MARIADB_DATABASE: wordpress_test
+    WP_TESTS_DB_HOST: mariadb
+    WP_CORE_DIR: /tmp/wordpress
+  before_script:
+    - !reference [.php_setup, before_script]
+    # Install mysqli: the PHP image does not have it, and WordPress needs it for MariaDB
+    - docker-php-ext-install -j"$(nproc)" mysqli > /dev/null
+  parallel:
+    matrix:
+      - WP_VERSION: [minimum-wp, latest-wp]
+  script:
+    # Change "minimum-wp" or "latest-wp" to a version number, for example 6.6 or 6.7.1
+    - |
+      case "$WP_VERSION" in
+        minimum-wp) WP_VERSION=$(sed -n 's/^ \* Requires at least: *//p' metricool.php) ;;
+        latest-wp) WP_VERSION=$(curl -sSf https://api.wordpress.org/core/version-check/1.7/ | php -r 'echo json_decode(stream_get_contents(STDIN))->offers[0]->version;') ;;
+      esac
+    # wordpress.org names a release x.y (no .0). wp-phpunit always uses x.y.z.
+    - |
+      case "$WP_VERSION" in
+        *.*.0) WP_ARCHIVE_VERSION="${WP_VERSION%.0}"; WP_PHPUNIT_VERSION="$WP_VERSION" ;;
+        *.*.*) WP_ARCHIVE_VERSION="$WP_VERSION"; WP_PHPUNIT_VERSION="$WP_VERSION" ;;
+        *) WP_ARCHIVE_VERSION="$WP_VERSION"; WP_PHPUNIT_VERSION="$WP_VERSION.0" ;;
+      esac
+    # Install WordPress core in the ABSPATH of tests/Integration/wp-config.php
+    - mkdir -p "$WP_CORE_DIR"
+    - curl -sSfL "https://wordpress.org/wordpress-$WP_ARCHIVE_VERSION.tar.gz" | tar xz --strip-components=1 -C "$WP_CORE_DIR"
+    # Install the test library for the same WordPress version, without scoping (--no-plugins)
+    - composer require --dev --no-plugins --no-interaction --no-progress --quiet -W "wp-phpunit/wp-phpunit:$WP_PHPUNIT_VERSION"
+    # Run the tests
+    - vendor/bin/phpunit -c phpunit-integration.xml.dist
+# --- End of phpunit:integration

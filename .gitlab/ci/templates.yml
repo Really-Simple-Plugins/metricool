@@ -8,6 +8,17 @@
 # --- End of .mr_rules
 
 ##
+# Adds a manual job to merge request pipelines. It does not block the merge.
+##
+.manual_mr_rules:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: manual
+      allow_failure: true
+    - when: never
+# --- End of .manual_mr_rules
+
+##
 # Installs Composer in /usr/local/bin.
 #
 # The installer must match its published SHA-384 signature, else the job

@@ -80,6 +80,22 @@ Run these commands from the plugin root. All checks must pass before you open a 
 | `composer quality` | PHPStan |
 | `composer mess` | PHP Mess Detector |
 | `composer test` | PHPUnit unit tests |
+| `composer test:integration` | PHPUnit integration tests, see [6. Integration tests](#6-integration-tests) |
+
+### 6. Integration tests
+
+The integration tests run in WordPress with a MariaDB or MySQL database. Requirements: a database server and the PHP extension `mysqli`. Run `composer install` first. This installs the WordPress test library (`wp-phpunit/wp-phpunit`).
+
+1. Make the database `wordpress_test` for the user `root` with the password `root`. The tests remove and make the WordPress tables with the prefix `wptests_` in this database.
+2. Install WordPress core in `/tmp/wordpress/`. Use the same version as `wp-phpunit/wp-phpunit` in `composer.lock`, for example 7.1.5:
+
+```bash
+mkdir -p /tmp/wordpress
+curl -sSfL https://wordpress.org/wordpress-7.1.5.tar.gz | tar xz --strip-components=1 -C /tmp/wordpress
+composer test:integration
+```
+
+The values of the test site are in `tests/Integration/wp-config.php`. The database host is `127.0.0.1`. Use `WP_TESTS_DB_HOST` to change it, for example `WP_TESTS_DB_HOST=localhost composer test:integration`.
 
 ## Contribute
 
