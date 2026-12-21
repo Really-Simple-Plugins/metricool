@@ -1,0 +1,23 @@
+# Tell WP-CLI that Apache has mod_rewrite enabled so rewrite commands update .htaccess.
+apache_modules:
+  - mod_rewrite
+
+# Static defaults for WordPress setup commands (environment-driven values stay in .env).
+core download:
+  force: true
+
+config create:
+  dbuser: root
+  skip-check: true
+  force: true
+  extra-php: |
+    define( 'WP_DEBUG', true );
+    define( 'WP_DEBUG_LOG', true );
+    define( 'WP_DEBUG_DISPLAY', false );
+
+db drop:
+  yes: true
+
+core install:
+  title: E2E
+  skip-email: true

@@ -97,6 +97,52 @@ composer test:integration
 
 The values of the test site are in `tests/Integration/wp-config.php`. The database host is `127.0.0.1`. Use `WP_TESTS_DB_HOST` to change it, for example `WP_TESTS_DB_HOST=localhost composer test:integration`.
 
+### 7. E2E tests
+
+Playwright tests run inside the same `mcr.microsoft.com/playwright` container image locally and in GitLab CI, on Apache with HTTPS (`https://wordpress.localhost`, self-signed certificate), PHP-FPM, MariaDB and the plugin as `metricool`.
+
+#### Local testing
+
+Requirements: Docker with Compose.
+
+1. Build the plugin from the plugin root, if you have not built it yet:
+
+```bash
+composer install
+(cd react && npm install && npm run build)
+```
+
+2. Run the E2E tests:
+
+```bash
+cd tests/e2e
+npm run docker
+```
+
+Docker Compose uses `tests/e2e/local/` to start MariaDB, build a cached image with Apache and PHP-FPM (`scripts/install-server.sh`), start WordPress (`scripts/start-wordpress.sh`) and run Playwright. Reports are saved in `tests/e2e/artifacts/`. Stop MariaDB with `npm run docker:down`.
+
+Use environment variables to override the defaults in `tests/e2e/.env`:
+
+| Variable | Default | Values |
+| - | - | - |
+| `PHP_VERSION` | `8.2` | A PHP version from the `ondrej/php` PPA, for example `7.4` |
+| `WP_VERSION` | `latest-wp` | `minimum-wp` (the "Requires at least" header), `latest-wp` or a version number, for example `6.6` |
+
+Example: `PHP_VERSION=7.4 WP_VERSION=minimum-wp npm run docker`.
+
+#### GitLab CI
+
+GitLab CI runs the manual `playwright:e2e` job (`.gitlab/ci/test.yml`) in the Playwright image with a `mariadb:11` service. It does not use `tests/e2e/local/`. Instead, it runs the shared `tests/e2e/scripts/install-server.sh` and `tests/e2e/scripts/start-wordpress.sh` scripts for both `PHP 8.2 / latest-wp` and `PHP 7.4 / minimum-wp`.
+
+#### Directory layout
+
+- `tests/e2e/local/` — local-only Docker files (`Dockerfile`, `compose.yml`).
+- `tests/e2e/scripts/` — server and WordPress scripts shared by local runs and CI.
+- `tests/e2e/support/` — shared test helpers (`env.ts`).
+- `tests/e2e/specs/` — Playwright fixtures (`fixtures.ts`) and specs (`*.spec.ts`).
+- `tests/e2e/.env` — default configuration for local runs and CI.
+- `tests/e2e/wp-cli.yml` — static WP-CLI defaults (`mod_rewrite` and WordPress setup flags).
+
 ## Contribute
 
 We welcome bug reports, feature requests and pull requests.

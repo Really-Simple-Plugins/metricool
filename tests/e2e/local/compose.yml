@@ -1,0 +1,34 @@
+# Runs the local E2E tests in the same Playwright image as CI.
+name: ${PLUGIN_SLUG:-wordpress}-e2e
+
+services:
+  mariadb:
+    image: mariadb:11
+    env_file: ../.env
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      retries: 30
+
+  e2e:
+    image: wordpress-e2e-php:${PHP_VERSION:-8.2}
+    build:
+      context: ..
+      dockerfile: local/Dockerfile
+      args:
+        - PHP_VERSION
+    env_file: ../.env
+    environment:
+      - PHP_VERSION
+      - WP_VERSION
+    volumes:
+      - ../../..:/workspace
+      - node_modules:/workspace/tests/e2e/node_modules
+    working_dir: /workspace/tests/e2e
+    command: sh -c "scripts/start-wordpress.sh && npm ci --silent && npm test"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+volumes:
+  node_modules:
