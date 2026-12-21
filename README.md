@@ -31,7 +31,8 @@ Releases are made by the Really Simple Plugins team. For every release, the team
 
 Requirements:
 
-- PHP 7.4 or higher
+- PHP 7.4 or higher to run the plugin
+- PHP 8.2 or higher, with the `dom`, `mbstring` and `xmlwriter` extensions, for `composer install` and the tests
 - [Composer](https://getcomposer.org/)
 - [Node.js](https://nodejs.org/) (LTS)
 - A WordPress site with administrator access.
@@ -77,6 +78,8 @@ Run these commands from the plugin root. All checks must pass before you open a 
 | - | - |
 | `composer lint` | PHP_CodeSniffer |
 | `composer quality` | PHPStan |
+| `composer mess` | PHP Mess Detector |
+| `composer test` | PHPUnit unit tests |
 
 ## Contribute
 

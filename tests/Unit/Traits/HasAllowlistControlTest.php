@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Metricool\Tests\Unit\Traits;
+
+use Brain\Monkey\Functions;
+use Metricool\Traits\HasAllowlistControl;
+use Metricool\Tests\Unit\AbstractUnitTest;
+
+/**
+ * Tests the capability check of {@see HasAllowlistControl}.
+ */
+class HasAllowlistControlTest extends AbstractUnitTest
+{
+    private const MANAGE_CAPABILITY = 'metricool_manage';
+
+    /**
+     * `userCanManage()` gives the result of the WordPress capability check
+     * for the Metricool capability.
+     */
+    public function testUserCanManageChecksMetricoolCapability(): void
+    {
+        Functions\expect('current_user_can')
+            ->once()
+            ->with(self::MANAGE_CAPABILITY)
+            ->andReturn(false);
+
+        $classWithTrait = new class {
+            use HasAllowlistControl;
+        };
+        $userCanManage = $classWithTrait->userCanManage();
+
+        $this->assertFalse($userCanManage);
+    }
+}

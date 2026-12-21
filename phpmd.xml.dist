@@ -5,7 +5,16 @@
     </description>
 
     <!-- Import entire codesize and design rulesets -->
-    <rule ref="rulesets/codesize.xml"/>
+    <rule ref="rulesets/codesize.xml">
+        <exclude name="TooManyPublicMethods" description="TooManyPublicMethods rule is imported and customized below."/>
+    </rule>
+    <rule ref="rulesets/codesize.xml/TooManyPublicMethods">
+        <properties>
+            <property name="ignorepattern"
+                      description="Do not count getters, setters and PHPUnit test methods. Each test is a public method."
+                      value="(^(set|get|is|has|with|test))i"/>
+        </properties>
+    </rule>
     <rule ref="rulesets/design.xml"/>
 
     <!-- Import entire unusedcode ruleset and exclude specifc rules-->

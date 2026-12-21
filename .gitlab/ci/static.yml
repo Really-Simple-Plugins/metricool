@@ -140,7 +140,7 @@ phpstan:reviewdog:
 # --- End of phpstan:reviewdog
 
 ##
-# Checks app/, bootstrap/ and metricool.php with PHPMD (phpmd.xml.dist).
+# Checks app/, bootstrap/, metricool.php and tests/ with PHPMD (phpmd.xml.dist).
 #
 # @uses .reviewdog_setup Base setup for the MR comments.
 # @uses .reviewdog_submit Posts the findings and fails the job.
@@ -160,7 +160,7 @@ phpmd:reviewdog:
       set +e
 
       # Create checkstyle report with PHPMD for reviewdog
-      vendor/bin/phpmd app,bootstrap,metricool.php checkstyle phpmd.xml.dist \
+      vendor/bin/phpmd app,bootstrap,metricool.php,tests checkstyle phpmd.xml.dist \
       --report-file "$CHECKSTYLE_REPORT"
 
       # Remember the PHPMD result

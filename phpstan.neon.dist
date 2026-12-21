@@ -7,6 +7,7 @@ parameters:
         - metricool.php
         - app
         - bootstrap
+        - tests
     bootstrapFiles:
         - vendor/_scoped/scoper-autoload.php
     reportUnmatchedIgnoredErrors: false
