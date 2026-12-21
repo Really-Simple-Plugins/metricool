@@ -1,32 +1,28 @@
 ##
-# Runs the PHPUnit unit suite (testsuite "unit" in phpunit.xml.dist).
-#
-# The tests mock the WordPress functions with Brain Monkey, so the job needs
-# no WordPress and no database. The job is required: a failed test fails the
-# pipeline. With `needs: []` the job does not wait for the static stage.
-#
-# @uses .php_setup PHP, Composer and the project dependencies.
-# @uses .mr_rules Merge request pipelines only.
+# Runs the PHPUnit unit suite. The tests mock the WordPress functions with Brain
+# Monkey. The job needs no WordPress and no database.
 ##
 phpunit:unit:
   stage: test
   needs: []
   extends:
     - .php_setup
+    - .vendor_cache
     - .mr_rules
   script:
-    - vendor/bin/phpunit --testsuite unit
+    - vendor/bin/phpunit --testsuite unit --log-junit junit-unit.xml
+    # An exit(0) in a test stops PHPUnit with exit code 0 and an incomplete report
+    - grep -q '</testsuites>' junit-unit.xml || { echo "PHPUnit did not write a complete test report"; exit 1; }
+  artifacts:
+    when: always
+    expire_in: 7 days
+    reports:
+      junit: junit-unit.xml
 # --- End of phpunit:unit
 
 ##
-# Runs the integration tests with wp-phpunit, WordPress core and MariaDB.
-#
-# The values of the test WordPress are in tests/Integration/wp-config.php. The
-# job is manual and optional, so it does not block the merge. With `needs: []`
-# the job does not wait for the static stage.
-#
-# @uses .php_setup PHP, Composer and the project dependencies.
-# @uses .manual_mr_rules Manual job in merge request pipelines only.
+# Runs the integration tests with wp-phpunit, WordPress core and MariaDB. The
+# settings of the test WordPress are in tests/Integration/wp-config.php.
 ##
 phpunit:integration:
   stage: test
@@ -35,7 +31,7 @@ phpunit:integration:
     - .php_setup
     - .manual_mr_rules
   services:
-    - name: mariadb:11
+    - name: ${DOCKER_HUB_PROXY}/library/mariadb:11
       alias: mariadb
   variables:
     # Same database, password and core directory as in tests/Integration/wp-config.php
@@ -57,6 +53,7 @@ phpunit:integration:
         minimum-wp) WP_VERSION=$(sed -n 's/^ \* Requires at least: *//p' metricool.php) ;;
         latest-wp) WP_VERSION=$(curl -sSf https://api.wordpress.org/core/version-check/1.7/ | php -r 'echo json_decode(stream_get_contents(STDIN))->offers[0]->version;') ;;
       esac
+      [ -n "$WP_VERSION" ] || { echo "Could not find the WordPress version."; exit 1; }
     # wordpress.org names a release x.y (no .0). wp-phpunit always uses x.y.z.
     - |
       case "$WP_VERSION" in
@@ -70,31 +67,36 @@ phpunit:integration:
     # Install the test library for the same WordPress version, without scoping (--no-plugins)
     - composer require --dev --no-plugins --no-interaction --no-progress --quiet -W "wp-phpunit/wp-phpunit:$WP_PHPUNIT_VERSION"
     # Run the tests
-    - vendor/bin/phpunit -c phpunit-integration.xml.dist
+    - vendor/bin/phpunit -c phpunit-integration.xml.dist --log-junit junit-integration.xml
+    # An exit(0) in a test stops PHPUnit with exit code 0 and an incomplete report
+    - grep -q '</testsuites>' junit-integration.xml || { echo "PHPUnit did not write a complete test report"; exit 1; }
+  artifacts:
+    when: always
+    expire_in: 7 days
+    reports:
+      junit: junit-integration.xml
 # --- End of phpunit:integration
 
 ##
 # Runs the Playwright E2E tests on Apache, PHP-FPM, HTTPS and MariaDB.
 #
 # The runners do not allow Docker in Docker. Apache and PHP-FPM run inside the
-# Playwright job container against the MariaDB service. The matrix tests PHP 8.2
-# with the latest WordPress and PHP 7.4 with the minimum WordPress version. The
-# job is manual and optional so it does not block merges. With `needs: []` the
-# job starts without waiting for the static stage.
+# Playwright job container.
 #
-# @uses .composer_install Installs Composer to build the scoped dependencies.
-# @uses .manual_mr_rules Manual job in merge request pipelines only.
-# @artifacts tests/e2e/artifacts/ (7 days).
+# @artifacts tests/e2e/artifacts/ The HTML report, screenshots and traces. The
+#            MR shows a link for each matrix job.
 ##
 playwright:e2e:
   stage: test
-  needs: []
+  needs:
+    - job: react:build
+      artifacts: true
   extends:
     - .manual_mr_rules
   # Keep this version in sync with @playwright/test in tests/e2e/package.json and tests/e2e/local/Dockerfile.
   image: mcr.microsoft.com/playwright:v1.65.2-noble
   services:
-    - name: mariadb:11
+    - name: ${DOCKER_HUB_PROXY}/library/mariadb:11
       alias: mariadb
   variables:
     # Required by the mariadb:11 service before scripts load tests/e2e/.env.
@@ -112,8 +114,7 @@ playwright:e2e:
     - command -v "php$COMPOSER_PHP_VERSION" > /dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -yqq --no-install-recommends "php$COMPOSER_PHP_VERSION-cli" "php$COMPOSER_PHP_VERSION-mbstring" "php$COMPOSER_PHP_VERSION-xml" > /dev/null
     - !reference [.composer_install, script]
   script:
-    - (cd react && npm ci && npm run build)
-    # Mirror create_release: build scoped dependencies on COMPOSER_PHP_VERSION, then strip dev packages.
+    # Mirror create_package: build scoped dependencies on COMPOSER_PHP_VERSION, then strip dev packages.
     - php${COMPOSER_PHP_VERSION} /usr/local/bin/composer install --no-interaction --no-progress --prefer-dist --quiet
     - test -f vendor/_scoped/scoper-autoload.php
     - php${COMPOSER_PHP_VERSION} /usr/local/bin/composer install --no-interaction --no-progress --prefer-dist --no-dev --optimize-autoloader --quiet
@@ -121,6 +122,9 @@ playwright:e2e:
   artifacts:
     when: always
     expire_in: 7 days
+    expose_as: "E2E report screenshots and traces"
     paths:
       - tests/e2e/artifacts/
+    reports:
+      junit: tests/e2e/artifacts/junit.xml
 # --- End of playwright:e2e

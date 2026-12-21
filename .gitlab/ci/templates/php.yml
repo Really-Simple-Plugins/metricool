@@ -1,0 +1,33 @@
+##
+# Use `!reference [.composer_install, script]` if you use Composer in a script.
+##
+.composer_install:
+  script:
+    - curl -sSL https://composer.github.io/installer.sig -o installer.sig
+    - php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+    - php -r "if (hash_file('SHA384', 'composer-setup.php') !== trim(file_get_contents('installer.sig'))) { echo 'Invalid composer installer'.PHP_EOL; unlink('composer-setup.php'); exit(1); }"
+    - php composer-setup.php --install-dir=/usr/local/bin --filename=composer
+    - rm -f composer-setup.php installer.sig
+# --- End of .composer_install
+
+##
+# A job that extends this template gets PHP, Composer and vendor/. When vendor/
+# is already there, for example from a cache, the job does not install it again.
+##
+.php_setup:
+  image: ${DOCKER_HUB_PROXY}/library/php:8.2-cli
+  before_script:
+    # Composer (verified install)
+    - !reference [.composer_install, script]
+
+    # Composer needs git and unzip
+    - |
+      if [ ! -d vendor ]; then
+        apt-get update -qq
+        apt-get install -yqq --no-install-recommends git unzip > /dev/null
+        composer install --no-interaction --no-progress --prefer-dist --quiet
+      else
+        # The class map in a cached vendor/ can be from a different commit
+        composer dump-autoload --no-interaction --quiet
+      fi
+# --- End of .php_setup

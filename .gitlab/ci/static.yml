@@ -1,20 +1,16 @@
 ##
-# Fails when composer.json requires a package (a name with "/") at runtime.
+# Fails when composer.json requires a runtime package (a name with "/").
 #
-# Runtime packages must be in composer-scoped.json, so that wpify/scoper
-# prefixes them into vendor/_scoped/. Unscoped packages ship to users and can
-# conflict with other plugins. Platform requirements (php, ext-*, lib-*,
-# composer-*) are allowed. On a failure the job posts an MR comment.
+# Runtime packages must be in composer-scoped.json. wpify/scoper then prefixes
+# them into vendor/_scoped/. Unscoped packages ship to users and can conflict
+# with other plugins.
 #
-# @uses .mr_rules Merge request pipelines only.
 # @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Posts the MR comment.
 ##
 composer:scope:
   stage: static
   extends: .mr_rules
-  image: php:8.2-cli
-  before_script:
-    - apt-get update -qq && apt-get install -yqq --no-install-recommends curl > /dev/null
+  image: ${DOCKER_HUB_PROXY}/library/php:8.2-cli
   script:
     - |
       # Flag remote packages (contain "/") in `require`; 
@@ -47,156 +43,93 @@ composer:scope:
 # --- End of composer:scope
 
 ##
-# Checks the coding standard in phpcs.xml.dist with PHPCS.
+# Checks the PHP code with PHPCS, PHPStan and PHPMD, and posts the findings as
+# MR comments with the name of the tool.
 #
-# @uses .reviewdog_setup Base setup for the MR comments.
-# @uses .reviewdog_submit Posts the findings and fails the job.
-# @artifacts phpcs-checkstyle.xml for reviewdog, phpcs-report.txt to read.
+# The tools run one after the other in one job, so the setup runs only once and
+# the MR shows one artifact, with a folder for each tool. The job fails when a
+# tool has findings in the MR diff, after all tools have run.
 ##
-phpcs:reviewdog:
+php:static:
   stage: static
   extends: .reviewdog_setup
-  variables:
-    REVIEWDOG_NAME: "PHPCS"
-    CHECKSTYLE_REPORT: "phpcs-checkstyle.xml"
+  # This list replaces the cache from extends, so it also names .vendor_cache.
+  cache:
+    - !reference [.vendor_cache, cache]
+    - !reference [.phpcs_cache, cache]
+    - !reference [.phpstan_cache, cache]
+    - !reference [.phpmd_cache, cache]
   script:
+    - !reference [.reviewdog_submit, script]
     - |
+      mkdir -p php-static/phpcs php-static/phpstan php-static/phpmd .phpstan-cache
+      FAILED=""
+
       echo "PHPCS: Starting.."
-
-      # Run PHPCS but don't abort the shell on non-zero
-      set +e
-
-      # Create reports with PHPCS - checkstyle for reviewdog
+      PHPCS_EXIT=0
       vendor/bin/phpcs -q \
-      --standard=phpcs.xml.dist \
-      --report=full --report-file=phpcs-report.txt \
-      --report-checkstyle="$CHECKSTYLE_REPORT"
-
-      # Remember the PHPCS result
-      PHPCS_EXIT=$?
-      set -e
-
-      # If no errors were reported, exit successfully
-      if [ "$PHPCS_EXIT" -eq 0 ]; then
-        echo "PHPCS: clean!"
-        exit 0
-      fi
-
-      echo "PHPCS: issues found -> posting the findings with reviewdog."
-
+        --standard=phpcs.xml.dist \
+        --cache=.phpcs-cache \
+        --report=full --report-file=php-static/phpcs/report.txt \
+        --report-checkstyle=php-static/phpcs/checkstyle.xml || PHPCS_EXIT=$?
       # Add line and column to the message in the checkstyle report
-      sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*column="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4\5\6 (line:\2:\4)"|g' "$CHECKSTYLE_REPORT" || true
-    - !reference [.reviewdog_submit, script]
-  artifacts:
-    paths:
-      - $CHECKSTYLE_REPORT
-      - phpcs-report.txt
-# --- End of phpcs:reviewdog
+      sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*column="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4\5\6 (line:\2:\4)"|g' php-static/phpcs/checkstyle.xml || true
+      reviewdog_submit PHPCS "$PHPCS_EXIT" php-static/phpcs/checkstyle.xml || FAILED="$FAILED PHPCS"
 
-##
-# Runs the static analysis in phpstan.neon.dist with PHPStan.
-#
-# @uses .reviewdog_setup Base setup for the MR comments.
-# @uses .reviewdog_submit Posts the findings and fails the job.
-# @artifacts phpstan-checkstyle.xml for reviewdog.
-##
-phpstan:reviewdog:
-  stage: static
-  extends: .reviewdog_setup
-  variables:
-    REVIEWDOG_NAME: "PHPStan"
-    CHECKSTYLE_REPORT: "phpstan-checkstyle.xml"
-  script:
-    - |
       echo "PHPStan: Starting.."
-
-      # Run PHPStan but don't abort the shell on non-zero
-      set +e
-
-      # Create reports with PHPStan - checkstyle for reviewdog
-      vendor/bin/phpstan analyse --configuration=phpstan.neon.dist \
-      --memory-limit=2048M \
-      --error-format=checkstyle \
-      --no-progress > "$CHECKSTYLE_REPORT"
-      
-      # Remember the PHPStan result
-      PHPSTAN_EXIT=$?
-      set -e
-
-      # Exit silently if all clean
-      if [ "$PHPSTAN_EXIT" -eq 0 ]; then
-        echo "PHPStan: clean!"
-        exit 0
-      fi
-
-      echo "PHPStan: issues found -> posting the findings with reviewdog."
-
+      # PHPStan keeps its cache in the system temporary directory (TMPDIR).
+      PHPSTAN_EXIT=0
+      TMPDIR="$CI_PROJECT_DIR/.phpstan-cache" vendor/bin/phpstan analyse --configuration=phpstan.neon.dist \
+        --memory-limit=2048M \
+        --error-format=checkstyle \
+        --no-progress > php-static/phpstan/checkstyle.xml || PHPSTAN_EXIT=$?
       # Add line to the message in the checkstyle report (no column, that is always "1" for phpstan)
-      sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4 (line:\2)"|g' "$CHECKSTYLE_REPORT" || true
-    - !reference [.reviewdog_submit, script]
-  artifacts:
-    paths:
-      - $CHECKSTYLE_REPORT
-# --- End of phpstan:reviewdog
+      sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4 (line:\2)"|g' php-static/phpstan/checkstyle.xml || true
+      reviewdog_submit PHPStan "$PHPSTAN_EXIT" php-static/phpstan/checkstyle.xml || FAILED="$FAILED PHPStan"
 
-##
-# Checks app/, bootstrap/, metricool.php and tests/ with PHPMD (phpmd.xml.dist).
-#
-# @uses .reviewdog_setup Base setup for the MR comments.
-# @uses .reviewdog_submit Posts the findings and fails the job.
-# @artifacts phpmd-checkstyle.xml for reviewdog.
-##
-phpmd:reviewdog:
-  stage: static
-  extends: .reviewdog_setup
-  variables:
-    REVIEWDOG_NAME: "PHPMD"
-    CHECKSTYLE_REPORT: "phpmd-checkstyle.xml"
-  script:
-    - |
       echo "PHPMD: Starting.."
-
-      # Run PHPMD but don't abort the shell on non-zero
-      set +e
-
-      # Create checkstyle report with PHPMD for reviewdog
+      PHPMD_EXIT=0
       vendor/bin/phpmd app,bootstrap,metricool.php,tests checkstyle phpmd.xml.dist \
-      --report-file "$CHECKSTYLE_REPORT"
-
-      # Remember the PHPMD result
-      PHPMD_EXIT=$?
-      set -e
-
-      # Exit silently if all clean
-      if [ "$PHPMD_EXIT" -eq 0 ]; then
-        echo "PHPMD: clean!"
-        exit 0
-      fi
-
-      echo "PHPMD: issues found -> posting the findings with reviewdog."
-
+        --cache --cache-file .phpmd-cache.php --cache-strategy content \
+        --report-file php-static/phpmd/checkstyle.xml || PHPMD_EXIT=$?
       # Add line to the message in the checkstyle report (no column for PHPMD)
-      sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4 (line:\2)"|g' "$CHECKSTYLE_REPORT" || true
-    - !reference [.reviewdog_submit, script]
+      sed -i 's|\(<error [^>]*line="\)\([0-9]\+\)\("[^>]*message="\)\([^"]*\)"|\1\2\3\4 (line:\2)"|g' php-static/phpmd/checkstyle.xml || true
+      reviewdog_submit PHPMD "$PHPMD_EXIT" php-static/phpmd/checkstyle.xml || FAILED="$FAILED PHPMD"
+
+      if [ -n "$FAILED" ]; then
+        echo "Findings in the MR diff from:$FAILED. See the MR comments."
+        exit 1
+      fi
   artifacts:
     paths:
-      - $CHECKSTYLE_REPORT
-# --- End of phpmd:reviewdog
+      - php-static/
+# --- End of php:static
 
 ##
-# Fails when the React app in react/ does not build (`tsc -b && vite build`).
-#
-# Without this job, a TypeScript or build error shows only in the manual
-# release job.
-#
-# @uses .mr_rules Merge request pipelines only.
+# Fails when the React app does not build. Only playwright:e2e and
+# create_package use the build artifact, so the MR download list does not show it.
 ##
 react:build:
   stage: static
-  extends: .mr_rules
-  image: node:22-bookworm
+  extends:
+    - .mr_rules
+    - .npm_cache
+  image: ${DOCKER_HUB_PROXY}/library/node:22-bookworm
   script:
     - cd react
-    - npm ci
-    - npm run build
+    # Only the cache gives react/build/
+    - |
+      if [ ! -d build ]; then
+        npm ci --prefer-offline --no-audit --no-fund
+        npm run build
+      fi
+  # This list replaces the cache from extends, so it also names .npm_cache.
+  cache:
+    - !reference [.npm_cache, cache]
+    - !reference [.react_build_cache, cache]
+  artifacts:
+    access: none
+    expire_in: 1 week
+    paths:
+      - react/build/
 # --- End of react:build

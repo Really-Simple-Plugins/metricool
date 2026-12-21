@@ -3,17 +3,22 @@
 #
 # The folder has the React build, the scoped dependencies without dev
 # packages and only the files that ship. The job fails when react/src has a
-# {{TEXT_DOMAIN}} placeholder. It is manual and optional. With `needs: []` it
-# does not wait for the earlier stages.
+# {{TEXT_DOMAIN}} placeholder. It is manual and optional.
 #
-# @uses .composer_install (.gitlab/ci/templates.yml) Installs Composer. The
+# @needs react:build Gives react/build/, the build that CI checked in this
+#        pipeline. GitLab deletes it after 1 week. Then retry react:build first.
+# @uses .composer_install (.gitlab/ci/templates/php.yml) Installs Composer. The
 #       `!reference` in before_script copies its script lines.
-# @artifacts $PLUGIN_SLUG/ The plugin folder, kept 30 days.
+# @artifacts metricool/ The plugin folder, kept 30 days. The MR shows it as the
+#            "Plugin zip of this branch" link. The path must be literal, because
+#            expose_as shows no link for a path with a variable.
 ##
-create_release:
+create_package:
   stage: package
-  image: node:22-bookworm
-  needs: []
+  image: ${DOCKER_HUB_PROXY}/library/php:8.2-cli
+  needs:
+    - job: react:build
+      artifacts: true
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: manual
@@ -22,15 +27,16 @@ create_release:
       when: manual
       allow_failure: true
   before_script:
-    # Install OS deps for packaging
+    # Composer needs unzip. rsync copies the files that ship.
     - apt-get update -qq
-    - apt-get install -yqq --no-install-recommends unzip zip rsync php-cli php-zip php-xml php-mbstring php-curl > /dev/null
+    - apt-get install -yqq --no-install-recommends unzip rsync > /dev/null
 
     # Install Composer
     - !reference [.composer_install, script]
 
-    # Install WP-CLI
-    - curl -sSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /usr/local/bin/wp
+    # Install WP-CLI, the same version as on the E2E server
+    - WP_CLI_VERSION=$(sed -n 's/^WP_CLI_VERSION=//p' tests/e2e/.env)
+    - curl -sSfL "https://github.com/wp-cli/wp-cli/releases/download/v$WP_CLI_VERSION/wp-cli-$WP_CLI_VERSION.phar" -o /usr/local/bin/wp
     - chmod +x /usr/local/bin/wp
   script:
     # Check for text-domain placeholders
@@ -43,7 +49,6 @@ create_release:
       fi
 
     # Build plugin
-    - (cd react && npm ci && npm run build)
     - composer install --no-interaction --no-progress --prefer-dist
     - test -f vendor/_scoped/scoper-autoload.php
     - composer install --no-interaction --no-progress --prefer-dist --no-dev --optimize-autoloader
@@ -64,22 +69,26 @@ create_release:
 
     # Generate POT file
     - TEXT_DOMAIN=$(sed -n 's/^.*Text Domain:[[:space:]]*//p' "$PLUGIN_SLUG.php" | head -n 1 | tr -d '\r')
-    - wp i18n make-pot "$CI_PROJECT_DIR/$PLUGIN_SLUG/" "$CI_PROJECT_DIR/$PLUGIN_SLUG/assets/languages/$TEXT_DOMAIN.pot" --allow-root
+    # php:8.2-cli has no php.ini, so the PHP memory limit is 128M. make-pot needs more to parse the React build.
+    - php -d memory_limit=-1 /usr/local/bin/wp i18n make-pot "$CI_PROJECT_DIR/$PLUGIN_SLUG/" "$CI_PROJECT_DIR/$PLUGIN_SLUG/assets/languages/$TEXT_DOMAIN.pot" --allow-root
   artifacts:
     name: "$PLUGIN_SLUG-$CI_COMMIT_REF_SLUG"
+    expose_as: "Plugin zip of this branch"
     paths:
-      - $PLUGIN_SLUG/
+      - metricool/
     expire_in: 30 days
-# --- End of create_release
+# --- End of create_package
 
 ##
 # Deploys the plugin folder to the translations server over SSH.
 #
 # The current plugin folder on the server moves to
 # wp-content/plugins-backup/$PLUGIN_SLUG/ first. The job fails when one of the
-# CI/CD variables below is not set. It is manual and optional.
+# CI/CD variables below is not set. It is manual and optional. A new pipeline
+# does not stop this job, so the upload does not stop halfway. Only one upload
+# runs at a time, because all uploads write to the same plugin folder.
 #
-# @needs create_release Gives the plugin folder as an artifact.
+# @needs create_package Gives the plugin folder as an artifact.
 # @variable SSH_PRIVATE_KEY Base64-encoded private SSH key.
 # @variable TRANSLATIONS_SSH_HOST Server host name.
 # @variable TRANSLATIONS_SSH_USER SSH user.
@@ -87,9 +96,11 @@ create_release:
 ##
 upload_translations:
   stage: package
-  image: alpine:3.20
+  image: ${DOCKER_HUB_PROXY}/library/alpine:3.20
+  interruptible: false
+  resource_group: translations-upload
   needs:
-    - job: create_release
+    - job: create_package
       artifacts: true
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'

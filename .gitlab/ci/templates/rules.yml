@@ -1,0 +1,19 @@
+##
+# Runs a job only in merge request pipelines, not in branch or tag pipelines.
+##
+.mr_rules:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - when: never
+# --- End of .mr_rules
+
+##
+# Adds a manual job to merge request pipelines. It does not block the merge.
+##
+.manual_mr_rules:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: manual
+      allow_failure: true
+    - when: never
+# --- End of .manual_mr_rules

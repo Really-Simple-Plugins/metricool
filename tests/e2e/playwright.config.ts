@@ -28,6 +28,12 @@ export default defineConfig({
                 outputFolder: './artifacts/report',
             },
         ],
+        [
+            'junit',
+            {
+                outputFile: './artifacts/junit.xml',
+            },
+        ],
     ],
     use: {
         ...devices['Desktop Chrome'],

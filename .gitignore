@@ -84,11 +84,14 @@ assets/languages/*
 !assets/languages/*.pot
 
 # Ignore PHPCS, PHPStan and PHPMD reports
+/php-static/
 phpcs-report.txt
-phpcs-checkstyle.xml
-phpstan-report.txt
-phpstan-checkstyle.xml
 phpmd-checkstyle.xml
+
+# Ignore PHPCS, PHPStan and PHPMD result caches
+.phpcs-cache
+.phpstan-cache/
+.phpmd-cache.php
 
 # Ignore PHPCS, PHPStan and PHPMD local configs
 phpcs.xml
@@ -99,3 +102,4 @@ phpmd.xml
 phpunit.xml
 phpunit-integration.xml
 .phpunit.result.cache
+junit-*.xml

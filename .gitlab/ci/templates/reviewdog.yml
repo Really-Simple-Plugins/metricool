@@ -1,0 +1,67 @@
+##
+# Use this template if a check posts its findings as MR comments. Start the
+# script with `!reference [.reviewdog_submit, script]`, then call
+# `reviewdog_submit` once for each tool.
+#
+# @variable MR_REVIEW_GITLAB_API_TOKEN CI/CD variable. Posts the comments.
+##
+.reviewdog_setup:
+  extends:
+    - .php_setup
+    - .vendor_cache
+    - .mr_rules
+  artifacts:
+    when: always
+    expire_in: 1 week
+  variables:
+    # 0 means a full clone. reviewdog needs it to find the merge base with the target branch.
+    GIT_DEPTH: 0
+    REVIEWDOG_VERSION: "v0.21.3"
+    REVIEWDOG_GITLAB_API_SERVER: "$CI_SERVER_URL/api/v4"
+    REVIEWDOG_GITLAB_API_TOKEN: "$MR_REVIEW_GITLAB_API_TOKEN"
+# --- End of .reviewdog_setup
+
+##
+# Defines `reviewdog_submit <name> <exit code of the tool> <checkstyle report>`.
+#
+# It posts the findings in the report as inline MR comments with the name as
+# label. It returns 1 when the MR diff has findings.
+##
+.reviewdog_submit:
+  script:
+    - |
+      reviewdog_submit() {
+        name=$1
+        tool_exit=$2
+        report=$3
+
+        if [ "$tool_exit" -eq 0 ]; then
+          echo "$name: clean!"
+          return 0
+        fi
+
+        # A tool that stops with an error writes no report, or an incomplete one
+        grep -q '</checkstyle>' "$report" || { echo "$name did not write a complete report. See the error above."; exit 1; }
+
+        if ! command -v reviewdog > /dev/null; then
+          # Install git, because reviewdog runs git diff to find the changed lines.
+          # .php_setup already installs git when vendor/ is not in the cache.
+          if ! command -v git > /dev/null; then
+            apt-get update -qq
+            apt-get install -yqq --no-install-recommends git > /dev/null
+          fi
+
+          # Install reviewdog $REVIEWDOG_VERSION
+          curl -sSfL "https://raw.githubusercontent.com/reviewdog/reviewdog/$REVIEWDOG_VERSION/install.sh" | sh -s -- -b /usr/local/bin "$REVIEWDOG_VERSION" >/dev/null
+        fi
+
+        echo "$name: issues found -> posting the findings with reviewdog."
+        reviewdog -f=checkstyle \
+          -name="$name" \
+          -reporter=gitlab-mr-discussion \
+          -filter-mode=diff_context \
+          -level=warning \
+          -fail-level=any \
+          < "$report" >/dev/null
+      }
+# --- End of .reviewdog_submit

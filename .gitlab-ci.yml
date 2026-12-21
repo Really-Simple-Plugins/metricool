@@ -8,9 +8,27 @@ variables:
   PLUGIN_SLUG: "metricool"
   # PLUGIN_SLUG: $CI_PROJECT_NAME
 
-# Each stage has its own file. The shared job setup is in templates.yml.
+  # Pull Docker Hub images through the team.blue Harbor cache, so the Docker Hub rate limit
+  # of the shared runners cannot fail a job. Official images need the library/ segment.
+  DOCKER_HUB_PROXY: "registry.teamblue-ops.net/docker-hub-proxy-cache"
+
+# With these default workflow rules we make sure that a push to the branch of an
+# MR gives only the MR pipeline, not a second branch pipeline.
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+# A new pipeline on the same branch stops the running jobs of the older pipeline.
+default:
+  interruptible: true
+
+# Each stage has its own file. The shared job templates are in templates/.
 include:
-  - local: .gitlab/ci/templates.yml
+  - local: .gitlab/ci/templates/rules.yml
+  - local: .gitlab/ci/templates/cache.yml
+  - local: .gitlab/ci/templates/php.yml
+  - local: .gitlab/ci/templates/reviewdog.yml
   - local: .gitlab/ci/static.yml
   - local: .gitlab/ci/test.yml
   - local: .gitlab/ci/package.yml
